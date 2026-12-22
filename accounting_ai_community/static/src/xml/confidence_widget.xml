@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <!--
+        Confidence Widget template placeholder.
+        The confidence panel is rendered as server-side HTML in Phase 1.
+        This file is reserved for Phase 2 interactive OWL widget.
+    -->
+    <t t-name="accounting_ai.ConfidenceWidget">
+        <!-- Phase 2 widget slot -->
+    </t>
+</templates>

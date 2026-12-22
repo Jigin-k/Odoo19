@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_x_repse_system,x_repse.system,model_x_repse,base.group_system,1,1,1,1
+access_x_repse_user,x_repse.user,model_x_repse,base.group_user,1,1,1,0
+access_x_repse_tag_system,x_repse_tag.system,model_x_repse_tag,base.group_system,1,1,1,1
+access_x_repse_tag_user,x_repse_tag.user,model_x_repse_tag,base.group_user,1,1,1,0

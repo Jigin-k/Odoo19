@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_purchase_service_reception" model="ir.sequence">
+            <field name="name">Purchase Service Reception</field>
+            <field name="code">purchase.service.reception</field>
+            <field name="prefix">SREC/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

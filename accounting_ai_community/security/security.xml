@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =====================================================================
+         Module Category — top-level bucket in Settings > Users
+         ===================================================================== -->
+    <record id="module_accounting_ai_community" model="ir.module.category">
+        <field name="name">AI Accounting</field>
+        <field name="description">Manage AI Accounting features and engine configuration.</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <!-- =====================================================================
+         Privilege — Odoo 19 middle tier between category and groups.
+         Groups are now linked via privilege_id, NOT category_id.
+         ===================================================================== -->
+    <record id="res_groups_privilege_ai_accounting" model="res.groups.privilege">
+        <field name="name">AI Accounting</field>
+        <field name="category_id" ref="module_accounting_ai_community"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- =====================================================================
+         AI User: can use all AI features (Explain, Label, Capture, Chat).
+         Implied by: account.group_account_invoice (any Accounting / Billing
+         user automatically gets AI User access).
+         ===================================================================== -->
+    <record id="group_ai_user" model="res.groups">
+        <field name="name">AI User</field>
+        <field name="privilege_id" ref="res_groups_privilege_ai_accounting"/>
+        <field name="sequence">10</field>
+        <field name="implied_ids" eval="[(4, ref('account.group_account_invoice'))]"/>
+        <field name="comment">Can use all AI Accounting features (Explain, Label, Capture, Chat).</field>
+    </record>
+
+    <!-- =====================================================================
+         AI Manager: configure engines + see all sessions/usage.
+         Implies group_ai_user (full feature access) and
+         account.group_account_manager (Accounting Administrator).
+         ===================================================================== -->
+    <record id="group_ai_manager" model="res.groups">
+        <field name="name">AI Manager</field>
+        <field name="privilege_id" ref="res_groups_privilege_ai_accounting"/>
+        <field name="sequence">50</field>
+        <field name="implied_ids" eval="[
+            (4, ref('group_ai_user')),
+            (4, ref('account.group_account_manager')),
+        ]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Configure AI engines and API keys; view all usage logs and sessions.</field>
+    </record>
+
+    <!-- =====================================================================
+         Record Rules
+         ===================================================================== -->
+
+    <!-- ai.chat.session: AI User sees own sessions only -->
+    <record id="rule_ai_chat_session_user" model="ir.rule">
+        <field name="name">AI Chat Session: User sees own sessions</field>
+        <field name="model_id" ref="model_ai_chat_session"/>
+        <field name="groups" eval="[(4, ref('group_ai_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- AI Manager sees all sessions (no restrictive rule) -->
+    <record id="rule_ai_chat_session_manager" model="ir.rule">
+        <field name="name">AI Chat Session: Manager sees all</field>
+        <field name="model_id" ref="model_ai_chat_session"/>
+        <field name="groups" eval="[(4, ref('group_ai_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+</odoo>

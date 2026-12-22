@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <template id="oauth_consent" name="MCP OAuth - Consent">&lt;!DOCTYPE html&gt;
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex, nofollow"/>
+                <title>Authorize access</title>
+                <t t-call="mcp_server_pyb.oauth_page_style"/>
+            </head>
+            <body>
+                <div class="card">
+                    <h1>Authorize access</h1>
+                    <p class="muted">An application is asking to connect to your Odoo data over MCP.</p>
+
+                    <dl>
+                        <dt>Application</dt><dd><span t-esc="client_name"/></dd>
+                        <dt>Database</dt><dd><span t-esc="db_name"/></dd>
+                        <dt>Signed in as</dt><dd><span t-esc="user_login"/></dd>
+                        <dt>Redirect to</dt><dd class="break"><small t-esc="redirect_uri"/></dd>
+                    </dl>
+
+                    <p class="muted small">
+                        The application acts with <strong>your</strong> Odoo permissions.
+                        Every call is written to the MCP call log, and reversible changes
+                        can be undone from <em>MCP Server &#8250; AI Changes</em>.
+                    </p>
+
+                    <form action="/mcp/oauth/authorize" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                        <input type="hidden" name="client_id" t-att-value="client_id"/>
+                        <input type="hidden" name="redirect_uri" t-att-value="redirect_uri"/>
+                        <input type="hidden" name="response_type" t-att-value="response_type"/>
+                        <input type="hidden" name="code_challenge" t-att-value="code_challenge"/>
+                        <input type="hidden" name="code_challenge_method" t-att-value="code_challenge_method"/>
+                        <input type="hidden" name="state" t-att-value="state"/>
+                        <label class="checkrow">
+                            <input type="checkbox" name="allow_write" value="1" checked="checked"/>
+                            <span>Allow creating and modifying data. Uncheck to grant
+                                <strong>read-only</strong> access - write tools stay hidden
+                                and are refused.</span>
+                        </label>
+                        <div class="actions">
+                            <button type="submit" name="decision" value="approve" class="btn btn-primary">Allow</button>
+                            <button type="submit" name="decision" value="deny" class="btn btn-link">Deny</button>
+                        </div>
+                    </form>
+                </div>
+            </body>
+        </html>
+    </template>
+
+    <template id="oauth_error" name="MCP OAuth - Error">&lt;!DOCTYPE html&gt;
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex, nofollow"/>
+                <title>Authorization error</title>
+                <t t-call="mcp_server_pyb.oauth_page_style"/>
+            </head>
+            <body>
+                <div class="card center">
+                    <h1 class="danger">Authorization error</h1>
+                    <p><code t-esc="error"/></p>
+                    <p class="muted small" t-esc="error_description"/>
+                    <a href="/odoo" class="btn btn-link">Back to Odoo</a>
+                </div>
+            </body>
+        </html>
+    </template>
+
+    <template id="oauth_page_style" name="MCP OAuth - Page style">
+        <style>
+            :root { color-scheme: light dark; }
+            body {
+                margin: 0; min-height: 100vh; display: flex; align-items: center;
+                justify-content: center; padding: 24px;
+                font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                background: #f6f7f9; color: #1f2937;
+            }
+            .card {
+                width: 100%; max-width: 480px; background: #fff; border: 1px solid #e5e7eb;
+                border-radius: 12px; padding: 28px 32px;
+                box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.05);
+            }
+            .card.center { text-align: center; }
+            h1 { font-size: 1.15rem; margin: 0 0 6px; }
+            h1.danger { color: #b91c1c; }
+            p { margin: 8px 0; }
+            .muted { color: #6b7280; }
+            .small { font-size: .85rem; }
+            .break { word-break: break-all; }
+            code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: .85em; }
+            dl { display: grid; grid-template-columns: 40% 60%; gap: 4px 0; margin: 16px 0; }
+            dt { color: #6b7280; }
+            dd { margin: 0; }
+            .checkrow {
+                display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 4px;
+                font-size: .9rem; color: #374151;
+            }
+            .checkrow input { margin-top: 3px; flex: none; }
+            .actions { display: grid; gap: 8px; margin-top: 20px; }
+            .btn {
+                display: inline-block; padding: 9px 14px; border-radius: 8px; border: 1px solid transparent;
+                font: inherit; font-weight: 600; text-align: center; cursor: pointer; text-decoration: none;
+            }
+            .btn-primary { background: #2563eb; color: #fff; }
+            .btn-primary:hover { background: #1d4ed8; }
+            .btn-link { background: transparent; color: #6b7280; font-weight: 500; }
+            .btn-link:hover { color: #1f2937; }
+        </style>
+    </template>
+
+</odoo>

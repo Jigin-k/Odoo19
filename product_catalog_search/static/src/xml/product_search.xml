@@ -1,0 +1,31 @@
+chan<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="product_catalog_search.ProductSearch">
+        <div class="o_owl_product_search container py-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h1 class="h3 mb-1">Product Catalog</h1>
+                    <p class="text-muted mb-0">Search products by name and sort by price.</p>
+                </div>
+                <button type="button" class="btn btn-outline-primary" t-on-click="toggleSort">
+                    <i t-attf-class="fa {{ state.sortAscending ? 'fa-sort-amount-asc' : 'fa-sort-amount-desc' }} me-1"/>
+                    Price: <t t-esc="state.sortAscending ? 'Low to high' : 'High to low'"/>
+                </button>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="product-search-input">Search products</label>
+                <input id="product-search-input" class="form-control" type="search"
+                       placeholder="Type a product name..." t-model="state.query"/>
+            </div>
+            <div t-if="state.loading" class="text-muted py-3">Loading products...</div>
+            <div t-elif="filteredProducts.length" class="list-group">
+                <div t-foreach="filteredProducts" t-as="product" t-key="product.id"
+                     class="list-group-item d-flex justify-content-between align-items-center">
+                    <span t-esc="product.display_name"/>
+                    <span class="fw-semibold"><t t-esc="product.list_price.toFixed(2)"/></span>
+                </div>
+            </div>
+            <div t-else="" class="alert alert-info mb-0" role="status">No products found.</div>
+        </div>
+    </t>
+</templates>

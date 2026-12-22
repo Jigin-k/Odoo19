@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mcp_tool_list" model="ir.ui.view">
+        <field name="name">mcp.tool.list</field>
+        <field name="model">mcp.tool</field>
+        <field name="arch" type="xml">
+            <list string="MCP Tools">
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="category" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="risk"/>
+                <field name="writes"/>
+                <field name="has_side_effects"/>
+                <field name="shadowed_python" optional="show"/>
+                <field name="surface_mcp"/>
+                <field name="surface_copilot"/>
+                <field name="surface_agent"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mcp_tool_form" model="ir.ui.view">
+        <field name="name">mcp.tool.form</field>
+        <field name="model">mcp.tool</field>
+        <field name="arch" type="xml">
+            <form string="MCP Tool">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. weekly_close_check"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="server_action_id"
+                                   invisible="kind != 'server_action'"
+                                   required="kind == 'server_action'"/>
+                            <field name="title"/>
+                            <field name="category" placeholder="Custom"/>
+                            <field name="risk"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   placeholder="Shared across every company"/>
+                        </group>
+                        <group>
+                            <field name="writes"/>
+                            <field name="has_side_effects"/>
+                            <field name="shadowed_python" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Surfaces">
+                        <field name="surface_mcp"/>
+                        <field name="surface_copilot"/>
+                        <field name="surface_agent"/>
+                    </group>
+                    <field name="description" placeholder="What the tool does (shown to the model)."/>
+                    <separator string="Input JSON-Schema"/>
+                    <field name="input_schema" widget="code" options="{'mode': 'python'}"
+                           placeholder='{"type": "object", "properties": {}}'/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mcp_tool" model="ir.actions.act_window">
+        <field name="name">Tools</field>
+        <field name="res_model">mcp.tool</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define a no-code tool</p>
+            <p>Point a row at a Server Action to expose it over MCP. Python
+               <code>@mcp_tool</code> tools are discovered automatically and do not
+               need a row here.</p>
+        </field>
+    </record>
+
+</odoo>

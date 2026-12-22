@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Account placeholders. Real accounts must be created in each
+            company chart of accounts and mapped via Settings then
+            ARO Configuration. We do not hard-code account.account
+            records because the chart of accounts varies by jurisdiction.
+
+            Typical accounts to create:
+              2410  ARO Liability                  Non-current Liability
+              1810  ARO Asset (capitalized)        Non-current Asset
+              7710  Accretion Expense              Expense
+              1390  Decommissioning WIP            Current Asset
+              7715  Loss on ARO Settlement         Expense
+              4910  Gain on ARO Settlement         Other Income
+              4920  Salvage Revenue                Other Income
+              1611  Deferred Tax Asset ARO         Non-current Asset
+              8911  Deferred Tax Benefit           Tax
+        -->
+    </data>
+</odoo>

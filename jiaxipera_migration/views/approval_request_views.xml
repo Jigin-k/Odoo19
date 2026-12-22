@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="approval_request_approval_request_view_tree_1" model="ir.ui.view">
+        <field name="name">Odoo Studio: approval.request.view.list customization</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_tree"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+<xpath expr="//list[1]/field[@name='name']" position="before">
+          <header>
+            <button string="New Button" type="action" />
+          </header>
+        </xpath>
+        <xpath expr="//field[@name='request_owner_id']" position="after">
+          <field name="x_studio_paid" optional="hide" readonly="True" width="60" />
+          <field optional="show" name="x_studio_fecha_lmite" />
+        </xpath>
+        <xpath expr="//field[@name='category_id']" position="after">
+          <field name="x_studio_brief_description" optional="show" />
+          <field name="x_studio_currency" optional="show" />
+          <field name="amount" optional="show" />
+        </xpath>
+      
+        </field>
+    </record>
+
+    <record id="approval_request_approval_request_view_form_2" model="ir.ui.view">
+        <field name="name">Odoo Studio: approval.request.view.form customization</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="priority">160</field>
+        <field name="arch" type="xml">
+<xpath expr="//button[@name='action_cancel']" position="attributes">
+          <attribute name="invisible">request_status in ["new", "cancel", "approved"]</attribute>
+        </xpath>
+        <xpath expr="//field[@name='category_id']" position="after">
+          <field name="x_studio_brief_description" force_save="1" readonly="request_status == &quot;approved&quot;" required="True" />
+        </xpath>
+        <xpath expr="//field[@name='date_confirmed']" position="after">
+          <field name="x_studio_transfer_type" invisible="category_id not in [25]" force_save="1" readonly="request_status == &quot;approved&quot;" />
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[@name='request_main']/label[1]" position="attributes">
+          <attribute name="string">Expected Delivery Date</attribute>
+        </xpath>
+        <xpath expr="//field[@name='amount']" position="after">
+          <field name="x_studio_currency" force_save="1" readonly="request_status != &quot;new&quot;" required="has_amount == &quot;required&quot;" options="{&quot;no_open&quot;:true}" />
+          <field name="x_studio_paid" force_save="1" readonly="True" />
+        </xpath>
+        <xpath expr="//field[@name='product_line_ids']" position="inside">
+          <form string="Products">
+            <sheet name="studio_sheet_557b5c">
+              <group name="studio_group_1a26e0">
+                <field name="company_id" invisible="1" />
+                <field name="product_id" />
+                <field name="description" />
+                <field name="warehouse_id" groups="stock.group_stock_multi_warehouses" />
+                <field name="quantity" />
+                <field name="product_uom_id" groups="uom.group_uom" widget="many2one_uom" />
+              </group>
+            </sheet>
+          </form>
+          <list editable="bottom" string="Products" decoration-danger="has_no_seller">
+            <field name="company_id" column_invisible="True" />
+            <field name="product_id" required="parent.approval_type != 'purchase' and parent.has_product == 'required'" context="{'search_default_filter_to_purchase': 1}" options="{&quot;no_create_edit&quot;:false,&quot;no_create&quot;:false,&quot;no_open&quot;:false,&quot;no_quick_create&quot;:false}" />
+            <field name="description" />
+            <field name="warehouse_id" groups="stock.group_stock_multi_warehouses" options="{'no_create_edit': True, 'no_open': True}" column_invisible="parent.has_location == 'no'" required="parent.has_location == 'required'" />
+            <field name="quantity" column_invisible="parent.has_quantity == 'no'" required="parent.has_quantity == 'required' and parent.request_status != 'new'" />
+            <field name="product_uom_id" groups="uom.group_uom" widget="many2one_uom" options="{'no_create': True, 'no_open': True}" />
+            <field name="seller_id" column_invisible="parent.approval_type != 'purchase'" domain="[('product_tmpl_id', '=', product_template_id)]" options="{'no_quick_create': True}" context="{                         'default_product_tmpl_id': product_template_id,                         'default_product_id': product_id,                         'unset_res_partner_category_id': True,                     }" />
+          </list>
+        </xpath>
+      
+        </field>
+    </record>
+</odoo>

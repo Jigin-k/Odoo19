@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ====================== AI Engine List View ====================== -->
+    <record id="view_ai_engine_list" model="ir.ui.view">
+        <field name="name">ai.engine.list</field>
+        <field name="model">ai.engine</field>
+        <field name="arch" type="xml">
+            <list string="AI Engines" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="provider"/>
+                <field name="model_name"/>
+                <field name="feature_class"/>
+                <field name="active" column_invisible="True"/>
+                <button name="action_test_connection" type="object"
+                        string="Test" icon="fa-plug" title="Test Connection"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ====================== AI Engine Form View ====================== -->
+    <record id="view_ai_engine_form" model="ir.ui.view">
+        <field name="name">ai.engine.form</field>
+        <field name="model">ai.engine</field>
+        <field name="arch" type="xml">
+            <form string="AI Engine">
+                <header>
+                    <button name="action_test_connection" type="object"
+                            string="Test Connection"
+                            class="btn-primary"
+                            confirm="This will send a test request to the AI provider using the saved API key."/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. GPT-4o Production"/></h1>
+                    </div>
+                    <group>
+                        <group string="Provider">
+                            <field name="provider"/>
+                            <field name="model_name"
+                                   placeholder="e.g. gpt-4o / claude-3-5-sonnet-20241022"/>
+                            <field name="feature_class"/>
+                            <field name="sequence"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="API Key"
+                               groups="accounting_ai_community.group_ai_manager">
+                            <field name="api_key_encrypted"
+                                   string="API Key (encrypted)"
+                                   password="True"
+                                   placeholder="Paste your API key — it will be encrypted on save"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="True"
+                               placeholder="Optional notes about this engine configuration…"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ====================== Action ====================== -->
+    <record id="action_ai_engine" model="ir.actions.act_window">
+        <field name="name">AI Engines</field>
+        <field name="res_model">ai.engine</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No AI engines configured yet
+            </p>
+            <p>
+                Add an engine for OpenAI, Anthropic, or Google Gemini
+                and paste your API key to enable AI Accounting features.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_button_approval_manager" model="res.groups">
+        <field name="name">Button Approval Manager</field>
+        <field name="comment">Users allowed to configure button approval rules.</field>
+    </record>
+
+    <!-- System administrators are implicitly approval managers. -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_button_approval_manager'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mcp_trust_rule_list" model="ir.ui.view">
+        <field name="name">mcp.trust.rule.list</field>
+        <field name="model">mcp.trust.rule</field>
+        <field name="arch" type="xml">
+            <list string="Content Trust Rules" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="model_name"/>
+                <field name="field_name"/>
+                <field name="trust_level"/>
+                <field name="note"/>
+                <field name="is_default" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mcp_trust_rule_form" model="ir.ui.view">
+        <field name="name">mcp.trust.rule.form</field>
+        <field name="model">mcp.trust.rule</field>
+        <field name="arch" type="xml">
+            <form string="Content Trust Rule">
+                <sheet>
+                    <group>
+                        <field name="model_name" placeholder="crm.lead (empty = any model)"/>
+                        <field name="field_name" placeholder="description (empty = every field)"/>
+                        <field name="trust_level"/>
+                        <field name="sequence"/>
+                        <field name="note"/>
+                        <field name="is_default" readonly="1"/>
+                    </group>
+                    <div class="text-muted">
+                        Content derived from incoming mail is always treated as untrusted,
+                        regardless of any rule here (plan 5.7).
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mcp_trust_rule" model="ir.actions.act_window">
+        <field name="name">Content Trust Rules</field>
+        <field name="res_model">mcp.trust.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

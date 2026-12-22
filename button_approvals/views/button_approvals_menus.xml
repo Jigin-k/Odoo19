@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_button_approvals_root"
+              name="Button Approvals"
+              parent="base.menu_custom"
+              groups="button_approvals.group_button_approval_manager"
+              sequence="80"/>
+
+    <menuitem id="menu_button_approval_rule"
+              name="Approval Rules"
+              parent="menu_button_approvals_root"
+              action="action_button_approval_rule"
+              sequence="10"/>
+
+    <menuitem id="menu_button_approval_entry"
+              name="Approval Decisions"
+              parent="menu_button_approvals_root"
+              action="action_button_approval_entry"
+              sequence="20"/>
+</odoo>

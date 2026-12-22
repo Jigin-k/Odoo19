@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <!--
+        Ask Your Books — Full Chat UI Template
+        Two-panel layout: session list (left) + chat thread (right)
+    -->
+    <t t-name="accounting_ai.ChatAction">
+        <div class="o_ai_chat_container">
+
+            <!-- ============ Left Sidebar: Session List ============ -->
+            <div class="o_ai_chat_sidebar">
+                <div class="o_ai_chat_sidebar_header">
+                    <h3>
+                        <i class="fa fa-comments"/>
+                        Ask Your Books
+                    </h3>
+                    <button class="o_ai_new_session_btn" t-on-click="onNewSession">
+                        <i class="fa fa-plus"/> New Chat
+                    </button>
+                </div>
+
+                <div class="o_ai_session_list">
+                    <t t-if="state.sessionLoading">
+                        <div class="text-center py-4 text-muted small">
+                            <i class="fa fa-spinner fa-spin"/> Loading…
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <t t-if="state.sessions.length === 0">
+                            <div class="text-center py-4 text-muted small px-3">
+                                No sessions yet. Click "New Chat" to start.
+                            </div>
+                        </t>
+                        <t t-foreach="state.sessions" t-as="session" t-key="session.id">
+                            <div class="o_ai_session_item"
+                                 t-att-class="{ active: session.id === state.activeSessionId }"
+                                 t-on-click="() => this.onSelectSession(session.id)">
+                                <span class="o_ai_session_name" t-esc="session.name"/>
+                                <button class="o_ai_archive_btn"
+                                        title="Archive session"
+                                        t-on-click="(ev) => this.onArchiveSession(ev, session.id)">
+                                    <i class="fa fa-times"/>
+                                </button>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+            </div>
+
+            <!-- ============ Right: Chat Main Area ============ -->
+            <div class="o_ai_chat_main">
+
+                <!-- Header -->
+                <div class="o_ai_chat_header">
+                    <span class="o_ai_badge">
+                        <i class="fa fa-magic me-1"/> AI
+                    </span>
+                    <h4 t-esc="getActiveSessionName()"/>
+                </div>
+
+                <!-- Messages -->
+                <div class="o_ai_chat_messages" t-ref="messagesContainer">
+                    <t t-if="state.messages.length === 0 &amp;&amp; !state.loading">
+                        <div class="o_ai_chat_empty">
+                            <i class="fa fa-comments"/>
+                            <h5>Ask anything about your books</h5>
+                            <p>
+                                I can answer questions about balances, invoices,
+                                aged receivables, cash flow, and more —
+                                using only your company's own data.
+                            </p>
+                        </div>
+                    </t>
+
+                    <t t-foreach="state.messages" t-as="msg" t-key="msg_index">
+                        <div class="o_ai_message" t-att-class="msg.role">
+                            <!-- Avatar -->
+                            <div class="o_ai_avatar" t-att-class="msg.role === 'assistant' ? 'ai' : 'user'">
+                                <t t-if="msg.role === 'assistant'">
+                                    <i class="fa fa-magic"/>
+                                </t>
+                                <t t-else="">
+                                    <i class="fa fa-user"/>
+                                </t>
+                            </div>
+
+                            <!-- Bubble -->
+                            <div class="o_ai_message_bubble">
+                                <t t-if="msg.role === 'assistant'">
+                                    <t t-out="renderMarkdown(msg.content)"/>
+                                </t>
+                                <t t-else="">
+                                    <t t-esc="msg.content"/>
+                                </t>
+
+                                <!-- Tool calls disclosure (assistant only) -->
+                                <t t-if="msg.role === 'assistant' &amp;&amp; msg.tool_calls &amp;&amp; msg.tool_calls.length > 0">
+                                    <div class="o_ai_tool_calls">
+                                        <details>
+                                            <summary>
+                                                <i class="fa fa-database me-1"/>
+                                                Data accessed (<t t-esc="msg.tool_calls.length"/> query)
+                                            </summary>
+                                            <t t-foreach="msg.tool_calls" t-as="tc" t-key="tc_index">
+                                                <div class="o_ai_tool_call_item">
+                                                    <strong t-esc="tc.tool"/> —
+                                                    <t t-esc="formatArgs(tc.args)"/>
+                                                </div>
+                                            </t>
+                                        </details>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Typing indicator -->
+                    <t t-if="state.loading">
+                        <div class="o_ai_typing">
+                            <span/><span/><span/>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Input area -->
+                <div class="o_ai_chat_input_area">
+                    <div class="o_ai_chat_input_row">
+                        <textarea
+                            t-ref="chatInput"
+                            rows="1"
+                            placeholder="Ask about balances, invoices, cash flow… (Enter to send)"
+                            t-model="state.inputText"
+                            t-on-keydown="onKeyDown"
+                            t-att-disabled="state.loading"/>
+                        <button class="o_ai_send_btn"
+                                title="Send (Enter)"
+                                t-on-click="onSend"
+                                t-att-disabled="!state.inputText.trim() || state.loading">
+                            <i class="fa fa-paper-plane"/>
+                        </button>
+                    </div>
+                    <div class="o_ai_input_hint">
+                        AI is read-only and can only see your company's data.
+                        Press <kbd>Shift+Enter</kbd> for a new line.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </t>
+
+</templates>

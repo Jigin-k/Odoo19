@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="pos_config_view_form_branch_transfer" model="ir.ui.view">
+        <field name="name">pos.config.form.branch.transfer</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='configuration']/div[@class='row mt16 o_settings_container']" position="inside">
+                <setting id="branch_transfer_journal" string="Branch Cash Transfer"
+                         help="Let the cashier manually transfer an amount to another journal when closing a session">
+                    <field name="branch_transfer_journal_id"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

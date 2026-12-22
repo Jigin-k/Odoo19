@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="automation_reset_approval_entries_for_purchase_order" model="base.automation">
+            <field name="name">Reset approval entries for (Purchase Order)</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_state_set</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('state', '=', 'draft')]</field>
+            <field name="filter_pre_domain">[('state', '!=', 'draft')]</field>
+        </record>
+        <record id="automation_analitica_y_criterio_de_compra" model="base.automation">
+            <field name="name">Analitica y criterio de compra</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("state", "=", "purchase")]</field>
+        </record>
+        <record id="automation_conservaci_n_de_precio_proveedor_alternativas" model="base.automation">
+            <field name="name">Conservación de precio proveedor alternativas</field>
+            <field name="model_id" search="[('model','=','purchase.order.line')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("price_unit", "!=", 0)]</field>
+        </record>
+        <record id="automation_reset_approval_entries_for_journal_entry" model="base.automation">
+            <field name="name">Reset approval entries for (Journal Entry)</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_state_set</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('state', '=', 'draft')]</field>
+            <field name="filter_pre_domain">[('state', '!=', 'draft')]</field>
+        </record>
+        <record id="automation_recepci_n_igual_o_menor_a_demanda" model="base.automation">
+            <field name="name">RECEPCIÓN IGUAL O MENOR A DEMANDA</field>
+            <field name="model_id" search="[('model','=','stock.move.line')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+        </record>
+        <record id="automation_asignar_links_de_aprobaciones" model="base.automation">
+            <field name="name">Asignar links de aprobaciones</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("origin", "!=", False)]</field>
+        </record>
+        <record id="automation_l_mite_de_recepci_n" model="base.automation">
+            <field name="name">Límite de recepción</field>
+            <field name="model_id" search="[('model','=','stock.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+        </record>
+        <record id="automation_alerta_repse_vencido_en_compras" model="base.automation">
+            <field name="name">Alerta REPSE vencido en compras</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+        </record>
+        <record id="automation_massive_payment_approval_request" model="base.automation">
+            <field name="name">Massive payment approval request</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("x_studio_approval_process", "=", "IN PROGRESS")]</field>
+            <field name="filter_pre_domain">["&amp;", ("state", "=", "posted"), ("x_studio_approval_process", "=", "NOT STARTED")]</field>
+        </record>
+        <record id="automation_massive_athorization_in_payment_approvals" model="base.automation">
+            <field name="name">Massive athorization in payment approvals</field>
+            <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_pre_domain">[("model", "=", "account.move"), ("rule_id.method", "=", "action_register_payment")]</field>
+        </record>
+        <record id="automation_payed_vendor_bills" model="base.automation">
+            <field name="name">Payed vendor bills</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_pre_domain">["&amp;", ("journal_id.type", "=", "purchase"), ("state", "=", "posted")]</field>
+        </record>
+        <record id="automation_estado_invoice_pending_to_post_a_posted" model="base.automation">
+            <field name="name">ESTADO INVOICE PENDING TO POST A POSTED</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("state", "=", "posted")]</field>
+            <field name="filter_pre_domain">[("state", "=", "draft")]</field>
+        </record>
+        <record id="automation_confirm_invoices" model="base.automation">
+            <field name="name">CONFIRM INVOICES</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("x_studio_sap_bill_state", "=", "Posted")]</field>
+            <field name="filter_pre_domain">["&amp;", "&amp;", ("x_studio_sap_bill_state", "=", "Pending to post"), ("journal_id.type", "=", "purchase"), ("state", "=", "draft")]</field>
+        </record>
+        <record id="automation_set_bill_date" model="base.automation">
+            <field name="name">Set bill date</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_pre_domain">["&amp;", ("journal_id.type", "=", "purchase"), ("state", "=", "draft")]</field>
+        </record>
+        <record id="automation_5_d_as_antes_de_vencimiento" model="base.automation">
+            <field name="name">5 días antes de vencimiento</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_time</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">["&amp;", ("state", "=", "posted"), ("x_studio_approval_process", "=", "NOT STARTED")]</field>
+            <field name="trg_date_range">5</field>
+            <field name="trg_date_range_type">day</field>
+        </record>
+        <record id="automation_payment_date_edit" model="base.automation">
+            <field name="name">Payment date edit</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_pre_domain">[
+ ("move_type", "in", ["out_invoice", "in_invoice"]),
+ ("payment_state", "=", "paid")
+]
+</field>
+        </record>
+        <record id="automation_rellenar_payment_approval_request" model="base.automation">
+            <field name="name">RELLENAR PAYMENT (APPROVAL REQUEST)</field>
+            <field name="model_id" search="[('model','=','account.payment')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[]</field>
+        </record>
+        <record id="automation_campo_paid_en_approvals" model="base.automation">
+            <field name="name">CAMPO PAID EN APPROVALS</field>
+            <field name="model_id" search="[('model','=','account.payment')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_pre_domain">[("x_studio_approval_request", "!=", False)]</field>
+        </record>
+        <record id="automation_asignar_links_de_aprobaciones_2" model="base.automation">
+            <field name="name">Asignar links de aprobaciones 2</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("origin", "!=", False)]</field>
+        </record>
+        <record id="automation_aprobacion_en_campo_de_po_source" model="base.automation">
+            <field name="name">APROBACION EN CAMPO DE PO SOURCE</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('origin', '!=', False)]</field>
+        </record>
+        <record id="automation_vendor_bill_approved_by_buyer" model="base.automation">
+            <field name="name">Vendor bill approved by buyer</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_archive</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('active', '=', False)]</field>
+            <field name="filter_pre_domain">[("activity_type_id", "in", [19])]</field>
+        </record>
+        <record id="automation_buyer_request_approval_for_payment" model="base.automation">
+            <field name="name">Buyer request approval for payment</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_archive</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('active', '=', False)]</field>
+            <field name="filter_pre_domain">[("activity_type_id", "in", [18])]</field>
+        </record>
+        <record id="automation_update_mail_activity_new_fields" model="base.automation">
+            <field name="name">Update mail.activity new fields</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_create</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">["&amp;", ("activity_type_id", "in", [4, 15, 18, 19, 20]), ("res_model_id", "in", [619])]</field>
+        </record>
+        <record id="automation_force_to_update_memo_in_payments" model="base.automation">
+            <field name="name">Force to update memo in payments</field>
+            <field name="model_id" search="[('model','=','account.move.line')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+        </record>
+        <record id="automation_reset_approval_entries_for_orden_de_compra" model="base.automation">
+            <field name="name">Reset approval entries for (Orden de compra)</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_state_set</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('state', '=', 'draft')]</field>
+            <field name="filter_pre_domain">[('state', '!=', 'draft')]</field>
+        </record>
+        <record id="automation_vendor_bill_approved_by_applicant" model="base.automation">
+            <field name="name">Vendor bill approved by applicant</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_archive</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('active', '=', False)]</field>
+            <field name="filter_pre_domain">[("activity_type_id", "in", [20])]</field>
+        </record>
+        <record id="automation_validar_proveedor_generico_en_approval" model="base.automation">
+            <field name="name">Validar proveedor GENERICO en Approval</field>
+            <field name="model_id" search="[('model','=','approval.request')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+        </record>
+        <record id="automation_xml_y_pdf_factura" model="base.automation">
+            <field name="name">XML y PDF factura</field>
+            <field name="model_id" search="[('model','=','ir.attachment')]"/>
+            <field name="trigger">on_create</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("public", "=", False)]</field>
+        </record>
+        <record id="automation_asignado_puede_archivar" model="base.automation">
+            <field name="name">Asignado puede archivar</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_archive</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('active', '=', False)]</field>
+            <field name="filter_pre_domain">[("activity_type_id", "in", [11])]</field>
+        </record>
+        <record id="automation_no_own_approval" model="base.automation">
+            <field name="name">No own approval</field>
+            <field name="model_id" search="[('model','=','approval.approver')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("status", "in", ["approved", "refused"])]</field>
+        </record>
+        <record id="automation_upd" model="base.automation">
+            <field name="name">Upd</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_create</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("res_model_id", "=", 839)]</field>
+        </record>
+        <record id="automation_reset_approval_entries_for_asiento_contable" model="base.automation">
+            <field name="name">Reset approval entries for (Asiento contable)</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_state_set</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('state', '=', 'draft')]</field>
+            <field name="filter_pre_domain">[('state', '!=', 'draft')]</field>
+        </record>
+        <record id="automation_notify_the_po_owner_after_all_approvals" model="base.automation">
+            <field name="name">Notify the PO owner after all approvals</field>
+            <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("approved", "!=", False)]</field>
+            <field name="filter_pre_domain">["&amp;", ("rule_id.method", "=", "button_confirm"), ("model", "=", "purchase.order")]</field>
+        </record>
+        <record id="automation_update_mail_activity_new_fields_2" model="base.automation">
+            <field name="name">Update mail.activity new fields</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_create</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">["&amp;", ("activity_type_id", "in", [4, 8]), ("res_model_id", "in", [693])]</field>
+        </record>
+        <record id="automation_notificar_aplicante" model="base.automation">
+            <field name="name">Notificar aplicante</field>
+            <field name="model_id" search="[('model','=','account.move.line')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[("purchase_line_id", "!=", False)]</field>
+            <field name="filter_pre_domain">[("purchase_line_id", "=", False)]</field>
+        </record>
+        <record id="automation_inmediate_paymente_request" model="base.automation">
+            <field name="name">Inmediate paymente request</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_state_set</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('state', '=', 'posted')]</field>
+            <field name="filter_pre_domain">[]</field>
+        </record>
+        <record id="automation_approval_done_activity_approves_approver" model="base.automation">
+            <field name="name">Approval: Done activity approves approver</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_archive</field>
+            <field name="active" eval="False"/>
+            <field name="filter_domain">[('active', '=', False), ('res_model', '=', 'approval.request'), ('activity_type_id', '=', 11)]</field>
+        </record>
+    </data>
+</odoo>

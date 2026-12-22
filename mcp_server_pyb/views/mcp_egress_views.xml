@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mcp_egress_list" model="ir.ui.view">
+        <field name="name">mcp.egress.list</field>
+        <field name="model">mcp.egress</field>
+        <field name="arch" type="xml">
+            <list string="Egress Budgets">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="daily_row_limit"/>
+                <field name="daily_byte_limit"/>
+                <field name="rows_used"/>
+                <field name="bytes_used"/>
+                <field name="usage_percent" widget="progressbar"/>
+                <field name="day"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mcp_egress_form" model="ir.ui.view">
+        <field name="name">mcp.egress.form</field>
+        <field name="model">mcp.egress</field>
+        <field name="arch" type="xml">
+            <form string="Egress Budget">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <field name="company_id" groups="base.group_multi_company"
+                           placeholder="Shared across every company"/>
+                    <group>
+                        <group string="Limits (per UTC day)">
+                            <field name="daily_row_limit"/>
+                            <field name="daily_byte_limit"/>
+                            <field name="warn_at_percent"/>
+                        </group>
+                        <group string="Today">
+                            <field name="day" readonly="1"/>
+                            <field name="rows_used" readonly="1"/>
+                            <field name="bytes_used" readonly="1"/>
+                            <field name="usage_percent" widget="progressbar" readonly="1"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        Counted across every read tool for the UTC day. Once a limit is
+                        reached the next read on any policy that shares this budget returns
+                        "approval required" naming this budget, until the daily reset.
+                    </p>
+                    <field name="policy_ids">
+                        <list><field name="name"/><field name="risk_ceiling"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mcp_egress" model="ir.actions.act_window">
+        <field name="name">Egress Budgets</field>
+        <field name="res_model">mcp.egress</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

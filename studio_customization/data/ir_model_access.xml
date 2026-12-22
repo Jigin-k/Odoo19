@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="repse_group_system_97bd8e31-14eb-426d-a34d-0cd56df7311c" model="ir.model.access" context="{'studio': True}">
+    <field name="group_id" ref="base.group_system"/>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">REPSE group_system</field>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_unlink" eval="True"/>
+    <field name="perm_write" eval="True"/>
+  </record>
+  <record id="repse_group_user_97f60a52-8f38-4e5f-b2fb-e145e361e640" model="ir.model.access" context="{'studio': True}">
+    <field name="group_id" ref="base.group_user"/>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">REPSE group_user</field>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="True"/>
+  </record>
+  <record id="repse_tags_group_sys_69b0581e-624d-4a22-90a5-8d26bb13d14d" model="ir.model.access" context="{'studio': True}">
+    <field name="group_id" ref="base.group_system"/>
+    <field name="model_id" ref="repse_tags_5c2ca38a-862e-4420-85c8-5fd84f21520e"/>
+    <field name="name">REPSE Tags group_system</field>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_unlink" eval="True"/>
+    <field name="perm_write" eval="True"/>
+  </record>
+  <record id="repse_tags_group_use_abb6c24f-a683-4a0a-9462-e2eec79c0836" model="ir.model.access" context="{'studio': True}">
+    <field name="group_id" ref="base.group_user"/>
+    <field name="model_id" ref="repse_tags_5c2ca38a-862e-4420-85c8-5fd84f21520e"/>
+    <field name="name">REPSE Tags group_user</field>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="True"/>
+  </record>
+</odoo>

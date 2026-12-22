@@ -1,0 +1,676 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="nuevo_campo_relacion_2b7d1f6e-094e-4d56-9c05-f0557cc2105e" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">datetime</field>
+    <field name="related">date</field>
+    <field name="field_description">Fecha límite</field>
+    <field name="model">approval.request</field>
+    <field name="model_id" ref="approvals.model_approval_request"/>
+    <field name="name">x_studio_fecha_lmite</field>
+    <field name="on_delete" eval="False"/>
+    <field name="readonly" eval="True"/>
+    <field name="store" eval="False"/>
+  </record>
+  <record id="nuevo_texto_purchase_5d103dc4-6a84-42b2-b1ad-9fc6c4b170ed" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Criterio de compra </field>
+    <field name="model">purchase.order</field>
+    <field name="model_id" ref="purchase.model_purchase_order"/>
+    <field name="name">x_studio_criterio_de_compra</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_texto_purchase_ee478805-02ce-429d-a222-4bbee22d2e0e" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Justificación de no alternativas</field>
+    <field name="model">purchase.order</field>
+    <field name="model_id" ref="purchase.model_purchase_order"/>
+    <field name="name">x_studio_justificacin_de_no_alternativas</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_many2many_purc_5734cb71-06aa-46c6-b76f-8d72cf738bfa" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2many</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Aprobaciones</field>
+    <field name="model">purchase.order</field>
+    <field name="model_id" ref="purchase.model_purchase_order"/>
+    <field name="name">x_studio_aprobaciones</field>
+    <field name="on_delete" eval="False"/>
+    <field name="relation">approval.request</field>
+    <field name="relation_table">x_approval_request_purchase_order_rel</field>
+  </record>
+  <record id="nuevo_monetario_purc_6fed705e-25f9-493b-8f34-198c669a039d" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">monetary</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Precio unitario proveedor </field>
+    <field name="model">purchase.order.line</field>
+    <field name="model_id" ref="purchase.model_purchase_order_line"/>
+    <field name="name">x_studio_precio_unitario_proveedor</field>
+    <field name="on_delete" eval="False"/>
+    <field name="currency_field">currency_id</field>
+  </record>
+  <record id="nuevo_seleccion_jour_accaaff3-cde7-4a12-9346-542ae710dc2d" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">selection</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">SAP bill state</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_sap_bill_state</field>
+    <field name="on_delete" eval="False"/>
+    <field name="selection">[('Pending to post', 'Pending to post'), ('Posted', 'Posted')]</field>
+  </record>
+  <record id="nuevo_texto_journal__e401eef4-f072-4ee6-aa9c-73313e60c5d5" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Description</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_description</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_seleccion_jour_5f3c33a3-c25b-48de-9d82-e66e33d2cf46" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">selection</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Payment approval process</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_approval_process</field>
+    <field name="on_delete" eval="False"/>
+    <field name="selection">[('NOT STARTED', 'NOT STARTED'), ('IN PROGRESS', 'IN PROGRESS'), ('AUTHORIZED', 'AUTHORIZED'), ('PAID', 'PAID')]</field>
+  </record>
+  <record id="nuevo_fecha_journal__7871b138-2807-4b1e-9af0-e086d386b0bc" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">date</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Confirmation date</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_confirmation_date</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_decimal_journa_c2f390f9-c382-423a-a2f2-aae76a431f1d" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">float</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Withholding</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_withholding</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_decimal_journa_5d3249ee-399d-425a-9963-68221c5fcb8f" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">float</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Withholding ISR</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_withholding_isr</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_decimal_journa_da11bdf5-3046-48f0-bfe0-55bed417b9e8" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">float</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Withholding IVA</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_withholding_iva</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_decimal_journa_7d5991f3-e2b5-4d80-bb3a-ed2d9e72d2f8" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">float</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Withholding MXN</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_withholding_mxn</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_decimal_journa_755f7617-ae6e-4d7f-bb7b-fea8fa095734" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">float</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Withholding ISR MXN</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_withholding_isr_mxn</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_decimal_journa_6daeb7c3-93f6-4bec-9f35-8ce285151630" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">float</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Withholding IVA MXN</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_withholding_iva_mxn</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_many2many_jour_d26b43f9-e28f-4399-9959-32e85bf8e378" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2many</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Receipt</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_receipt</field>
+    <field name="on_delete" eval="False"/>
+    <field name="relation">stock.picking</field>
+    <field name="relation_table">x_account_move_stock_picking_rel</field>
+  </record>
+  <record id="nuevo_texto_contact_12f9667a-96b6-44e1-83b3-fc5a85daed29" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Supplier ID</field>
+    <field name="model">res.partner</field>
+    <field name="model_id" ref="base.model_res_partner"/>
+    <field name="name">x_studio_supplier_id</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="descripcion_repse_e4dc945e-88ca-4cc4-bf78-c9d989e10c1e" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Descripción</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_name</field>
+    <field name="on_delete" eval="False"/>
+    <field name="required" eval="True"/>
+    <field name="tracking">1</field>
+    <field name="translate">standard</field>
+  </record>
+  <record id="activo_repse_a7063b39-17ff-4ae1-af03-b9d2afa16a36" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Activo</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_active</field>
+    <field name="on_delete" eval="False"/>
+    <field name="tracking">1</field>
+  </record>
+  <record id="fecha_repse_be670f6a-68ad-4227-8786-16c041b455c2" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">date</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Fecha</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_date</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="fecha_de_finalizacio_6dfbd39c-5389-4f0f-a7d5-7027dea0cbb0" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">datetime</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Fecha de finalización</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_date_stop</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="fecha_de_inicio_reps_718c83b4-9de6-4ded-9b24-ee6abdf2a2e2" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">datetime</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Fecha de inicio</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_date_start</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="secuencia_repse_1465ddbb-2733-448e-b5a9-0b56c66396a0" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">integer</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Secuencia</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_sequence</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="etiquetas_repse_e5bbf8b8-1f1a-43d8-bb21-fa920d0aa983" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2many</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Etiquetas</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_tag_ids</field>
+    <field name="on_delete" eval="False"/>
+    <field name="relation">x_repse_tag</field>
+    <field name="relation_table">x_repse_tag_rel</field>
+  </record>
+  <record id="nombre_repse_tags_a1a4b43f-c2a8-4828-9324-d17f1fc1fd0a" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Nombre</field>
+    <field name="model">x_repse_tag</field>
+    <field name="model_id" ref="repse_tags_5c2ca38a-862e-4420-85c8-5fd84f21520e"/>
+    <field name="name">x_name</field>
+    <field name="on_delete" eval="False"/>
+    <field name="required" eval="True"/>
+  </record>
+  <record id="color_repse_tags_5b3c1de8-4355-40ea-bdbf-ad00f3b7d822" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">integer</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Color</field>
+    <field name="model">x_repse_tag</field>
+    <field name="model_id" ref="repse_tags_5c2ca38a-862e-4420-85c8-5fd84f21520e"/>
+    <field name="name">x_color</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_many2one_repse_8507b8ec-a282-4765-a9fa-86101d2a21fb" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2one</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Contacto</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_contacto</field>
+    <field name="relation">res.partner</field>
+  </record>
+  <record id="nuevo_casilla_repse_84bdf6ef-f8ea-4cc9-8cad-55ffa60b07e5" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Es proveedor de servicios especializados</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_es_proveedor_de_servicios_especializados</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_5d3819d3-8d1b-4f61-a61d-bc6012c93c8a" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Inscripcion en el REPSE</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_inscripcion_en_el_repse</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_5be87564-f3f6-42c8-86e8-d43e48fe2849" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">CFDI de nomina de los trabajadores del servicio</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_cfdi_de_nomina_de_los_trabajadores_del_servicio</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_5a06d648-4c71-4d3b-b95e-76b79db3c281" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Declaración y Pago de ISR por retención del mes</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_declaracin_y_pago_de_isr_por_retencin_del_mes</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_c878a3e4-8588-4dba-85da-1d9da0bc5be1" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Declaración y Pago del IVA del mes</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_declaracin_y_pago_del_iva_del_mes</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_e3a045fe-d5ed-4bf6-b5b0-024e70af40a3" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Pago mensual de IMSS e INFONAVIT en planta</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_pago_mensual_de_imss_e_infonavit_en_planta</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_72e4999a-8807-4473-b157-af30240ec589" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Opinión de cumplimiento POSITIVA mensual ante el SAT</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_sat</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_b3ad63d3-ec1f-4729-93c8-5e5e0dc92096" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Opinión de cumplimiento POSITIVA mensual ante el IMSS</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_imss</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_5f1c2312-070b-4aeb-ad63-fbb286e95488" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Opinión de cumplimiento POSITIVA mensual de INFONAVIT</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_opinin_de_cumplimiento_positiva_mensual_de_infonavit</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_5da43bba-89a6-4bf7-ac94-9168129a7d3b" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Acuse de cumplimiento cuatrimestral IMSS e INFONAVIT</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_acuse_de_cumplimiento_cuatrimestral_imss_e_infonavit</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_casilla_repse_bb8ed38c-19ba-4e21-8b9a-a1974b01550f" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Bitácoras y documentos que prueben el servicio</field>
+    <field name="model">x_repse</field>
+    <field name="model_id" ref="repse_1c939cab-14ab-4654-b76b-700dd2717354"/>
+    <field name="name">x_studio_bitcoras_y_documentos_que_prueben_el_servicio</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_one2many_conta_e93254ca-7989-4f64-a1ce-9b034293d8f5" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">one2many</field>
+    <field name="field_description">REPSE</field>
+    <field name="model">res.partner</field>
+    <field name="model_id" ref="base.model_res_partner"/>
+    <field name="name">x_studio_repse</field>
+    <field name="on_delete" eval="False"/>
+    <field name="relation">x_repse</field>
+    <field name="relation_field">x_studio_contacto</field>
+  </record>
+  <record id="new_many2many_employ_b1d341b8-0084-4309-8703-714c905b9e6b" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2many</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Cuentas analiticas</field>
+    <field name="model">hr.employee</field>
+    <field name="model_id" ref="hr.model_hr_employee"/>
+    <field name="name">x_studio_cuentas_analiticas</field>
+    <field name="on_delete" eval="False"/>
+    <field name="relation">account.analytic.account</field>
+    <field name="relation_table">x_account_analytic_account_hr_employee_rel</field>
+  </record>
+  <record id="new_many2one_purchas_1653f996-4a44-4069-b593-6ecb2d76348b" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2one</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Solicitante</field>
+    <field name="model">purchase.order.line</field>
+    <field name="model_id" ref="purchase.model_purchase_order_line"/>
+    <field name="name">x_studio_solicitante</field>
+    <field name="relation">hr.employee</field>
+  </record>
+  <record id="new_decimal_journal__e52249eb-e973-4892-a24f-08ee88b3219a" model="ir.model.fields" context="{'studio': True}">
+    <field name="compute"><![CDATA[for record in self:
+    record['x_studio_tipo_de_cambio'] = 1 / record['invoice_currency_rate'] if record['invoice_currency_rate'] != 0 else 1]]></field>
+    <field name="ttype">float</field>
+    <field name="depends">invoice_currency_rate</field>
+    <field name="field_description">Exchange rate</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_tipo_de_cambio</field>
+    <field name="on_delete" eval="False"/>
+    <field name="readonly" eval="True"/>
+  </record>
+  <record id="new_text_approval_re_bad25a06-9dc7-4cb0-a579-33a2d2a6453c" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Brief description </field>
+    <field name="model">approval.request</field>
+    <field name="model_id" ref="approvals.model_approval_request"/>
+    <field name="name">x_studio_brief_description</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="new_selection_approv_8b198355-8d93-45b3-8558-0607423fc381" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">selection</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Transfer type</field>
+    <field name="model">approval.request</field>
+    <field name="model_id" ref="approvals.model_approval_request"/>
+    <field name="name">x_studio_transfer_type</field>
+    <field name="on_delete" eval="False"/>
+    <field name="selection">[('INTERNAL TRANSFER', 'INTERNAL TRANSFER'), ('FORWARD TRANSACTION', 'FORWARD TRANSACTION'), ('SPOT CHANGE', 'SPOT CHANGE')]</field>
+  </record>
+  <record id="new_many2one_approva_51aaa12a-176e-48a4-9bc5-bfd255ff0de9" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2one</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Currency</field>
+    <field name="model">approval.request</field>
+    <field name="model_id" ref="approvals.model_approval_request"/>
+    <field name="name">x_studio_currency</field>
+    <field name="relation">res.currency</field>
+  </record>
+  <record id="new_checkbox_approva_4813ec11-2f24-41f7-b362-867f9632dc29" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Paid</field>
+    <field name="model">approval.request</field>
+    <field name="model_id" ref="approvals.model_approval_request"/>
+    <field name="name">x_studio_paid</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="new_selection_paymen_2afe577f-bd52-4733-937f-ab9a4b4a7005" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">selection</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Internal payment type</field>
+    <field name="model">account.payment</field>
+    <field name="model_id" ref="account.model_account_payment"/>
+    <field name="name">x_studio_internal_payment_type</field>
+    <field name="on_delete" eval="False"/>
+    <field name="selection">[('NORMAL TRANSFER', 'NORMAL TRANSFER'), ('CHECK', 'CHECK'), ('PREPAYMENT TRANSFER', 'PREPAYMENT TRANSFER')]</field>
+  </record>
+  <record id="new_many2one_payment_f252aa59-9596-4c39-b021-bbee1fb1721f" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2one</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Approval request</field>
+    <field name="model">account.payment</field>
+    <field name="model_id" ref="account.model_account_payment"/>
+    <field name="name">x_studio_approval_request</field>
+    <field name="relation">approval.request</field>
+  </record>
+  <record id="new_many2one_payment_94a18d96-c445-4a44-b13c-d0004979d549" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2one</field>
+    <field name="related">journal_id.default_account_id</field>
+    <field name="field_description">Bank account</field>
+    <field name="model">account.payment</field>
+    <field name="model_id" ref="account.model_account_payment"/>
+    <field name="name">x_studio_bank_account</field>
+    <field name="readonly" eval="True"/>
+    <field name="relation">account.account</field>
+  </record>
+  <record id="new_checkbox_payment_2dea48a0-7541-4fb1-90ba-4ac833b92157" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Adjunto voucher?</field>
+    <field name="model">account.payment</field>
+    <field name="model_id" ref="account.model_account_payment"/>
+    <field name="name">x_studio_adjunto_voucher</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="new_checkbox_journal_0622ef9b-9712-443b-91f4-5a553e1f9f4f" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Applicant</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_applicant</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="new_text_activity_87b54ee9-aa1a-4791-a7f9-70d71cc1cfa2" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Vendor name</field>
+    <field name="model">mail.activity</field>
+    <field name="model_id" ref="mail.model_mail_activity"/>
+    <field name="name">x_studio_vendor_name</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="new_text_activity_5e4356f3-db21-4cfb-8c9b-44732875e04f" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">General description</field>
+    <field name="model">mail.activity</field>
+    <field name="model_id" ref="mail.model_mail_activity"/>
+    <field name="name">x_studio_general_description</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="new_many2one_activit_f731910a-cdb4-4949-a67a-2703ed02ea10" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2one</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Transaction currency</field>
+    <field name="model">mail.activity</field>
+    <field name="model_id" ref="mail.model_mail_activity"/>
+    <field name="name">x_studio_transaction_currency</field>
+    <field name="relation">res.currency</field>
+  </record>
+  <record id="new_monetary_activit_9f8128d9-e567-497c-ae67-acba3b0dfd32" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">monetary</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Total amount</field>
+    <field name="model">mail.activity</field>
+    <field name="model_id" ref="mail.model_mail_activity"/>
+    <field name="name">x_studio_total_amount</field>
+    <field name="on_delete" eval="False"/>
+    <field name="currency_field">x_studio_transaction_currency</field>
+  </record>
+  <record id="new_many2one_purchas_fa48c251-5a92-4e8f-a303-93069dc70439" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2one</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Approval source</field>
+    <field name="model">purchase.order</field>
+    <field name="model_id" ref="purchase.model_purchase_order"/>
+    <field name="name">x_studio_approval_source</field>
+    <field name="relation">approval.request</field>
+  </record>
+  <record id="new_text_journal_ent_070cc6ba-13be-4ebd-9c26-6a5dc4baa87e" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="related">partner_id.x_studio_supplier_id</field>
+    <field name="field_description">Supplier ID</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_supplier_id</field>
+    <field name="on_delete" eval="False"/>
+    <field name="readonly" eval="True"/>
+  </record>
+  <record id="new_text_journal_ent_a0ae3a8b-48bb-4cfb-a315-529ffa8d29c4" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="related">partner_id.vat</field>
+    <field name="field_description">RFC</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_rfc</field>
+    <field name="on_delete" eval="False"/>
+    <field name="readonly" eval="True"/>
+    <field name="tracking">5</field>
+  </record>
+  <record id="new_text_journal_ent_828c0902-e38b-4634-b4d0-a5fb64cd5573" model="ir.model.fields" context="{'studio': True}">
+    <field name="compute"><![CDATA[for record in self:
+    pagos = (
+        record.line_ids.matched_credit_ids.mapped('credit_move_id.move_id') |
+        record.line_ids.matched_debit_ids.mapped('debit_move_id.move_id')
+    ).filtered_domain([('journal_id.type', 'in', ('bank', 'cash'))])
+
+    record['x_studio_payment_folio'] = pagos[0].name if pagos else ''
+]]></field>
+    <field name="ttype">char</field>
+    <field name="depends">line_ids, line_ids.matched_credit_ids</field>
+    <field name="field_description">Payment folio</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_payment_folio</field>
+    <field name="on_delete" eval="False"/>
+    <field name="readonly" eval="True"/>
+  </record>
+  <record id="new_date_journal_ent_bd2f585c-ca29-4ba5-8db4-d453c0876f35" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">date</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Payment date</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_payment_date</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="new_monetary_journal_d251ac19-ecd8-498d-be13-66e58d4fceb3" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">monetary</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">VAT</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_vat</field>
+    <field name="on_delete" eval="False"/>
+    <field name="currency_field">currency_id</field>
+  </record>
+  <record id="new_monetary_journal_ec7eb7ec-edba-4f8b-aa8e-01c6980a3fde" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">monetary</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">VAT MXN</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_vat_mxn</field>
+    <field name="on_delete" eval="False"/>
+    <field name="currency_field">company_currency_id</field>
+  </record>
+  <record id="nuevo_casilla_journa_f0b52967-d075-4dc1-b228-1e73e9374cb4" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Buyer</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_buyer</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_texto_journal__5141773d-335a-4ff7-ad47-d6acef56546d" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">EDI Payment Policy</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_edi_payment_policy</field>
+    <field name="on_delete" eval="False"/>
+    <field name="tracking">10</field>
+  </record>
+  <record id="nuevo_casilla_paymen_3e383b44-4997-42a2-9c74-617676f17bb6" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">boolean</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">CFDI de pago</field>
+    <field name="model">account.payment</field>
+    <field name="model_id" ref="account.model_account_payment"/>
+    <field name="name">x_studio_cfdi_de_pago</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+  <record id="nuevo_decimal_purcha_603e9d33-7aa2-4f46-a0d7-d51fb3b1d467" model="ir.model.fields" context="{'studio': True}">
+    <field name="compute"><![CDATA[for record in self:
+    record['x_studio_pending_qty'] = record['product_uom_qty'] - record['qty_received']]]></field>
+    <field name="ttype">float</field>
+    <field name="field_description">Pending qty</field>
+    <field name="model">purchase.order.line</field>
+    <field name="model_id" ref="purchase.model_purchase_order_line"/>
+    <field name="name">x_studio_pending_qty</field>
+    <field name="on_delete" eval="False"/>
+    <field name="readonly" eval="True"/>
+    <field name="selectable" eval="False"/>
+    <field name="store" eval="False"/>
+  </record>
+  <record id="nuevo_monetario_purc_686de72e-db45-43c3-8cf5-b6f9caf87788" model="ir.model.fields" context="{'studio': True}">
+    <field name="compute"><![CDATA[for record in self:
+    record['x_studio_pending_value'] = record['x_studio_pending_qty'] * record['price_unit']]]></field>
+    <field name="ttype">monetary</field>
+    <field name="field_description">Pending value</field>
+    <field name="model">purchase.order.line</field>
+    <field name="model_id" ref="purchase.model_purchase_order_line"/>
+    <field name="name">x_studio_pending_value</field>
+    <field name="on_delete" eval="False"/>
+    <field name="readonly" eval="True"/>
+    <field name="selectable" eval="False"/>
+    <field name="store" eval="False"/>
+    <field name="currency_field">currency_id</field>
+  </record>
+  <record id="nuevo_many2one_journ_9c57bbef-797f-4df2-83e5-22a3632d72ea" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">many2one</field>
+    <field name="related">partner_bank_id.currency_id</field>
+    <field name="field_description">Recipient Bank Currency</field>
+    <field name="model">account.move</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="name">x_studio_recipient_bank_currency</field>
+    <field name="readonly" eval="True"/>
+    <field name="relation">res.currency</field>
+    <field name="tracking">100</field>
+  </record>
+  <record id="nuevo_texto_purchase_03ffb0b3-be4d-44b7-926e-747a7ea6c000" model="ir.model.fields" context="{'studio': True}">
+    <field name="ttype">char</field>
+    <field name="copied" eval="True"/>
+    <field name="field_description">Brief Description</field>
+    <field name="model">purchase.order</field>
+    <field name="model_id" ref="purchase.model_purchase_order"/>
+    <field name="name">x_studio_brief_description_1</field>
+    <field name="on_delete" eval="False"/>
+  </record>
+</odoo>

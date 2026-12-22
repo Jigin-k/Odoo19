@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="module_category_mcp" model="ir.module.category">
+            <field name="name">MCP Server</field>
+            <field name="description">Model Context Protocol server, keys, policies and AI change-sets.</field>
+            <field name="sequence">45</field>
+        </record>
+
+        <record id="res_groups_privilege_mcp" model="res.groups.privilege">
+            <field name="name">MCP Server</field>
+            <field name="sequence">45</field>
+            <field name="category_id" ref="module_category_mcp"/>
+        </record>
+
+        <record id="group_mcp_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_mcp"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Own bearer keys, use the Playground, see their own change-sets and call log.</field>
+        </record>
+
+        <record id="group_mcp_operator" model="res.groups">
+            <field name="name">Operator</field>
+            <field name="sequence">15</field>
+            <field name="privilege_id" ref="res_groups_privilege_mcp"/>
+            <field name="implied_ids" eval="[(4, ref('group_mcp_user'))]"/>
+            <field name="comment">Author DB-defined tools, MCP prompts and pinned resources.</field>
+        </record>
+
+        <record id="group_mcp_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_mcp"/>
+            <field name="implied_ids" eval="[(4, ref('group_mcp_operator'))]"/>
+            <field name="comment">Manage every key, access policy and egress budget; see all change-sets and logs; press Undo.</field>
+        </record>
+
+        <record id="group_mcp_admin" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="sequence">30</field>
+            <field name="privilege_id" ref="res_groups_privilege_mcp"/>
+            <field name="implied_ids" eval="[(4, ref('group_mcp_manager'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Configure the OAuth authorization server, the content trust rules and the settings page.</field>
+        </record>
+
+
+        <record id="rule_mcp_key_own" model="ir.rule">
+            <field name="name">MCP key: own keys</field>
+            <field name="model_id" ref="model_mcp_key"/>
+            <field name="domain_force">['|', ('user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_mcp_user'))]"/>
+        </record>
+        <record id="rule_mcp_key_all" model="ir.rule">
+            <field name="name">MCP key: all keys</field>
+            <field name="model_id" ref="model_mcp_key"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_mcp_manager'))]"/>
+        </record>
+
+        <record id="rule_mcp_changeset_own" model="ir.rule">
+            <field name="name">MCP change-set: own</field>
+            <field name="model_id" ref="model_mcp_changeset"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_mcp_user'))]"/>
+        </record>
+        <record id="rule_mcp_changeset_all" model="ir.rule">
+            <field name="name">MCP change-set: all</field>
+            <field name="model_id" ref="model_mcp_changeset"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_mcp_manager'))]"/>
+        </record>
+
+        <record id="rule_mcp_log_own" model="ir.rule">
+            <field name="name">MCP log: own</field>
+            <field name="model_id" ref="model_mcp_log"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_mcp_user'))]"/>
+        </record>
+        <record id="rule_mcp_log_all" model="ir.rule">
+            <field name="name">MCP log: all</field>
+            <field name="model_id" ref="model_mcp_log"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_mcp_manager'))]"/>
+        </record>
+
+        <record id="rule_mcp_task_own" model="ir.rule">
+            <field name="name">MCP task: own</field>
+            <field name="model_id" ref="model_mcp_task"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_mcp_user'))]"/>
+        </record>
+        <record id="rule_mcp_task_all" model="ir.rule">
+            <field name="name">MCP task: all</field>
+            <field name="model_id" ref="model_mcp_task"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_mcp_manager'))]"/>
+        </record>
+
+        <record id="rule_mcp_key_company" model="ir.rule">
+            <field name="name">MCP key: multi-company</field>
+            <field name="model_id" ref="model_mcp_key"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_mcp_policy_company" model="ir.rule">
+            <field name="name">MCP policy: multi-company</field>
+            <field name="model_id" ref="model_mcp_policy"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_mcp_egress_company" model="ir.rule">
+            <field name="name">MCP egress budget: multi-company</field>
+            <field name="model_id" ref="model_mcp_egress"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_mcp_log_company" model="ir.rule">
+            <field name="name">MCP log: multi-company</field>
+            <field name="model_id" ref="model_mcp_log"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_mcp_task_company" model="ir.rule">
+            <field name="name">MCP task: multi-company</field>
+            <field name="model_id" ref="model_mcp_task"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_mcp_changeset_company" model="ir.rule">
+            <field name="name">MCP change-set: multi-company</field>
+            <field name="model_id" ref="model_mcp_changeset"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_mcp_resource_company" model="ir.rule">
+            <field name="name">MCP resource: multi-company</field>
+            <field name="model_id" ref="model_mcp_resource"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_mcp_tool_company" model="ir.rule">
+            <field name="name">MCP tool: multi-company</field>
+            <field name="model_id" ref="model_mcp_tool"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+        <record id="rule_mcp_prompt_company" model="ir.rule">
+            <field name="name">MCP prompt: multi-company</field>
+            <field name="model_id" ref="model_mcp_prompt"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+
+    </data>
+</odoo>

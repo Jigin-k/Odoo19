@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_quick_sale_config,quick.sale.config,model_quick_sale_config,base.group_user,1,1,1,1
+access_quick_sale_entry,quick.sale.entry,model_quick_sale_entry,base.group_user,1,1,1,1
+access_quick_sale_entry_line,quick.sale.entry.line,model_quick_sale_entry_line,base.group_user,1,1,1,1

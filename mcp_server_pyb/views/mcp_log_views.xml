@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mcp_log_list" model="ir.ui.view">
+        <field name="name">mcp.log.list</field>
+        <field name="model">mcp.log</field>
+        <field name="arch" type="xml">
+            <list string="MCP Call Log" create="false"
+                  decoration-danger="status == 'error'"
+                  decoration-warning="status in ('denied','rate_limited','approval_required')">
+                <field name="create_date"/>
+                <field name="surface"/>
+                <field name="tool_name"/>
+                <field name="method"/>
+                <field name="user_id"/>
+                <field name="key_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="status"/>
+                <field name="duration_ms"/>
+                <field name="result_rows" optional="show"/>
+                <field name="result_bytes" optional="hide"/>
+                <field name="protocol_revision" optional="hide"/>
+                <field name="ip" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mcp_log_form" model="ir.ui.view">
+        <field name="name">mcp.log.form</field>
+        <field name="model">mcp.log</field>
+        <field name="arch" type="xml">
+            <form string="MCP Call" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="surface"/>
+                            <field name="tool_name"/>
+                            <field name="method"/>
+                            <field name="protocol_revision"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="key_id"/>
+                            <field name="agent_ref"/>
+                            <field name="status"/>
+                            <field name="ip"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="duration_ms"/>
+                        <field name="result_rows"/>
+                        <field name="result_bytes"/>
+                        <field name="changeset_id"/>
+                        <field name="error_message" invisible="not error_message"/>
+                    </group>
+                    <separator string="Arguments (redacted)"/>
+                    <field name="arguments" widget="code" options="{'mode': 'python'}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mcp_log_search" model="ir.ui.view">
+        <field name="name">mcp.log.search</field>
+        <field name="model">mcp.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="tool_name"/>
+                <field name="user_id"/>
+                <field name="key_id"/>
+                <filter name="errors" string="Errors" domain="[('status','=','error')]"/>
+                <filter name="denied" string="Denied" domain="[('status','in',('denied','rate_limited','approval_required'))]"/>
+                <group>
+                    <filter name="by_surface" string="Surface" context="{'group_by': 'surface'}"/>
+                    <filter name="by_tool" string="Tool" context="{'group_by': 'tool_name'}"/>
+                    <filter name="by_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="by_user" string="User" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mcp_log" model="ir.actions.act_window">
+        <field name="name">Call Log</field>
+        <field name="res_model">mcp.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

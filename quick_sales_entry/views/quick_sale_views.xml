@@ -1,0 +1,86 @@
+<odoo>
+    <record id="view_quick_sale_entry_list" model="ir.ui.view">
+        <field name="name">quick.sale.entry.list</field>
+        <field name="model">quick.sale.entry</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date" string="Date"/>
+                <field name="partner_id"/>
+                <field name="amount_total"/>
+                <field name="invoice_id"/>
+                <field name="picking_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_quick_sale_entry_form" model="ir.ui.view">
+        <field name="name">quick.sale.entry.form</field>
+        <field name="model">quick.sale.entry</field>
+        <field name="arch" type="xml">
+            <form string="Quick Sale">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm Sale" class="btn-primary" invisible="state == 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" options="{'no_create': False}" readonly="state == 'done'"/>
+                            <field name="allow_price_edit" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="barcode" placeholder="Scan barcode..." invisible="state == 'done'"/>
+                            <field name="invoice_id" invisible="not invoice_id"/>
+                            <field name="picking_id" invisible="not picking_id"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state == 'done'">
+                        <list editable="bottom">
+                            <field name="product_id" options="{'no_create': True}"/>
+                            <field name="available_qty" readonly="1"/>
+                            <field name="quantity"/>
+                            <field name="price_unit" readonly="not parent.allow_price_edit" force_save="1"/>
+                            <field name="discount"/>
+                            <field name="subtotal" readonly="1"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="amount_total" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_quick_sale_entry" model="ir.actions.act_window">
+        <field name="name">Quick Sale Entry</field>
+        <field name="res_model">quick.sale.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="view_quick_sale_config_form" model="ir.ui.view">
+        <field name="name">quick.sale.config.form</field>
+        <field name="model">quick.sale.config</field>
+        <field name="arch" type="xml">
+            <form string="Quick Sale Settings">
+                <sheet>
+                    <group>
+                        <field name="name" invisible="1"/>
+                        <field name="default_partner_id"/>
+                        <field name="default_journal_id"/>
+                        <field name="auto_payment"/>
+                        <field name="allow_price_edit"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_quick_sale_config" model="ir.actions.act_window">
+        <field name="name">Quick Sale Settings</field>
+        <field name="res_model">quick.sale.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

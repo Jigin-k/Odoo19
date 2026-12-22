@@ -1,0 +1,35 @@
+<odoo>
+    <record id="action_quick_sale" model="ir.actions.client">
+        <field name="name">Quick Sale</field>
+        <field name="tag">quick_sale.screen</field>
+    </record>
+
+    <menuitem id="menu_quick_sale" name="Quick Sales" action="action_quick_sale"
+              groups="account.group_account_invoice"/>
+
+    <record id="settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.quick.sale</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Quick Sales" name="quick_sale">
+                    <block title="Quick Sales">
+                        <setting string="Default Customer">
+                            <field name="qs_customer_id"/>
+                        </setting>
+                        <setting string="Default Payment Journal">
+                            <field name="qs_journal_id" domain="[('type', 'in', ('cash', 'bank')), ('company_id', '=', company_id)]"/>
+                        </setting>
+                        <setting string="Auto Payment">
+                            <field name="qs_auto_payment"/>
+                        </setting>
+                        <setting string="Allow Price Edit">
+                            <field name="qs_allow_price_edit"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

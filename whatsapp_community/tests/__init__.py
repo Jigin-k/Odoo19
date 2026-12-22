@@ -1,0 +1,2 @@
+from . import test_wacloud_account_and_messaging
+from . import test_wacloud_broadcast_bot_automation

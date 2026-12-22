@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="goods_order_page" name="Goods Order">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="container py-5" id="goods-order-page"
+                         t-att-data-initial-cart="initial_cart">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-10">
+                            <h1 class="mb-2">Create a Sales Order</h1>
+                            <p class="text-muted mb-4">Choose goods, select a customer, and create a quotation.</p>
+                            <div t-if="error" class="alert alert-danger" role="alert">
+                                <t t-esc="error"/>
+                            </div>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text" aria-hidden="true">
+                                    <i class="fa fa-search"/>
+                                </span>
+                                <input type="search" class="form-control" id="goods-search"
+                                       placeholder="Search products by name..." aria-label="Search products by name"/>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span><strong id="cart-item-count">0</strong> items in cart</span>
+                                <button type="button" class="btn btn-primary" id="open-checkout">
+                                    Create Sales Order
+                                </button>
+                            </div>
+                            <form action="/goods/order/create" method="post" id="goods-order-form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="cart_json" id="cart-json" t-att-value="initial_cart"/>
+                                <div class="list-group mb-4" id="goods-product-list">
+                                    <div t-foreach="products" t-as="product"
+                                         class="list-group-item d-flex justify-content-between align-items-center gap-3 goods-product"
+                                         t-att-data-product-id="product.id"
+                                         t-att-data-product-name="product.display_name">
+                                        <div class="flex-grow-1">
+                                            <div class="fw-semibold" t-esc="product.display_name"/>
+                                            <div class="text-muted">
+                                                <span t-field="product.list_price"
+                                                      t-options="{'widget': 'monetary', 'display_currency': company_currency}"/>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="badge text-bg-secondary goods-product-quantity">0</span>
+                                            <button type="button" class="btn btn-outline-primary add-goods-product">
+                                                Add to Cart
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div t-if="not products" class="alert alert-info mb-0">
+                                        No Goods products are currently available.
+                                    </div>
+                                </div>
+                                <div id="goods-checkout" class="card card-body mb-4 d-none">
+                                    <h2 class="h5">Select a customer</h2>
+                                    <label for="goods-customer" class="form-label">Customer</label>
+                                    <select id="goods-customer" name="partner_id" class="form-select" disabled="disabled">
+                                        <option value="">Choose a customer...</option>
+                                        <option t-foreach="customers" t-as="customer"
+                                                t-att-value="customer.id"
+                                                t-att-selected="customer.id == selected_customer_id and 'selected' or None"
+                                                t-esc="customer.display_name"/>
+                                    </select>
+                                    <div class="d-flex gap-2 mt-3">
+                                        <button type="button" class="btn btn-secondary" id="cancel-checkout">Back</button>
+                                        <button type="submit" class="btn btn-success">Confirm</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="goods_order_confirmation" name="Goods Order Confirmation">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="alert alert-success">
+                                <h1 class="h3">Sales quotation created</h1>
+                                <p class="mb-0">Quotation <strong t-esc="order.name"/> was created for
+                                    <strong t-esc="order.partner_id.display_name"/>.</p>
+                            </div>
+                            <p>The quotation is available in the Odoo Sales application.</p>
+                            <a href="/goods/order" class="btn btn-primary">Create another order</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

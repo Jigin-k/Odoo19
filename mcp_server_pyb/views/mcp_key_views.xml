@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="action_mcp_key_new" model="ir.actions.act_window">
+        <field name="name">New API Key</field>
+        <field name="res_model">mcp.key.new</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_mcp_key_new_form" model="ir.ui.view">
+        <field name="name">mcp.key.new.form</field>
+        <field name="model">mcp.key.new</field>
+        <field name="arch" type="xml">
+            <form string="New API Key">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Claude Desktop - Finance"/></h1>
+                    </div>
+                    <group>
+                        <field name="user_id"/>
+                        <field name="scope"/>
+                        <field name="policy_id"/>
+                        <field name="expiry"/>
+                        <field name="ip_allow" placeholder="e.g. 203.0.113.4 10.0.0.0/8"/>
+                    </group>
+                    <p class="text-muted">
+                        The secret is generated on <strong>Generate Key</strong> and shown
+                        once. Only its salted SHA-256 hash is stored.
+                    </p>
+                </sheet>
+                <footer>
+                    <button name="action_create_key" type="object" string="Generate Key"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mcp_key_show_form" model="ir.ui.view">
+        <field name="name">mcp.key.show.form</field>
+        <field name="model">mcp.key.show</field>
+        <field name="arch" type="xml">
+            <form string="API Key Ready">
+                <sheet>
+                    <h3 class="fw-bold">Copy your key now</h3>
+                    <div invisible="not secret">
+                        <p>
+                            Here is the secret for <field name="name" readonly="1" class="oe_inline"/>.
+                            Hand it to the MCP client as a <code>Bearer</code> token.
+                        </p>
+                        <p><code><field name="secret" readonly="1" class="oe_inline"/></code></p>
+                        <p class="alert alert-warning" role="alert">
+                            <strong>It is not stored and cannot be retrieved later.</strong>
+                            If you lose it, open the key and press <em>Rotate Secret</em>.
+                        </p>
+                    </div>
+                    <div invisible="secret" class="alert alert-info" role="status">
+                        This secret is no longer available. Open the key and press
+                        <em>Rotate Secret</em> to issue a new one.
+                    </div>
+                </sheet>
+                <footer>
+                    <button special="cancel" string="Done" class="btn-primary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_mcp_key_list" model="ir.ui.view">
+        <field name="name">mcp.key.list</field>
+        <field name="model">mcp.key</field>
+        <field name="arch" type="xml">
+            <list string="MCP Keys" create="false">
+                <header>
+                    <button name="%(mcp_server_pyb.action_mcp_key_new)d" type="action"
+                            string="New Key" class="btn-primary" display="always"/>
+                </header>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="scope"/>
+                <field name="policy_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="last_four"/>
+                <field name="expiry" optional="show"/>
+                <field name="ip_allow" optional="hide"/>
+                <field name="last_used" optional="show"/>
+                <field name="use_count" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mcp_key_form" model="ir.ui.view">
+        <field name="name">mcp.key.form</field>
+        <field name="model">mcp.key</field>
+        <field name="arch" type="xml">
+            <form string="MCP Key" create="false" duplicate="false">
+                <header>
+                    <button name="action_rotate" type="object" string="Rotate Secret"
+                            class="btn-secondary"
+                            confirm="Issue a new secret? The current one keeps working until the grace window ends."/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Claude Desktop - Finance"/></h1>
+                    </div>
+                    <div class="text-muted">
+                        The secret is shown only once, when the key is created or rotated -
+                        it is never stored, so it cannot be shown again. Use
+                        <strong>Rotate Secret</strong> to issue a fresh one.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="scope"/>
+                            <field name="policy_id"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   placeholder="Shared across every company"/>
+                        </group>
+                        <group>
+                            <field name="expiry"/>
+                            <field name="ip_allow" placeholder="e.g. 203.0.113.4 10.0.0.0/8"/>
+                            <field name="last_four" readonly="1"/>
+                            <field name="last_used" readonly="1"/>
+                            <field name="use_count" readonly="1"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group string="Rotation" invisible="not rotated_from_id and not rotation_grace_until">
+                        <field name="rotated_from_id" readonly="1"/>
+                        <field name="rotation_grace_until" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mcp_key" model="ir.actions.act_window">
+        <field name="name">API Keys</field>
+        <field name="res_model">mcp.key</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a bearer key</p>
+            <p>Use <strong>New Key</strong> above. The shown-once secret goes to an MCP
+               client (Claude Desktop, Cursor, ...) as a Bearer token.</p>
+        </field>
+    </record>
+
+</odoo>

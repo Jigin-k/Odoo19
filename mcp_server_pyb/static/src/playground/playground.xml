@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mcp_server_pyb.Playground">
+        <div class="o_mcp_playground o_action d-flex flex-column h-100 p-3">
+            <div class="d-flex align-items-baseline mb-3">
+                <h2 class="me-2">MCP Playground</h2>
+                <small class="text-muted">Discover tools, run them live against <code t-esc="endpoint"/>, and copy client config.</small>
+            </div>
+
+            <div class="input-group input-group-sm mb-3" style="max-width: 640px;">
+                <span class="input-group-text">Bearer token</span>
+                <input type="password" class="form-control" autocomplete="off"
+                       placeholder="mcp.key secret (mcpk_...) or OAuth access token (mcpat_...)"
+                       t-att-value="state.token" t-on-change="onToken"/>
+            </div>
+
+            <div t-if="state.loading" class="text-muted">Loading tools...</div>
+            <div t-elif="state.error" class="alert alert-warning" t-esc="state.error"/>
+
+            <div t-else="" class="row flex-grow-1 overflow-hidden">
+                <div class="col-4 overflow-auto border-end">
+                    <div class="o_mcp_tool_group" t-foreach="groupedTools" t-as="group" t-key="group.category">
+                        <div class="o_mcp_tool_category px-2 py-1 small text-uppercase fw-bold text-muted bg-light border-bottom">
+                            <t t-esc="group.category"/>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            <button t-foreach="group.tools" t-as="tool" t-key="tool.name"
+                                    type="button"
+                                    class="list-group-item list-group-item-action"
+                                    t-att-class="{ active: state.selected and state.selected.name === tool.name }"
+                                    t-on-click="() => this.select(tool)">
+                                <div class="d-flex justify-content-between">
+                                    <code t-esc="tool.name"/>
+                                    <span class="badge text-bg-secondary" t-esc="tool._meta and tool._meta.risk"/>
+                                </div>
+                                <small class="text-muted d-block text-truncate" t-esc="tool.description"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-8 overflow-auto ps-3">
+                    <t t-if="state.selected">
+                        <h4 class="d-flex align-items-center gap-2">
+                            <code t-esc="state.selected.name"/>
+                            <span t-if="state.selected._meta and state.selected._meta.writes"
+                                  class="badge text-bg-warning">writes</span>
+                            <span t-if="state.selected._meta and state.selected._meta.source === 'db'"
+                                  class="badge text-bg-info">db tool</span>
+                        </h4>
+                        <p class="text-muted" t-esc="state.selected.description"/>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <h6>Input schema</h6>
+                                <pre class="bg-light p-2 rounded"><t t-esc="pretty(state.selected.inputSchema)"/></pre>
+                            </div>
+                            <div class="col-6">
+                                <h6>Arguments (JSON)</h6>
+                                <textarea class="form-control font-monospace" rows="10"
+                                          t-key="state.selected.name" t-on-input="onArgs"
+                                          t-esc="state.argsText"/>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 my-2">
+                            <button class="btn btn-primary btn-sm" t-on-click="run"
+                                    t-att-disabled="state.running">
+                                <t t-if="state.running">Running...</t>
+                                <t t-else="">Run</t>
+                            </button>
+                            <small class="text-muted">POST /mcp &#8226; method <code>tools/call</code></small>
+                        </div>
+
+                        <t t-if="state.response">
+                            <h6 t-att-class="state.responseOk ? 'text-success' : 'text-danger'">
+                                Response
+                            </h6>
+                            <pre t-att-class="'p-2 rounded ' + (state.responseOk ? 'bg-light' : 'bg-danger-subtle')"><t t-esc="state.response"/></pre>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <p class="text-muted">Select a tool to see its schema and run it.</p>
+                    </t>
+
+                    <hr/>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <h6 class="m-0">Client configuration</h6>
+                        <select class="form-select form-select-sm w-auto" t-on-change="onClient">
+                            <option value="claude">Claude Code / Desktop</option>
+                            <option value="cursor">Cursor</option>
+                            <option value="vscode">VS Code</option>
+                            <option value="oauth">Claude.ai / ChatGPT (OAuth)</option>
+                            <option value="curl">curl</option>
+                        </select>
+                        <button class="btn btn-outline-secondary btn-sm"
+                                t-on-click="() => this.copy(configSnippet, 'cfg')">
+                            <t t-if="state.copied === 'cfg'">Copied</t>
+                            <t t-else="">Copy</t>
+                        </button>
+                    </div>
+                    <p class="text-muted small mb-1" t-esc="configHint"/>
+                    <pre class="bg-light p-2 rounded"><t t-esc="configSnippet"/></pre>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

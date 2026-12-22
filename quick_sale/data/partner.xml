@@ -1,0 +1,5 @@
+<odoo noupdate="1">
+    <record id="walk_in_customer" model="res.partner">
+        <field name="name">Walk-in Customer</field>
+    </record>
+</odoo>

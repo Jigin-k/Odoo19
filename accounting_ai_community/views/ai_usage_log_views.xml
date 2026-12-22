@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =================== Usage Log List (kept for drill-down access) =================== -->
+    <record id="view_ai_usage_log_list" model="ir.ui.view">
+        <field name="name">ai.usage.log.list</field>
+        <field name="model">ai.usage.log</field>
+        <field name="arch" type="xml">
+            <list string="AI Usage Log" create="False" edit="False" delete="False"
+                  default_order="create_date desc">
+                <field name="create_date" string="Date/Time"/>
+                <field name="user_id"/>
+                <field name="engine_id" string="Engine"/>
+                <field name="feature"/>
+                <field name="tokens_in" string="Tokens In"/>
+                <field name="tokens_out" string="Tokens Out"/>
+                <field name="tokens_total" string="Total Tokens" sum="Total"/>
+                <field name="latency_ms" string="Latency (ms)" avg="Avg"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =================== Usage Log Search =================== -->
+    <record id="view_ai_usage_log_search" model="ir.ui.view">
+        <field name="name">ai.usage.log.search</field>
+        <field name="model">ai.usage.log</field>
+        <field name="arch" type="xml">
+            <search string="AI Usage Log">
+                <field name="user_id"/>
+                <field name="feature"/>
+                <filter name="today" string="Today"
+                        domain="[('create_date','>=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month" string="This Month"
+                        domain="[('create_date','>=', context_today().strftime('%Y-%m-01'))]"/>
+                <separator/>
+                <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                <filter name="group_feature" string="Feature" context="{'group_by': 'feature'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- =================== Dashboard Client Action =================== -->
+    <record id="action_ai_usage_dashboard" model="ir.actions.client">
+        <field name="name">AI Token Usage</field>
+        <field name="tag">accounting_ai.UsageDashboard</field>
+    </record>
+
+    <!-- =================== Drill-down list action (linked from dashboard) =================== -->
+    <record id="action_ai_usage_log" model="ir.actions.act_window">
+        <field name="name">AI Usage Log</field>
+        <field name="res_model">ai.usage.log</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No AI usage logged yet.
+            </p>
+            <p>Usage entries appear here as soon as AI features are used.</p>
+        </field>
+    </record>
+
+</odoo>

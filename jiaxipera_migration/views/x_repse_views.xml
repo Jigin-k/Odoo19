@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="x_repse_view_list" model="ir.ui.view">
+        <field name="name">Default list view for x_repse</field>
+        <field name="model">x_repse</field>
+        <field name="arch" type="xml">
+<list>
+  <field name="x_studio_sequence" widget="handle"/>
+  <field name="x_name"/>
+  <field name="x_studio_contacto" optional="show"/>
+  <field name="x_studio_inscripcion_en_el_repse" optional="show"/>
+  <field name="x_studio_cfdi_de_nomina_de_los_trabajadores_del_servicio" optional="show"/>
+  <field name="x_studio_declaracin_y_pago_de_isr_por_retencin_del_mes" optional="show"/>
+  <field name="x_studio_declaracin_y_pago_del_iva_del_mes" optional="show"/>
+  <field name="x_studio_pago_mensual_de_imss_e_infonavit_en_planta" optional="show"/>
+  <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_sat" optional="show"/>
+  <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_imss" optional="show"/>
+  <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_de_infonavit" optional="show"/>
+  <field name="x_studio_acuse_de_cumplimiento_cuatrimestral_imss_e_infonavit" optional="show"/>
+  <field name="x_studio_bitcoras_y_documentos_que_prueben_el_servicio" optional="show"/>
+  <field name="x_studio_tag_ids" widget="many2many_tags" options="{'color_field': 'x_color'}"/>
+</list>
+        </field>
+    </record>
+    <record id="x_repse_view_form" model="ir.ui.view">
+        <field name="name">Default form view for x_repse</field>
+        <field name="model">x_repse</field>
+        <field name="arch" type="xml">
+<form>
+  <header/>
+  <sheet string="REPSE">
+    <widget name="web_ribbon" text="Archivado" bg_color="text-bg-danger" invisible="x_active"/>
+    <field name="x_active" invisible="1"/>
+    <div class="oe_title">
+                <h1>
+                    <field name="x_name" required="1" placeholder="Name..."/>
+                </h1>
+            </div>
+    <group name="studio_group_f1aea6">
+      <group name="studio_group_f1aea6_left">
+        <field name="x_studio_contacto"/>
+        <field name="x_studio_date" invisible="1"/>
+        <field name="x_studio_date_start" string="Dates" widget="daterange" options="{'end_date_field': 'x_studio_date_stop'}"/>
+        <field name="x_studio_date_stop" invisible="1"/>
+        <field name="x_studio_es_proveedor_de_servicios_especializados"/>
+      </group>
+      <group name="studio_group_f1aea6_right">
+        <field name="x_studio_tag_ids" widget="many2many_tags" options="{'color_field': 'x_color'}"/>
+      </group>
+    </group>
+    <notebook name="studio_notebook_76q_1je0g3lqj">
+      <page string="Información" name="studio_page_76q" invisible="not x_studio_es_proveedor_de_servicios_especializados">
+        <group name="studio_group_76q">
+          <field name="x_studio_inscripcion_en_el_repse"/>
+          <field name="x_studio_cfdi_de_nomina_de_los_trabajadores_del_servicio"/>
+          <field name="x_studio_declaracin_y_pago_de_isr_por_retencin_del_mes"/>
+          <field name="x_studio_declaracin_y_pago_del_iva_del_mes"/>
+          <field name="x_studio_pago_mensual_de_imss_e_infonavit_en_planta"/>
+          <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_sat"/>
+          <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_imss"/>
+          <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_de_infonavit"/>
+          <field name="x_studio_acuse_de_cumplimiento_cuatrimestral_imss_e_infonavit"/>
+          <field name="x_studio_bitcoras_y_documentos_que_prueben_el_servicio"/>
+        </group>
+      </page>
+    </notebook>
+  </sheet>
+  <chatter/>
+</form>
+        </field>
+    </record>
+    <record id="x_repse_view_search" model="ir.ui.view">
+        <field name="name">Default search view for x_repse</field>
+        <field name="model">x_repse</field>
+        <field name="arch" type="xml">
+<search>
+  <field name="x_name"/>
+  <field name="x_studio_tag_ids"/>
+  <separator/>
+  <filter date="x_studio_date" name="studio_filter_date" string="Fecha"/>
+  <filter date="x_studio_date_start" name="studio_filter_date_start" string="Fecha de inicio"/>
+  <filter date="x_studio_date_stop" name="studio_filter_date_stop" string="Fecha de finalización"/>
+  <separator/>
+  <filter string="Archivado" name="archived_x_repse" domain="[['x_active', '=', False]]"/>
+  <separator/>
+</search>
+        </field>
+    </record>
+
+    <record id="x_repse_tag_view_list" model="ir.ui.view">
+        <field name="name">Default list view for x_repse_tag</field>
+        <field name="model">x_repse_tag</field>
+        <field name="arch" type="xml">
+<list editable="bottom">
+  <field name="x_name"/>
+  <field name="x_color" widget="color_picker"/>
+</list>
+        </field>
+    </record>
+    <record id="x_repse_tag_view_form" model="ir.ui.view">
+        <field name="name">Default form view for x_repse_tag</field>
+        <field name="model">x_repse_tag</field>
+        <field name="arch" type="xml">
+<form>
+  <header/>
+  <sheet string="REPSE Tags">
+    <div class="oe_title">
+                <h1>
+                    <field name="x_name" required="1" placeholder="Name..."/>
+                </h1>
+            </div>
+    <group name="studio_group_d4624f">
+      <group name="studio_group_d4624f_left"/>
+      <group name="studio_group_d4624f_right"/>
+    </group>
+  </sheet>
+</form>
+        </field>
+    </record>
+    <record id="x_repse_tag_view_search" model="ir.ui.view">
+        <field name="name">Default search view for x_repse_tag</field>
+        <field name="model">x_repse_tag</field>
+        <field name="arch" type="xml">
+<search>
+  <field name="x_name"/>
+</search>
+        </field>
+    </record>
+
+    <record id="x_repse_action" model="ir.actions.act_window">
+        <field name="name">REPSE</field>
+        <field name="res_model">x_repse</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="x_repse_menu" name="REPSE" action="x_repse_action" parent="contacts.menu_contacts" sequence="3"/>
+
+    <menuitem id="x_repse_config_menu" name="Configuración personalizada" parent="contacts.menu_contacts" sequence="1000"/>
+
+    <record id="x_repse_tag_action" model="ir.actions.act_window">
+        <field name="name">REPSE Tags</field>
+        <field name="res_model">x_repse_tag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="x_repse_tag_menu" name="REPSE Tags" action="x_repse_tag_action" parent="x_repse_config_menu"/>
+
+</odoo>

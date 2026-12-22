@@ -1,0 +1,536 @@
+<!-- SEO Keywords -->
+<div style="display:none;">
+    odoo mcp server, odoo model context protocol, odoo claude connector, odoo claude desktop integration, odoo chatgpt connector, odoo cursor mcp, odoo ai agent integration, odoo oauth 2.1 server, odoo ai copilot free, connect ai to odoo, odoo ai tool calling, odoo streamable http mcp, odoo json rpc ai, odoo ai audit log, odoo ai undo changes, odoo ai governance, odoo pii redaction, odoo ai rate limiting, odoo n8n integration, odoo vs code copilot mcp, odoo gemini cli, odoo ai read write tools
+</div>
+
+<!-- Hero Banner -->
+<div style="background-color:#714B67; text-align:center; border-radius:30px;" class="py-5">
+    <h1 style="color:#FFFFFF; font-weight:700; font-size:clamp(24px,5vw,48px);">Odoo MCP Server</h1>
+    <p style="color:#FFFFFF; font-size:clamp(14px,3vw,18px); max-width:820px; margin:auto; padding:0 15px;">
+        The free Odoo MCP server with OAuth 2.1 built in, and an Undo button.
+        Connect Claude, ChatGPT, Cursor, VS Code Copilot, Gemini CLI and n8n to Odoo over the
+        Model Context Protocol. No pip installs, works on Odoo.sh out of the box.
+    </p>
+</div>
+
+<!-- Overview -->
+<section class="oe_container oe_spaced">
+    <div class="container-fluid">
+        <h2 class="oe_slogan text-center mb-4" style="color:#875A7B;"><i class="fa fa-info-circle" style="margin-right:10px;"></i>What This Module Does</h2>
+        <div class="panel panel-default" style="border-radius:15px; padding:25px; border:1px solid #e4e4e4;">
+            <div class="panel-body text-center">
+                <p style="font-size:15px; margin-bottom:0;">
+                    A full MCP server for Odoo: the protocol layer, OAuth 2.1, a governed tool registry and a
+                    reversible write engine, all in one free module. No paid add-on is needed just to authenticate.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Features -->
+<section class="oe_container oe_spaced">
+    <div class="container-fluid">
+        <h2 class="oe_slogan text-center mb-4" style="color:#875A7B;"><i class="fa fa-star" style="margin-right:10px;"></i>Key Features</h2>
+        <div class="row">
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-plug fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">Two Transports, Three Revisions</h3>
+                        <p style="font-size:14px;">Streamable HTTP and JSON-RPC 2.0 at /mcp, negotiated per request, plus the legacy /mcp/sse transport for older clients.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-lock fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">OAuth 2.1, Included</h3>
+                        <p style="font-size:14px;">Dynamic Client Registration, PKCE S256 and refresh rotation, the part most MCP servers charge extra for.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-key fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">Bearer Keys That Rotate</h3>
+                        <p style="font-size:14px;">Hashed API keys with a rotation grace window, so a rolled key never breaks a running integration.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-cogs fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">One Tool Registry</h3>
+                        <p style="font-size:14px;">The same tool implementations serve external MCP clients, the in-Odoo Copilot and scheduled agents alike.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-search fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">A Real Read Catalogue</h3>
+                        <p style="font-size:14px;">Search, read, read_group totals, chatter, PDF reports, and gated CSV or XLSX export, plus validated wrappers for sales, CRM, invoicing, inventory and project.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-shield fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">Governance on Every Call</h3>
+                        <p style="font-size:14px;">Model, field and domain scoping, PII fields redacted by default, and daily row and byte egress budgets.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-undo fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">Writes You Can Undo</h3>
+                        <p style="font-size:14px;">Every write runs inside a savepoint, produces a field-level diff, and can be undone from an AI Changes screen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-eye-slash fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">Untrusted Content Cannot Commit</h3>
+                        <p style="font-size:14px;">Content is classified where it enters context, so injected instructions get forced to human approval.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-bar-chart fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">Audit Log and Rate Limits</h3>
+                        <p style="font-size:14px;">Every call logged, token-bucket rate limiting with no Redis, and an in-Odoo Playground with a client-config generator.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-check-circle fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">Zero External Dependencies</h3>
+                        <p style="font-size:14px;">stdlib plus what Odoo already ships. No pip installs, and it runs on Odoo.sh out of the box.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-flask fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">In-Odoo Playground</h3>
+                        <p style="font-size:14px;">Run any tool by hand from inside Odoo and copy a ready-made client config for Claude Desktop, Cursor or VS Code.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-magic fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">No-Code Tools</h3>
+                        <p style="font-size:14px;">Publish any Odoo server action as an MCP tool from the UI, with an input schema and a risk level. No Python.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body text-center">
+                        <i class="fa fa-terminal fa-3x" style="color:#875A7B;"></i>
+                        <h3 style="font-size:18px; font-weight:600; color:#875A7B;">Prompts and Pinned Resources</h3>
+                        <p style="font-size:14px;">Reusable prompt templates that appear as slash commands in Claude, and a stable odoo:// name for a file or field a client can fetch on demand.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="oe_container oe_dark">
+    <div>
+        <h2 class="oe_slogan" style="color:#875A7B;"><i class="fa fa-cogs" style="margin-right:10px;"></i>How It Works</h2>
+
+        <div class="row">
+            <div class="col-12 col-md-4 mb-3">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; background-color:#f8f9fa;">
+                    <div class="panel-body text-center">
+                        <div style="background-color:#714B67; color:#fff; border-radius:50%; width:50px; height:50px; line-height:50px; font-size:22px; font-weight:700; margin:0 auto 15px;">1</div>
+                        <h4 style="color:#875A7B;">Connect</h4>
+                        <p style="font-size:14px;">Point Claude, ChatGPT, Cursor or any MCP client at your Odoo URL, over OAuth 2.1 or a bearer key.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4 mb-3">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; background-color:#f8f9fa;">
+                    <div class="panel-body text-center">
+                        <div style="background-color:#714B67; color:#fff; border-radius:50%; width:50px; height:50px; line-height:50px; font-size:22px; font-weight:700; margin:0 auto 15px;">2</div>
+                        <h4 style="color:#875A7B;">Call Tools</h4>
+                        <p style="font-size:14px;">The client lists and calls tools. Every read is policy-checked, every write becomes a previewable change-set.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4 mb-3">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; background-color:#f8f9fa;">
+                    <div class="panel-body text-center">
+                        <div style="background-color:#714B67; color:#fff; border-radius:50%; width:50px; height:50px; line-height:50px; font-size:22px; font-weight:700; margin:0 auto 15px;">3</div>
+                        <h4 style="color:#875A7B;">Review or Undo</h4>
+                        <p style="font-size:14px;">Check the audit log any time, or undo an AI write in one click from the AI Changes screen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Video -->
+<section class="oe_container oe_spaced">
+    <div class="container-fluid">
+        <h2 class="oe_slogan text-center mb-4" style="color:#875A7B;"><i class="fa fa-play-circle" style="margin-right:10px;"></i>See It In Action</h2>
+        <div data-oe-expression="//www.youtube.com/embed/x-LMT8utcPY?rel=0&amp;autoplay=0" class="media_iframe_video">
+            <div class="css_editable_mode_display"></div>
+            <div class="media_iframe_video_size"></div>
+            <iframe frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin"
+                    src="//www.youtube.com/embed/x-LMT8utcPY?rel=0&amp;autoplay=0" aria-label="Media video"></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- Pairs With / Free vs Paid -->
+<section class="oe_container oe_spaced">
+    <div class="container-fluid">
+        <div class="panel panel-default" style="border-radius:15px; padding:24px; border-left:4px solid #875A7B; margin-bottom:20px;">
+            <div class="panel-body">
+                <h3 style="color:#875A7B; margin-top:0;"><i class="fa fa-puzzle-piece" style="margin-right:8px;"></i>Pairs With</h3>
+                <p style="font-size:14px; margin-bottom:0;">
+                    <strong><a href="https://apps.odoo.com/apps/modules/19.0/ai_suite_pyb">Odoo AI Copilot and Studio</a></strong> (ai_suite_pyb), the paid companion, adds an in-Odoo
+                    Copilot chat, cited RAG search, a dashboard and page builder, cost metering, a health report
+                    and an eval harness on top of this same free tool registry, engine and audit trail - nothing
+                    here is disabled or crippled to push the upgrade.
+                </p>
+            </div>
+        </div>
+
+        <h2 class="oe_slogan text-center mb-4" style="color:#875A7B;"><i class="fa fa-balance-scale" style="margin-right:10px;"></i>Free vs Paid: What <a href="https://apps.odoo.com/apps/modules/19.0/ai_suite_pyb">Odoo AI Copilot and Studio</a> ai_suite_pyb Adds</h2>
+        <div class="panel panel-default" style="border-radius:15px; border:1px solid #e4e4e4; overflow:hidden;">
+            <div class="table-responsive">
+                <table class="table" style="margin-bottom:0; font-size:14px;">
+                    <thead>
+                        <tr style="background-color:#714B67; color:#fff;">
+                            <th style="padding:14px; border:none;">Feature</th>
+                            <th style="padding:14px; border:none; text-align:center; width:110px;">Free<br/>mcp_server_pyb</th>
+                            <th style="padding:14px; border:none; text-align:center; width:110px;">Paid<br/><a href="https://apps.odoo.com/apps/modules/19.0/ai_suite_pyb">ai_suite_pyb</a></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding:12px 14px;">Connect Claude, ChatGPT, Cursor and any MCP client</td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr style="background-color:#f8f9fa;">
+                            <td style="padding:12px 14px;">OAuth 2.1, bearer keys with rotation, IP allowlist</td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:12px 14px;">37 core tools: search, read, write, sales, CRM, invoicing, inventory, project</td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr style="background-color:#f8f9fa;">
+                            <td style="padding:12px 14px;">Change-sets: every write previews as a diff and undoes with one click</td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:12px 14px;">Access policies, audit log, rate limiting, egress budgets, trust and taint</td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr style="background-color:#f8f9fa;">
+                            <td style="padding:12px 14px;">No-code tools, prompt templates, pinned resources, background job queue</td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:12px 14px;">Fine-grained policy scoping - field allow/deny, row-level domain filter, per-tool lists</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr style="background-color:#f8f9fa;">
+                            <td style="padding:12px 14px;">In-Odoo Copilot chat - systray, full page, per-record Ask AI</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:12px 14px;">AI agents and topics, plus MCP mode - chat with no API key at all</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr style="background-color:#f8f9fa;">
+                            <td style="padding:12px 14px;">Agents in Discuss - @-mention or DM one like a colleague</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:12px 14px;">Cited RAG search over attachments, chatter, Knowledge and your fields</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr style="background-color:#f8f9fa;">
+                            <td style="padding:12px 14px;">Document read, extract and OCR for scans and photos</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:12px 14px;">Dashboard builder, inline widget editor, drill-down, public share pages, AI-written pages</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr style="background-color:#f8f9fa;">
+                            <td style="padding:12px 14px;">Analytics tools - kpi, topn, pivot, timeseries, funnel, cohort</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr>
+                            <td style="padding:12px 14px;">Module scaffolds, install/upgrade/uninstall, source code reading</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                        <tr style="background-color:#f8f9fa;">
+                            <td style="padding:12px 14px;">Cost metering and budgets, health report, eval harness, native Odoo AI bridge</td>
+                            <td style="text-align:center;"><i class="fa fa-times-circle" style="color:#ccc;"></i></td>
+                            <td style="text-align:center;"><i class="fa fa-check-circle" style="color:#28a745;"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <p style="font-size:13px; color:#666; text-align:center; margin-top:12px;">
+            Everything in the free row keeps working forever, with no license key and no time limit.
+            <a href="https://www.pybeans.com" style="color:#875A7B; font-weight:600;">See <a href="https://apps.odoo.com/apps/modules/19.0/ai_suite_pyb">Odoo AI Copilot and Studio</a> <i class="fa fa-angle-right"></i></a>
+        </p>
+    </div>
+</section>
+
+<!-- Good to Know -->
+<section class="oe_container oe_dark">
+    <div class="container-fluid">
+        <h2 class="oe_slogan text-center mb-4" style="color:#875A7B;"><i class="fa fa-info-circle" style="margin-right:10px;"></i>Good to Know</h2>
+        <div class="panel panel-default" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+            <div class="panel-body">
+                <ul style="font-size:14px; margin-bottom:0;">
+                    <li>Community-clean: hard depends only on base, base_setup, web and mail.</li>
+                    <li>Zero external Python dependencies, and runs on Odoo.sh without extra setup.</li>
+                    <li>OAuth 2.1 and bearer keys are both free, no license gate on authentication.</li>
+                    <li>LGPL-3, price 0.0. The tool registry is shared with the paid ai_suite_pyb module.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Who Is This For -->
+<section class="oe_container oe_spaced">
+    <div class="container-fluid">
+        <h2 class="oe_slogan text-center mb-4" style="color:#875A7B;"><i class="fa fa-users" style="margin-right:10px;"></i>Who Is This For?</h2>
+        <div class="panel panel-default" style="border-radius:15px; padding:20px;">
+            <div class="panel-body text-center">
+                <div style="background-color:#e3f2fd; padding:15px; border-radius:10px; margin:10px 0;">
+                    <p style="font-size:14px; margin:0; color:#1976d2;"><strong><i class="fa fa-star" style="margin-right:6px;"></i>Perfect for:</strong></p>
+                    <ul style="font-size:14px; text-align:left; margin:10px 0; color:#1976d2;">
+                        <li>Admins connecting Claude, ChatGPT or Cursor to a live Odoo database</li>
+                        <li>Teams who need AI writes to be reversible, not a one-way risk</li>
+                        <li>Agencies who need OAuth 2.1 without an extra license fee</li>
+                        <li>Anyone on Odoo.sh who needs a zero-dependency install</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="oe_container oe_spaced">
+    <div class="container-fluid">
+        <h2 class="oe_slogan text-center mb-4" style="color:#875A7B;"><i class="fa fa-question-circle" style="margin-right:10px;"></i>Frequently Asked Questions</h2>
+        <div class="row">
+
+            <div class="col-12 col-md-6 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body">
+                        <h4 style="color:#875A7B; font-size:16px;"><i class="fa fa-angle-right"></i> Do I need pip installs or Redis?</h4>
+                        <p style="font-size:14px; margin-bottom:0;">No. stdlib plus what Odoo ships. Rate limiting is a database-backed token bucket.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body">
+                        <h4 style="color:#875A7B; font-size:16px;"><i class="fa fa-angle-right"></i> Can it write to my database safely?</h4>
+                        <p style="font-size:14px; margin-bottom:0;">Yes. Every write is a previewable change-set with a recorded inverse, undoable from the AI Changes screen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body">
+                        <h4 style="color:#875A7B; font-size:16px;"><i class="fa fa-angle-right"></i> Which clients does it support?</h4>
+                        <p style="font-size:14px; margin-bottom:0;">Any standard MCP client: Claude Desktop, Claude.ai, Claude Code, Cursor, VS Code Copilot, ChatGPT connectors, Gemini CLI and n8n.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 mb-4">
+                <div class="panel panel-default h-100" style="border-radius:15px; padding:20px; border:1px solid #e4e4e4;">
+                    <div class="panel-body">
+                        <h4 style="color:#875A7B; font-size:16px;"><i class="fa fa-angle-right"></i> What does the paid module add?</h4>
+                        <p style="font-size:14px; margin-bottom:0;">ai_suite_pyb adds an in-Odoo Copilot, RAG search, Studio dashboard and module builders, cost metering and an eval harness.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Support and Warranty -->
+<section class="oe_container">
+    <div class="container-fluid">
+        <h2 class="oe_slogan text-center mb-4" style="color:#875A7B;"><i class="fa fa-life-ring" style="margin-right:10px;"></i>Support and Warranty</h2>
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="panel panel-default" style="border-radius:15px; padding:30px; background:linear-gradient(135deg,#f1f8ff 0%,#e6f3ff 100%);">
+                    <div class="panel-body text-center">
+                        <div class="alert alert-success" style="border-radius:15px; border:3px solid #28a745; background-color:#d4edda;">
+                            <h3 style="color:#155724; margin-bottom:10px;">
+                                <i class="fa fa-shield" style="font-size:2em;"></i><br>
+                                <strong>90 Days Free Support Included</strong>
+                            </h3>
+                            <p style="font-size:16px; color:#155724; margin-bottom:0;">
+                                90 days of free support after installation, starting from the install date.
+                            </p>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-12 col-md-4 mb-3">
+                                <div class="h-100" style="background-color:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+                                    <i class="fa fa-bug fa-2x" style="color:#dc3545;"></i>
+                                    <h5 style="color:#875A7B; margin-top:10px;">Bug Fixes</h5>
+                                    <p style="font-size:14px; margin-bottom:0;">Free bug fixes for 90 days</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4 mb-3">
+                                <div class="h-100" style="background-color:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+                                    <i class="fa fa-question-circle fa-2x" style="color:#17a2b8;"></i>
+                                    <h5 style="color:#875A7B; margin-top:10px;">Setup Help</h5>
+                                    <p style="font-size:14px; margin-bottom:0;">Installation and client setup assistance</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4 mb-3">
+                                <div class="h-100" style="background-color:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+                                    <i class="fa fa-graduation-cap fa-2x" style="color:#28a745;"></i>
+                                    <h5 style="color:#875A7B; margin-top:10px;">Usage Guidance</h5>
+                                    <p style="font-size:14px; margin-bottom:0;">Best practices for policies and scopes</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div style="background-color:#e7f3ff; padding:15px; border-radius:10px; border-left:4px solid #007bff;">
+                                <p style="font-size:14px; margin:0; color:#004085;">
+                                    Response time: within 24 to 48 hours on business days. Channels: email, contact form.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="oe_container oe_dark">
+    <div>
+        <h2 class="oe_slogan" style="color:#875A7B;"><i class="fa fa-envelope" style="margin-right:10px;"></i>Contact Information</h2>
+        <div class="text-center">
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div style="background-color:#fff; padding:25px; border-radius:15px; margin:10px;">
+                        <i class="fa fa-envelope fa-3x" style="color:#875A7B;"></i>
+                        <h4 style="color:#875A7B; margin-top:15px;">Email Support</h4>
+                        <p style="font-size:16px;"><strong>support@pybeans.com</strong></p>
+                        <a href="mailto:support@pybeans.com" class="btn btn-primary" style="background-color:#875A7B; border-color:#875A7B;">Send Email</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="background-color:#fff; padding:25px; border-radius:15px; margin:10px;">
+                        <i class="fa fa-globe fa-3x" style="color:#875A7B;"></i>
+                        <h4 style="color:#875A7B; margin-top:15px;">Website Contact</h4>
+                        <p style="font-size:16px;"><strong>www.pybeans.com</strong></p>
+                        <a href="https://www.pybeans.com/contactus" class="btn btn-primary" style="background-color:#875A7B; border-color:#875A7B;">Contact Form</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Responsive styles -->
+<style>
+@media (max-width:768px) {
+    .oe_row { flex-direction:column; }
+    .oe_span4,.oe_span6,.oe_span12 { width:100% !important; margin-bottom:15px; }
+    .panel { margin:10px 5px !important; }
+    .oe_slogan { font-size:24px !important; }
+    .btn { width:100% !important; margin-bottom:10px; }
+    .col-md-4,.col-md-6 { margin-bottom:20px; }
+    .alert { font-size:14px !important; }
+    h1,h2,h3,h4,h5 { text-align:center !important; }
+    .row { margin:0 !important; }
+    .mt-4 { margin-top:1rem !important; }
+}
+@media (max-width:480px) {
+    .py-5 { padding:20px 10px !important; }
+    .panel { padding:15px !important; margin:5px !important; }
+    .fa-3x { font-size:2em !important; }
+    h3 { font-size:16px !important; }
+    p { font-size:13px !important; }
+}
+</style>
+
+<!-- Footer -->
+<section class="oe_container">
+    <div class="text-center" style="padding:30px 0; background-color:#f8f9fa; border-radius:15px; margin:20px 0;">
+        <img src="logo_wide.png" alt="PyBeans Logo" style="max-height:60px; margin-bottom:15px; max-width:250px;">
+        <p style="font-size:18px; color:#875A7B; font-weight:600; margin:0;">
+            <i class="fa fa-code" style="margin-right:10px;"></i>
+            Developed by PyBeans, enhancing Odoo for better business solutions.
+        </p>
+    </div>
+</section>

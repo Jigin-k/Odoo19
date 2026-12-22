@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mcp_oauth_client_list" model="ir.ui.view">
+        <field name="name">mcp.oauth.client.list</field>
+        <field name="model">mcp.oauth.client</field>
+        <field name="arch" type="xml">
+            <list string="OAuth Clients">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="token_endpoint_auth_method"/>
+                <field name="create_date"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mcp_oauth_client_form" model="ir.ui.view">
+        <field name="name">mcp.oauth.client.form</field>
+        <field name="model">mcp.oauth.client</field>
+        <field name="arch" type="xml">
+            <form string="OAuth Client">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="client_id" readonly="1"/>
+                            <field name="token_endpoint_auth_method"/>
+                            <field name="scope"/>
+                        </group>
+                        <group>
+                            <field name="software_id"/>
+                            <field name="software_version"/>
+                            <field name="client_secret_expires_at"/>
+                        </group>
+                    </group>
+                    <separator string="Redirect URIs"/>
+                    <field name="redirect_uris" placeholder="https://claude.ai/api/mcp/auth_callback"/>
+                    <separator string="Tokens"/>
+                    <field name="token_ids">
+                        <list>
+                            <field name="kind"/>
+                            <field name="user_id"/>
+                            <field name="expires_at"/>
+                            <field name="revoked"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mcp_oauth_client" model="ir.actions.act_window">
+        <field name="name">OAuth Clients</field>
+        <field name="res_model">mcp.oauth.client</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_mcp_oauth_token_list" model="ir.ui.view">
+        <field name="name">mcp.oauth.token.list</field>
+        <field name="model">mcp.oauth.token</field>
+        <field name="arch" type="xml">
+            <list string="OAuth Tokens" create="false">
+                <field name="kind"/>
+                <field name="client_id_ref"/>
+                <field name="user_id"/>
+                <field name="scope"/>
+                <field name="expires_at"/>
+                <field name="used_at"/>
+                <field name="revoked"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_mcp_oauth_token" model="ir.actions.act_window">
+        <field name="name">OAuth Tokens</field>
+        <field name="res_model">mcp.oauth.token</field>
+        <field name="view_mode">list</field>
+    </record>
+
+</odoo>

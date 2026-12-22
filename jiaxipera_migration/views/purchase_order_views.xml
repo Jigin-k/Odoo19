@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_purchase_order_form_1" model="ir.ui.view">
+        <field name="name">Odoo Studio: purchase.order.form customization</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="priority">160</field>
+        <field name="arch" type="xml">
+<xpath expr="//form[1]/header[1]/button[@name='button_confirm']" position="attributes">
+          <attribute name="invisible">state in ["purchase", "cancel"] or amount_total == 0</attribute>
+        </xpath>
+        <xpath expr="//form[1]/header[1]/button[@name='button_confirm'][2]" position="attributes">
+          <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//button[@name='action_bill_matching']" position="attributes">
+          <attribute name="groups">account.group_account_invoice,purchase.group_purchase_manager</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[1]/field[@name='partner_id']" position="attributes">
+          <attribute name="readonly">requisition_type == "blanket_order" and state in ["purchase", "cancel"]</attribute>
+        </xpath>
+        <xpath expr="//field[@name='partner_ref']" position="attributes">
+          <attribute name="invisible">state == "purchase"</attribute>
+        </xpath>
+        <xpath expr="//field[@name='requisition_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["purchase"]</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[1]/field[@name='currency_id']" position="after">
+          <field name="x_studio_brief_description_1" required="state in [&quot;draft&quot;, &quot;sent&quot;]" force_save="1" readonly="state in [&quot;purchase&quot;]" />
+          <field name="x_studio_criterio_de_compra" force_save="1" readonly="state in [&quot;purchase&quot;]" />
+          <field name="x_studio_justificacin_de_no_alternativas" force_save="1" readonly="state in [&quot;purchase&quot;]" />
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[2]/div[@name='date_approve']/field[@name='date_approve']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["purchase"]</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[2]/div[@name='date_planned_div']/field[@name='date_planned']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["purchase"]</attribute>
+          <attribute name="required">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='picking_type_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='picking_type_id']" position="after">
+          <xpath expr="//field[@name='payment_term_id']" position="move" />
+          <field name="x_studio_approval_source" force_save="1" readonly="state in [&quot;purchase&quot;]" />
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='name']" position="after">
+          <field optional="show" name="x_studio_solicitante" column_invisible="True" />
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='analytic_distribution']" position="attributes">
+          <attribute name="required">True</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='product_qty']" position="attributes">
+          <attribute name="readonly">True</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='qty_received']" position="after">
+          <field optional="show" name="x_studio_pending_qty" invisible="state != &quot;purchase&quot;" readonly="True" />
+          <field optional="show" name="x_studio_pending_value" invisible="state != &quot;purchase&quot;" />
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='price_subtotal']" position="after">
+          <field name="x_studio_precio_unitario_proveedor" optional="show" />
+          <field name="currency_id" />
+        </xpath>
+        <xpath expr="//field[@name='user_id']" position="after">
+          <field name="x_studio_aprobaciones" invisible="True" />
+        </xpath>
+        <xpath expr="//field[@name='origin']" position="attributes">
+          <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='payment_term_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["purchase"]</attribute>
+          <attribute name="required">False</attribute>
+        </xpath>
+      
+        </field>
+    </record>
+
+    <record id="purchase_order_purchase_order_kpis_tree_2" model="ir.ui.view">
+        <field name="name">Odoo Studio: purchase.order.inherit.purchase.order.list customization</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+<xpath expr="//field[@name='priority']" position="after">
+          <field name="create_date" optional="show" widget="datetime" />
+        </xpath>
+      
+        </field>
+    </record>
+
+    <record id="purchase_order_purchase_order_view_tree_3" model="ir.ui.view">
+        <field name="name">Odoo Studio: purchase.order.view.list customization</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="priority">160</field>
+        <field name="arch" type="xml">
+<xpath expr="//field[@name='priority']" position="after">
+          <field name="create_date" optional="show" widget="datetime" />
+        </xpath>
+      
+        </field>
+    </record>
+
+    <record id="purchase_order_line_purchase_order_line_compare_tree_1" model="ir.ui.view">
+        <field name="name">Odoo Studio: purchase.order.line.compare.list customization</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase_requisition.purchase_order_line_compare_tree"/>
+        <field name="priority">160</field>
+        <field name="arch" type="xml">
+<xpath expr="//field[@name='price_unit']" position="after">
+          <field optional="show" name="x_studio_precio_unitario_proveedor" />
+          <field name="currency_id" />
+        </xpath>
+      
+        </field>
+    </record>
+
+    <record id="purchase_bill_line_match_purchase_bill_line_match_tree_1" model="ir.ui.view">
+        <field name="name">Odoo Studio: purchase.bill.line.match.list customization</field>
+        <field name="model">purchase.bill.line.match</field>
+        <field name="inherit_id" ref="purchase.purchase_bill_line_match_tree"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+<xpath expr="//button[@name='action_match_lines']" position="attributes">
+          <attribute name="groups">account.group_account_invoice,purchase.group_purchase_manager</attribute>
+        </xpath>
+      
+        </field>
+    </record>
+</odoo>

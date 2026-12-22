@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sequence for ai.document.import -->
+    <record id="seq_ai_document_import" model="ir.sequence">
+        <field name="name">AI Document Import</field>
+        <field name="code">ai.document.import</field>
+        <field name="prefix">AID/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Cron 1: Process pending document imports every minute -->
+    <record id="cron_ai_document_import" model="ir.cron">
+        <field name="name">AI Accounting: Process Pending Document Imports</field>
+        <field name="model_id" ref="model_ai_document_import"/>
+        <field name="state">code</field>
+        <field name="code">model._process_pending()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Cron 2: Vacuum old usage logs daily -->
+    <record id="cron_ai_usage_log_vacuum" model="ir.cron">
+        <field name="name">AI Accounting: Vacuum Usage Logs (90 days)</field>
+        <field name="model_id" ref="model_ai_usage_log"/>
+        <field name="state">code</field>
+        <field name="code">model._vacuum_old_logs()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

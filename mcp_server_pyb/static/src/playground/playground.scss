@@ -1,0 +1,38 @@
+.o_mcp_playground {
+    min-height: 0;
+
+    > .row {
+        min-height: 0;
+        flex-wrap: nowrap;
+    }
+
+    .col-4,
+    .col-8 {
+        min-height: 0;
+        max-height: 100%;
+        overflow-y: auto;
+    }
+
+    pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 0.8125rem;
+        max-height: 22rem;
+        overflow: auto;
+    }
+
+    textarea.font-monospace {
+        font-size: 0.8125rem;
+    }
+
+    .list-group-item code {
+        font-size: 0.8125rem;
+    }
+
+    .o_mcp_tool_category {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        color: black !important;
+    }
+}

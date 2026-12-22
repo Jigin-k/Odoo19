@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="approval_category_administration_deparment" model="approval.category">
+            <field name="name">Administration Deparment</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="approval_type">purchase</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">ADMIN-2026-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_purchasing_department" model="approval.category">
+            <field name="name">Purchasing Department</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="approval_type">purchase</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">PD-2026-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_maintenance_department" model="approval.category">
+            <field name="name">Maintenance Department</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="approval_type">purchase</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">MTTO-2026-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_finance_department" model="approval.category">
+            <field name="name">Finance Department</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="approval_type">purchase</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">FIN-2026-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_quality_department" model="approval.category">
+            <field name="name">Quality Department</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="approval_type">purchase</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">QTY-2026-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_itc_department" model="approval.category">
+            <field name="name">ITC Department</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="approval_type">purchase</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">ITC-2026-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_production_department" model="approval.category">
+            <field name="name">Production Department</field>
+            <field name="approval_minimum">1</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="approval_type">purchase</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">PRD-2026-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_materials_department" model="approval.category">
+            <field name="name">Materials Department</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="approval_type">purchase</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">MAT-2026-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_human_resources_and_security_department" model="approval.category">
+            <field name="name">Human Resources and Security Department</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="approval_type">purchase</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">HRSD-2025-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_general_prepayment" model="approval.category">
+            <field name="name">General Prepayment</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">required</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">GP-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_custom_broker_prepayment" model="approval.category">
+            <field name="name">Custom Broker Prepayment</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">required</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">CBP-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_reimbursement" model="approval.category">
+            <field name="name">Reimbursement</field>
+            <field name="approval_minimum">3</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">required</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">RMB-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_payroll_and_union_payment" model="approval.category">
+            <field name="name">Payroll and Union Payment</field>
+            <field name="approval_minimum">3</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">required</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">PAY-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_taxes_and_fees" model="approval.category">
+            <field name="name">Taxes and Fees</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">required</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">TAX-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_others" model="approval.category">
+            <field name="name">Others</field>
+            <field name="approval_minimum">3</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">required</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">OTH-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+        <record id="approval_category_internal_transfer_forward_transaction_spot_change" model="approval.category">
+            <field name="name">Internal transfer/Forward transaction/Spot change</field>
+            <field name="approval_minimum">2</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="requirer_document">optional</field>
+            <field name="sequence">0</field>
+            <field name="sequence_code">IT-</field>
+            <field name="approver_sequence" eval="True"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="website_task.goods_product"></template>
+    <t t-call="website.layout">
+        <t t-call="website_sale.products">
+
+        </t>
+
+
+    </t>
+
+</odoo>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =================== Document Import List =================== -->
+    <record id="view_ai_document_import_list" model="ir.ui.view">
+        <field name="name">ai.document.import.list</field>
+        <field name="model">ai.document.import</field>
+        <field name="arch" type="xml">
+            <list string="AI Document Imports"
+                  decoration-success="state == 'done'"
+                  decoration-danger="state == 'error'"
+                  decoration-warning="state == 'processing'"
+                  decoration-muted="state == 'uploaded'">
+                <field name="name" string="Reference"/>
+                <field name="import_type" string="Type"/>
+                <field name="document_name" string="File"/>
+                <field name="partner_id" string="Matched Vendor"/>
+                <field name="confidence_overall" string="Confidence" widget="progressbar"/>
+                <field name="arithmetic_ok" string="Arith ✔" optional="show"/>
+                <field name="state" string="Status"
+                       widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'error'"
+                       decoration-warning="state == 'processing'"/>
+                <field name="move_id" string="Created Bill" optional="show"/>
+                <button name="action_process" type="object"
+                        string="Process Now" icon="fa-play"
+                        invisible="state not in ('uploaded', 'error')"
+                        title="Trigger AI extraction immediately"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =================== Document Import Form =================== -->
+    <record id="view_ai_document_import_form" model="ir.ui.view">
+        <field name="name">ai.document.import.form</field>
+        <field name="model">ai.document.import</field>
+        <field name="arch" type="xml">
+            <form string="AI Document Import">
+                <header>
+                    <button name="action_process" type="object"
+                            string="Process with AI"
+                            class="btn-primary"
+                            invisible="state not in ('uploaded', 'error')"
+                            confirm="This will send the document to the AI provider for extraction."/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="uploaded,processing,done"/>
+                </header>
+                <sheet>
+                    <!-- AI banner: confidence panel -->
+                    <div class="o_ai_confidence_banner alert alert-info mb-3"
+                         invisible="state != 'done'">
+                        <strong>🤖 AI Extraction Complete</strong>
+                        <field name="confidence_html" widget="html" readonly="True"/>
+                    </div>
+
+                    <!-- Error banner -->
+                    <div class="alert alert-danger mb-3"
+                         invisible="state != 'error'">
+                        <strong>⚠ Extraction Error:</strong>
+                        <field name="error_message" readonly="True" nolabel="True"/>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="True"/></h1>
+                    </div>
+                    <group>
+                        <group string="Import Details">
+                            <field name="import_type"/>
+                            <field name="partner_id" string="Matched Vendor"/>
+                            <field name="move_id" string="Created Bill"
+                                   invisible="not move_id"/>
+                        </group>
+                        <group string="Confidence">
+                            <field name="confidence_overall"
+                                   widget="progressbar"
+                                   invisible="state != 'done'"/>
+                            <field name="arithmetic_ok" string="Arithmetic Verified"
+                                   invisible="state != 'done'"/>
+                        </group>
+                    </group>
+
+                    <!-- Document upload area -->
+                    <group string="Document">
+                        <field name="document" widget="binary"
+                               filename="document_name"
+                               string="Upload PDF / Image"
+                               readonly="state not in ('uploaded', 'error')"
+                               help="Drag and drop a PDF or image here, or click to browse. Works from mobile camera."/>
+                        <field name="document_name" invisible="True"/>
+                        <field name="document_mimetype" invisible="True"/>
+                    </group>
+
+                    <!-- Raw JSON (managers only) -->
+                    <group string="Raw AI Response"
+                           groups="accounting_ai_community.group_ai_manager"
+                           invisible="not raw_json">
+                        <field name="raw_json" nolabel="True" readonly="True"
+                               widget="text"
+                               style="font-family:monospace; font-size:0.8em;"/>
+                    </group>
+                </sheet>
+               <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- =================== Search View =================== -->
+    <record id="view_ai_document_import_search" model="ir.ui.view">
+        <field name="name">ai.document.import.search</field>
+        <field name="model">ai.document.import</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter name="vendor_bill" string="Vendor Bills"
+                        domain="[('import_type','=','vendor_bill')]"/>
+                <filter name="receipt" string="Receipts"
+                        domain="[('import_type','=','receipt')]"/>
+                <separator/>
+                <filter name="pending" string="Pending"
+                        domain="[('state','in',('uploaded','processing'))]"/>
+                <filter name="done" string="Done"
+                        domain="[('state','=','done')]"/>
+                <filter name="error" string="Error"
+                        domain="[('state','=','error')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- =================== Bill Capture Action =================== -->
+    <record id="action_ai_document_import_bills" model="ir.actions.act_window">
+        <field name="name">AI Bill Capture</field>
+        <field name="res_model">ai.document.import</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('import_type','=','vendor_bill')]</field>
+        <field name="context">{'default_import_type': 'vendor_bill'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No bills uploaded yet
+            </p>
+            <p>
+                Upload PDF or image vendor bills. AI will extract vendor, lines,
+                and totals and create a draft Vendor Bill for your review.
+            </p>
+        </field>
+    </record>
+
+    <!-- =================== Receipt Snap Action =================== -->
+    <record id="action_ai_document_import_receipts" model="ir.actions.act_window">
+        <field name="name">AI Receipt Snap</field>
+        <field name="res_model">ai.document.import</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('import_type','=','receipt')]</field>
+        <field name="context">{'default_import_type': 'receipt'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No receipts uploaded yet
+            </p>
+            <p>
+                Snap receipts from your phone or upload images.
+                AI will extract totals and suggest an expense account.
+            </p>
+        </field>
+    </record>
+
+</odoo>

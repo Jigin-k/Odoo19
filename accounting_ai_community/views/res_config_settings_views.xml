@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit res.config.settings: add AI Accounting app tab.
+         Pattern mirrors account's own app tag:
+           groups="accounting_ai_community.group_ai_manager"
+         The admin user is seeded into group_ai_manager in security.xml,
+         so this tab is visible to the admin immediately after install. -->
+    <record id="view_res_config_settings_ai" model="ir.ui.view">
+        <field name="name">res.config.settings.ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="after">
+                <app string="AI Accounting" name="accounting_ai_community"
+                     groups="accounting_ai_community.group_ai_manager">
+                    <block title="Ask Your Books">
+                        <setting string="Daily Chat Token Cap (per user)"
+                                 help="Maximum tokens a user may consume via Ask Your Books per day. Set 0 to disable.">
+                            <field name="ai_chat_daily_token_cap"/>
+                        </setting>
+                    </block>
+                    <block title="Quick Links">
+                        <setting>
+                            <button name="%(accounting_ai_community.action_ai_engine)d"
+                                    type="action"
+                                    string="Manage AI Engines →"
+                                    class="btn-link"/>
+                        </setting>
+                        <setting>
+                            <button name="%(accounting_ai_community.action_ai_system_prompt)d"
+                                    type="action"
+                                    string="Edit System Prompts →"
+                                    class="btn-link"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

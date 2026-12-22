@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_mcp_policy_list" model="ir.ui.view">
+        <field name="name">mcp.policy.list</field>
+        <field name="model">mcp.policy</field>
+        <field name="arch" type="xml">
+            <list string="Access Policies">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="risk_ceiling"/>
+                <field name="can_read"/>
+                <field name="can_create"/>
+                <field name="can_write"/>
+                <field name="can_unlink"/>
+                <field name="allow_irreversible"/>
+                <field name="allow_export"/>
+                <field name="key_count"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mcp_policy_form" model="ir.ui.view">
+        <field name="name">mcp.policy.form</field>
+        <field name="model">mcp.policy</field>
+        <field name="arch" type="xml">
+            <form string="Access Policy">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <field name="company_id" groups="base.group_multi_company"
+                           placeholder="Shared across every company"/>
+                    <field name="note" placeholder="What is this policy for?"/>
+                    <notebook>
+                        <page string="CRUD &amp; Risk" name="crud">
+                            <group>
+                                <group string="Operations">
+                                    <field name="can_read"/>
+                                    <field name="can_create"/>
+                                    <field name="can_write"/>
+                                    <field name="can_unlink"/>
+                                    <field name="can_call_method"/>
+                                </group>
+                                <group string="Risk">
+                                    <field name="risk_ceiling"/>
+                                    <field name="allow_irreversible"/>
+                                    <field name="allow_export"/>
+                                    <field name="search_row_cap"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Scope" name="scope">
+                            <group>
+                                <field name="model_allowlist" placeholder="sale.order&#10;crm.lead"/>
+                            </group>
+                            <p class="text-muted">
+                                PII-shaped fields (vat, iban, acc_number, bank, ssn, password,
+                                totp_secret, identification/passport ids, private_*) are
+                                <b>denied by default</b> on top of anything listed above -
+                                redacted from every read and refused on a write. Name a field
+                                in <b>Field allowlist</b> (as <code>model.field</code>) to
+                                override that for this policy. Setting the allowlist for a
+                                model at all makes that model allowlist-only.
+                                <b>Domain filter</b> is AND-ed onto every search/read that
+                                takes a domain; a malformed literal fails the call closed.
+                            </p>
+                        </page>
+                        <page string="Tools &amp; Surfaces" name="tools">
+                            <group>
+                                <group string="Surfaces">
+                                    <field name="surface_mcp"/>
+                                    <field name="surface_copilot"/>
+                                    <field name="surface_agent"/>
+                                </group>
+                                <group string="Rate &amp; Egress">
+                                    <field name="rate_limit_per_minute"/>
+                                    <field name="rate_limit_burst"/>
+                                    <field name="egress_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Groups (fallback path)" name="groups">
+                            <group>
+                                <field name="group_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                        <page string="Keys" name="keys">
+                            <field name="key_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="user_id"/>
+                                    <field name="scope"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mcp_policy" model="ir.actions.act_window">
+        <field name="name">Access Policies</field>
+        <field name="res_model">mcp.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

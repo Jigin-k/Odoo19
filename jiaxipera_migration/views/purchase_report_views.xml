@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_purchaseorder_document_customization" model="ir.ui.view">
+        <field name="name">Jiaxipera: purchase.report_purchaseorder_document customization</field>
+        <field name="inherit_id" ref="purchase.report_purchaseorder_document"/>
+        <field name="priority">9999999</field>
+        <field name="arch" type="xml">
+<data>
+        <data>
+          <xpath position="replace" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/div[5]" meta-class="oe_structure" />
+          <xpath position="replace" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/strong" />
+          <xpath position="replace" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/span[@t-field='o.payment_term_id']" meta-t-field="o.payment_term_id" meta-class="mt-4" />
+          <xpath position="after" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/p[@t-field='o.note']" meta-t-field="o.note" meta-class="mt-4">
+            <div class="container o_text_columns o-contenteditable-false">
+              <div class="row">
+                <div class="col-6 o-contenteditable-true">
+                  <p>
+                    <br />
+                  </p>
+                  <p>Revisado por Liu Shiyin: </p>
+                  <p>
+                    <br />
+                  </p>
+                </div>
+                <div class="col-6 o-contenteditable-true">
+                  <p>
+                    <br />
+                  </p>
+                  <p>Autorizado por Yao Peng: </p>
+                </div>
+              </div>
+            </div>
+            <p>
+              <strong>Términos de pago: </strong>
+              <span t-field="o.payment_term_id" class="mt-4" />
+              <br />
+              <br />
+            </p>
+            <p>
+              <br />
+              <br />
+              <strong>Nota Recepción: </strong>
+              <br />
+              <span class="o_small-fs">Al momento de entregar el pedido en nuestras instalaciones le pedimos entrgar 4 juegos de la orden de compra y factura, sin esta información, el pedido no será recibido. </span>
+            </p>
+            <p>
+              <span class="o_small-fs">-Es de suma importancia que la factura sea firmada y sellada por un representante de COMPRAS, de lo contrario no se procesará para pago. </span>
+            </p>
+            <p>
+              <span class="o_small-fs">-No olvide subir la factura al portal de PRODENSA para que su pago sea procesado. </span>
+            </p>
+            <p>
+              <span class="o_small-fs">-Nuestro horario de recepción MRO y EPP es de 8:00 a 14:00 y de 15:30 a 16:00, fuera de horario se recibirá al día siguiente. </span>
+            </p>
+            <span class="o_small-fs">-Horario de recepción de Tarimas y EPS en almacén es de 8:00 a 14:00. <br />
+        <br />
+      </span>
+            <span class="h6-fs">
+              <strong>Proveedores con REPSE </strong>
+            </span>
+            <span class="o_small-fs"><br />"El proveedor __________________________ manifiesta que cuenta y esta al corriente con sus obligaciones con el registro vigente ante el Padrón Público de Contratistas de Servicios Especializados u Obras Especializadas (REPSE) de la Secretaría del Trabajo y Previsión Social, de conformidad con los artículos 14 y 15 de la Ley Federal del Trabajo. Y se obliga a entregar a  Jiaxipera Mexico  toda la documentación que compruebe su cumplimiento. </span>
+            <br />
+          </xpath>
+        </data>
+        <data>
+          <xpath position="inside" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/div" meta-class="oe_structure">
+            <br />
+          </xpath>
+        </data>
+      </data>
+        </field>
+    </record>
+</odoo>

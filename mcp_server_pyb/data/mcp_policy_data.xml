@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="egress_default" model="mcp.egress">
+            <field name="name">Default egress budget</field>
+            <field name="daily_row_limit">50000</field>
+            <field name="daily_byte_limit">52428800</field>
+            <field name="warn_at_percent">80</field>
+        </record>
+
+        <record id="policy_default_readonly" model="mcp.policy">
+            <field name="name">Default - read only</field>
+            <field name="note">Read every model the acting user's ACLs already allow; no
+create/write/unlink; ordinary reads are permissive, export_records and the PII
+fields are not. Duplicate this and grant more to give a key write access.</field>
+            <field name="can_read" eval="True"/>
+            <field name="can_create" eval="False"/>
+            <field name="can_write" eval="False"/>
+            <field name="can_unlink" eval="False"/>
+            <field name="can_call_method" eval="False"/>
+            <field name="risk_ceiling">low</field>
+            <field name="allow_irreversible" eval="False"/>
+            <field name="surface_mcp" eval="True"/>
+            <field name="surface_copilot" eval="True"/>
+            <field name="surface_agent" eval="False"/>
+            <field name="rate_limit_per_minute">120</field>
+            <field name="search_row_cap">200</field>
+            <field name="allow_export" eval="False"/>
+            <field name="egress_id" ref="egress_default"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_wacloud_root" name="WhatsApp" sequence="90"/>
+
+    <!-- ── New WhatsApp Desktop UI — appears first ──────────────────────── -->
+    <menuitem id="menu_wacloud_chat_ui" parent="menu_wacloud_root" name="Chat"
+              action="action_wacloud_chat_ui" sequence="1"/>
+
+    <menuitem id="menu_wacloud_messages" parent="menu_wacloud_root" name="Messages"
+              action="action_wacloud_message" sequence="10"/>
+    <menuitem id="menu_wacloud_conversations" parent="menu_wacloud_root" name="Conversations"
+              action="action_wacloud_conversation" sequence="15"/>
+    <menuitem id="menu_wacloud_broadcast" parent="menu_wacloud_root" name="Broadcast"
+              action="action_wacloud_broadcast" sequence="25"/>
+
+
+    <menuitem id="menu_wacloud_config" parent="menu_wacloud_root" name="Configuration"
+              sequence="90" groups="whatsapp_community.group_wacloud_manager"/>
+    <menuitem id="menu_wacloud_accounts" parent="menu_wacloud_config" name="Accounts"
+              action="action_wacloud_account" sequence="10"/>
+    <menuitem id="menu_wacloud_templates" parent="menu_wacloud_config" name="Templates"
+              action="action_wacloud_template" sequence="20"/>
+    <menuitem id="menu_wacloud_bots" parent="menu_wacloud_config" name="Chatbots"
+              action="action_wacloud_bot" sequence="30"/>
+    <menuitem id="menu_wacloud_bot_menus" parent="menu_wacloud_config" name="Chatbot Menus"
+              action="action_wacloud_bot_menu" sequence="40"/>
+    <menuitem id="menu_wacloud_reminders" parent="menu_wacloud_config" name="Payment Reminders"
+              action="action_wacloud_reminder_rule" sequence="50"/>
+    <menuitem id="menu_wacloud_reminder_log" parent="menu_wacloud_config" name="Reminder Log"
+              action="action_wacloud_reminder_log" sequence="55"/>
+    <menuitem id="menu_wacloud_contact_lists" parent="menu_wacloud_config" name="Contact Lists"
+              action="action_wacloud_contact_list" sequence="65"/>
+    <menuitem id="menu_wacloud_automation_rules" parent="menu_wacloud_config" name="Automated Triggers"
+              action="action_wacloud_automation_rule" sequence="70"/>
+
+</odoo>

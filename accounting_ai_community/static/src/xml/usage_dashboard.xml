@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="accounting_ai.UsageDashboard">
+        <div class="o_ai_dashboard">
+
+            <!-- ── Header ───────────────────────────────────────── -->
+            <div class="o_ai_dash_header">
+                <span class="o_ai_dash_icon"><i class="fa fa-bar-chart"/></span>
+                <div>
+                    <h2 class="o_ai_dash_title">AI Token Usage</h2>
+                    <p class="o_ai_dash_sub">Lifetime statistics across all AI features</p>
+                </div>
+                <button class="o_ai_dash_refresh btn" t-on-click="refresh">
+                    <i class="fa fa-refresh"/> Refresh
+                </button>
+            </div>
+
+            <!-- ── Loading ──────────────────────────────────────── -->
+            <t t-if="state.loading">
+                <div class="o_ai_dash_loading">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"/>
+                    <span>Loading statistics…</span>
+                </div>
+            </t>
+
+            <!-- ── No data ──────────────────────────────────────── -->
+            <t t-elif="!state.totals or state.totals.calls === 0">
+                <div class="o_ai_dash_empty">
+                    <i class="fa fa-magic fa-3x"/>
+                    <h4>No AI usage yet</h4>
+                    <p>Statistics will appear here once you start using AI features.</p>
+                </div>
+            </t>
+
+            <!-- ── Dashboard content ────────────────────────────── -->
+            <t t-else="">
+
+                <!-- KPI cards -->
+                <div class="o_ai_dash_kpi_row">
+                    <div class="o_ai_kpi_card">
+                        <div class="o_ai_kpi_icon" style="background: linear-gradient(135deg,#7c3aed,#a78bfa)">
+                            <i class="fa fa-bolt"/>
+                        </div>
+                        <div class="o_ai_kpi_body">
+                            <span class="o_ai_kpi_value" t-esc="fmtNum(state.totals.tokens_total)"/>
+                            <span class="o_ai_kpi_label">Total Tokens</span>
+                        </div>
+                    </div>
+
+                    <div class="o_ai_kpi_card">
+                        <div class="o_ai_kpi_icon" style="background: linear-gradient(135deg,#0ea5e9,#38bdf8)">
+                            <i class="fa fa-arrow-right"/>
+                        </div>
+                        <div class="o_ai_kpi_body">
+                            <span class="o_ai_kpi_value" t-esc="fmtNum(state.totals.tokens_in)"/>
+                            <span class="o_ai_kpi_label">Tokens In</span>
+                        </div>
+                    </div>
+
+                    <div class="o_ai_kpi_card">
+                        <div class="o_ai_kpi_icon" style="background: linear-gradient(135deg,#059669,#34d399)">
+                            <i class="fa fa-arrow-left"/>
+                        </div>
+                        <div class="o_ai_kpi_body">
+                            <span class="o_ai_kpi_value" t-esc="fmtNum(state.totals.tokens_out)"/>
+                            <span class="o_ai_kpi_label">Tokens Out</span>
+                        </div>
+                    </div>
+
+                    <div class="o_ai_kpi_card">
+                        <div class="o_ai_kpi_icon" style="background: linear-gradient(135deg,#d97706,#fbbf24)">
+                            <i class="fa fa-list-ol"/>
+                        </div>
+                        <div class="o_ai_kpi_body">
+                            <span class="o_ai_kpi_value" t-esc="fmtNum(state.totals.calls)"/>
+                            <span class="o_ai_kpi_label">Total Calls</span>
+                        </div>
+                    </div>
+
+                    <div class="o_ai_kpi_card">
+                        <div class="o_ai_kpi_icon" style="background: linear-gradient(135deg,#db2777,#f472b6)">
+                            <i class="fa fa-clock-o"/>
+                        </div>
+                        <div class="o_ai_kpi_body">
+                            <span class="o_ai_kpi_value"><t t-esc="state.totals.avg_latency"/>ms</span>
+                            <span class="o_ai_kpi_label">Avg Latency</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7-day trend + feature breakdown side-by-side -->
+                <div class="o_ai_dash_main_row">
+
+                    <!-- 7-day bar chart -->
+                    <div class="o_ai_dash_card o_ai_dash_trend">
+                        <div class="o_ai_dash_card_header">
+                            <i class="fa fa-area-chart"/> 7-Day Token Trend
+                        </div>
+                        <canvas t-ref="trendChart" class="o_ai_trend_canvas"/>
+                    </div>
+
+                    <!-- Feature breakdown -->
+                    <div class="o_ai_dash_card o_ai_dash_features">
+                        <div class="o_ai_dash_card_header">
+                            <i class="fa fa-th-large"/> Usage by Feature
+                        </div>
+                        <t t-if="state.by_feature.length === 0">
+                            <p class="o_ai_dash_no_data">No data</p>
+                        </t>
+                        <t t-else="">
+                            <table class="o_ai_feat_table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Calls</th>
+                                        <th>Tokens</th>
+                                        <th>Share</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="state.by_feature" t-as="f" t-key="f.feature">
+                                        <tr>
+                                            <td>
+                                                <i t-attf-class="fa #{featureIcon(f.feature)} o_ai_feat_icon"/>
+                                                <t t-esc="f.label"/>
+                                            </td>
+                                            <td class="text-center"><t t-esc="fmtNum(f.calls)"/></td>
+                                            <td class="text-right"><t t-esc="fmtNum(f.tokens_total)"/></td>
+                                            <td class="o_ai_feat_bar_cell">
+                                                <div class="o_ai_feat_bar_bg">
+                                                    <div class="o_ai_feat_bar_fill"
+                                                         t-attf-style="width: #{featurePct(f.tokens_total)}%"/>
+                                                </div>
+                                                <span class="o_ai_feat_pct"><t t-esc="featurePct(f.tokens_total)"/>%</span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Top users -->
+                <div class="o_ai_dash_card o_ai_dash_users">
+                    <div class="o_ai_dash_card_header">
+                        <i class="fa fa-users"/> Top Users
+                    </div>
+                    <t t-if="state.top_users.length === 0">
+                        <p class="o_ai_dash_no_data">No data</p>
+                    </t>
+                    <t t-else="">
+                        <div class="o_ai_user_list">
+                            <t t-foreach="state.top_users" t-as="u" t-key="u.name">
+                                <div class="o_ai_user_row">
+                                    <div class="o_ai_user_avatar">
+                                        <t t-esc="u.name[0] || '?'"/>
+                                    </div>
+                                    <div class="o_ai_user_info">
+                                        <div class="o_ai_user_name"><t t-esc="u.name"/></div>
+                                        <div class="o_ai_user_bar_wrap">
+                                            <div class="o_ai_user_bar"
+                                                 t-attf-style="width: #{userBarPct(u.tokens_total)}%"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_ai_user_stats">
+                                        <span class="o_ai_user_tokens"><t t-esc="fmtNum(u.tokens_total)"/> tkn</span>
+                                        <span class="o_ai_user_calls"><t t-esc="u.calls"/> calls</span>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+
+            </t>
+        </div>
+    </t>
+
+</templates>

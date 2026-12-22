@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_service_reception_user,purchase.service.reception.user,model_purchase_service_reception,purchase.group_purchase_user,1,1,1,0
+access_purchase_service_reception_manager,purchase.service.reception.manager,model_purchase_service_reception,purchase.group_purchase_manager,1,1,1,1
+access_purchase_service_reception_line_user,purchase.service.reception.line.user,model_purchase_service_reception_line,purchase.group_purchase_user,1,1,1,0
+access_purchase_service_reception_line_manager,purchase.service.reception.line.manager,model_purchase_service_reception_line,purchase.group_purchase_manager,1,1,1,1

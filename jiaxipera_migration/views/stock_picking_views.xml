@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_view_picking_form_1" model="ir.ui.view">
+        <field name="name">Odoo Studio: stock.picking.form customization</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="priority">160</field>
+        <field name="arch" type="xml">
+<xpath expr="//form[1]/sheet[1]/div[not(@name)][1]/h1[1]/field[@name='name']" position="attributes">
+          <attribute name="widget">CopyClipboardChar</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[1]/field[@name='partner_id']" position="attributes">
+          <attribute name="force_save">0</attribute>
+          <attribute name="readonly">False</attribute>
+        </xpath>
+      
+        </field>
+    </record>
+
+    <record id="stock_picking_vpicktree_2" model="ir.ui.view">
+        <field name="name">Odoo Studio: stock.picking.list customization</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+<xpath expr="//field[@name='partner_id']" position="attributes">
+          <attribute name="readonly">False</attribute>
+        </xpath>
+      
+        </field>
+    </record>
+
+    <record id="stock_move_line_view_move_line_tree_1" model="ir.ui.view">
+        <field name="name">Odoo Studio: stock.move.line.list customization</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+<xpath expr="//field[@name='quantity']" position="attributes">
+          <attribute name="sum">Suma de Quantity</attribute>
+        </xpath>
+      
+        </field>
+    </record>
+</odoo>

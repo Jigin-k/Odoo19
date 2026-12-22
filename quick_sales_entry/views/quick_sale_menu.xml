@@ -1,0 +1,5 @@
+<odoo>
+    <menuitem id="menu_quick_sales_root" name="Quick Sales" sequence="35"/>
+    <menuitem id="menu_quick_sale_entry" name="Quick Sale Entry" parent="menu_quick_sales_root" action="action_quick_sale_entry" sequence="1"/>
+    <menuitem id="menu_quick_sale_config" name="Configuraton" parent="menu_quick_sales_root" action="action_quick_sale_config" sequence="5"/>
+</odoo>

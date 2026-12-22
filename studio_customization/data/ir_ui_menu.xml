@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="contactos_repse_6e9010c7-d2ac-4d15-8879-f198f080cb16" model="ir.ui.menu" context="{'studio': True}">
+    <field name="action" ref="repse_ef5210f2-10da-4cef-bdc8-04b3ac3d1c88"/>
+    <field name="name">REPSE</field>
+    <field name="parent_id" ref="contacts.menu_contacts"/>
+    <field name="sequence">3</field>
+  </record>
+  <record id="contactos_configurac_9b12976e-727d-4397-8b1d-43b45e86a8b5" model="ir.ui.menu" context="{'studio': True}">
+    <field name="name">Configuración personalizada</field>
+    <field name="parent_id" ref="contacts.menu_contacts"/>
+    <field name="sequence">1000</field>
+  </record>
+  <record id="contactos_configurac_7f5cc5e7-51a1-49f4-9f53-1d0d1e6111b0" model="ir.ui.menu" context="{'studio': True}">
+    <field name="action" ref="repse_tags_9f73e6cf-d836-4835-bd01-bb46dbbe85da"/>
+    <field name="name">REPSE Tags</field>
+    <field name="parent_id" ref="contactos_configurac_9b12976e-727d-4397-8b1d-43b45e86a8b5"/>
+  </record>
+</odoo>

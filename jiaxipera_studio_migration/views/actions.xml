@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="repse_ef5210f2-10da-4cef-bdc8-04b3ac3d1c88" model="ir.actions.act_window" context="{'studio': True}">
+    <field name="help"><![CDATA[<p class="o_view_nocontent_smiling_face">
+                    Esta es su nueva acción.
+                </p>
+                <p>De manera predeterminada contará con una vista de lista, de formulario y
+                    con otros tipos de vista, según las opciones que haya elegido para su modelo.
+                </p>
+                <p>
+                    Para empezar a personalizar las pantallas, haga cloc en el icono de Studio en la
+                    esquina superior derecha (también puede personalizar este mensaje de ayuda).
+                </p>
+            ]]></field>
+    <field name="name">REPSE</field>
+    <field name="res_model">x_repse</field>
+    <field name="view_mode">list,form,calendar,gantt</field>
+  </record>
+  <record id="repse_tags_9f73e6cf-d836-4835-bd01-bb46dbbe85da" model="ir.actions.act_window" context="{'studio': True}">
+    <field name="help"><![CDATA[<p class="o_view_nocontent_smiling_face">
+                    Esta es su nueva acción.
+                </p>
+                <p>De manera predeterminada contará con una vista de lista, de formulario y
+                    con otros tipos de vista, según las opciones que haya elegido para su modelo.
+                </p>
+                <p>
+                    Para empezar a personalizar las pantallas, haga cloc en el icono de Studio en la
+                    esquina superior derecha (también puede personalizar este mensaje de ayuda).
+                </p>
+            ]]></field>
+    <field name="name">REPSE Tags</field>
+    <field name="res_model">x_repse_tag</field>
+  </record>
+</odoo>

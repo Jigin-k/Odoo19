@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_button_approval_rule_user,button.approval.rule.user,model_button_approval_rule,base.group_user,1,0,0,0
+access_button_approval_rule_manager,button.approval.rule.manager,model_button_approval_rule,button_approvals.group_button_approval_manager,1,1,1,1
+access_button_approval_approver_user,button.approval.approver.user,model_button_approval_approver,base.group_user,1,0,0,0
+access_button_approval_approver_manager,button.approval.approver.manager,model_button_approval_approver,button_approvals.group_button_approval_manager,1,1,1,1
+access_button_approval_entry_user,button.approval.entry.user,model_button_approval_entry,base.group_user,1,0,0,0
+access_button_approval_entry_manager,button.approval.entry.manager,model_button_approval_entry,button_approvals.group_button_approval_manager,1,1,1,1

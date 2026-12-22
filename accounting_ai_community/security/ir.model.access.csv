@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_engine_user,ai.engine user read,model_ai_engine,accounting_ai_community.group_ai_user,1,0,0,0
+access_ai_engine_manager,ai.engine manager,model_ai_engine,accounting_ai_community.group_ai_manager,1,1,1,1
+access_ai_system_prompt_user,ai.system.prompt user,model_ai_system_prompt,accounting_ai_community.group_ai_user,1,0,0,0
+access_ai_system_prompt_manager,ai.system.prompt manager,model_ai_system_prompt,accounting_ai_community.group_ai_manager,1,1,1,1
+access_ai_usage_log_user,ai.usage.log user read,model_ai_usage_log,accounting_ai_community.group_ai_user,1,0,0,0
+access_ai_usage_log_manager,ai.usage.log manager,model_ai_usage_log,accounting_ai_community.group_ai_manager,1,1,1,1
+access_ai_document_import_user,ai.document.import user,model_ai_document_import,accounting_ai_community.group_ai_user,1,1,1,0
+access_ai_document_import_manager,ai.document.import manager,model_ai_document_import,accounting_ai_community.group_ai_manager,1,1,1,1
+access_ai_chat_session_user,ai.chat.session user,model_ai_chat_session,accounting_ai_community.group_ai_user,1,1,1,1
+access_ai_chat_session_manager,ai.chat.session manager,model_ai_chat_session,accounting_ai_community.group_ai_manager,1,1,1,1
+access_ai_chat_message_user,ai.chat.message user,model_ai_chat_message,accounting_ai_community.group_ai_user,1,1,1,1
+access_ai_chat_message_manager,ai.chat.message manager,model_ai_chat_message,accounting_ai_community.group_ai_manager,1,1,1,1
+access_ai_explain_wizard_user,ai.explain.wizard user,model_ai_explain_wizard,accounting_ai_community.group_ai_user,1,1,1,1

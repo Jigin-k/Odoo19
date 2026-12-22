@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Top-level "AI Accounting" menu under Accounting -->
+    <menuitem id="menu_ai_accounting_root"
+              name="AI Accounting"
+              parent="account.menu_finance"
+              sequence="99"
+              groups="accounting_ai_community.group_ai_user"/>
+
+    <!-- Ask Your Books (OWL chat) -->
+    <menuitem id="menu_ai_chat"
+              name="Ask Your Books"
+              parent="menu_ai_accounting_root"
+              action="action_ai_chat"
+              sequence="10"
+              groups="accounting_ai_community.group_ai_user"/>
+
+    <!-- Bill Capture -->
+    <menuitem id="menu_ai_bill_capture"
+              name="Bill Capture"
+              parent="menu_ai_accounting_root"
+              action="action_ai_document_import_bills"
+              sequence="20"
+              groups="accounting_ai_community.group_ai_user"/>
+
+    <!-- Receipt Snap -->
+    <menuitem id="menu_ai_receipt_snap"
+              name="Receipt Snap"
+              parent="menu_ai_accounting_root"
+              action="action_ai_document_import_receipts"
+              sequence="30"
+              groups="accounting_ai_community.group_ai_user"/>
+
+
+    <!-- Separator: manager-only items -->
+    <menuitem id="menu_ai_config_root"
+              name="AI Configuration"
+              parent="menu_ai_accounting_root"
+              sequence="90"
+              groups="accounting_ai_community.group_ai_manager"/>
+
+    <menuitem id="menu_ai_engines"
+              name="AI Engines"
+              parent="menu_ai_config_root"
+              action="action_ai_engine"
+              sequence="10"
+              groups="accounting_ai_community.group_ai_manager"/>
+
+    <menuitem id="menu_ai_system_prompts"
+              name="System Prompts"
+              parent="menu_ai_config_root"
+              action="action_ai_system_prompt"
+              sequence="20"
+              groups="accounting_ai_community.group_ai_manager"/>
+
+    <menuitem id="menu_ai_usage_log"
+              name="Token Usage"
+              parent="menu_ai_config_root"
+              action="action_ai_usage_dashboard"
+              sequence="30"
+              groups="accounting_ai_community.group_ai_manager"/>
+
+    <menuitem id="menu_ai_chat_sessions"
+              name="All Chat Sessions"
+              parent="menu_ai_config_root"
+              action="action_ai_chat_sessions"
+              sequence="40"
+              groups="accounting_ai_community.group_ai_manager"/>
+
+</odoo>

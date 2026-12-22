@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="activo_repse_bb623660-6b37-4c35-8193-5d2c9bb235c2" model="ir.default" context="{'studio': True}">
+    <field name="field_id" ref="activo_repse_a7063b39-17ff-4ae1-af03-b9d2afa16a36"/>
+    <field name="json_value">true</field>
+  </record>
+  <record id="secuencia_repse_b2751009-787d-4dbd-9fe2-e396a106530b" model="ir.default" context="{'studio': True}">
+    <field name="field_id" ref="secuencia_repse_1465ddbb-2733-448e-b5a9-0b56c66396a0"/>
+    <field name="json_value">10</field>
+  </record>
+  <record id="sap_bill_state_journ_26766291-45d1-431b-b115-486354ad22de" model="ir.default" context="{'studio': True}">
+    <field name="field_id" ref="nuevo_seleccion_jour_accaaff3-cde7-4a12-9346-542ae710dc2d"/>
+    <field name="json_value">"Pending to post"</field>
+  </record>
+  <record id="payment_approval_pro_dc51044e-1631-44fd-88e3-163403279201" model="ir.default" context="{'studio': True}">
+    <field name="field_id" ref="nuevo_seleccion_jour_5f3c33a3-c25b-48de-9d82-e66e33d2cf46"/>
+    <field name="json_value">"NOT STARTED"</field>
+  </record>
+  <record id="internal_payment_typ_75060478-f7fb-498c-af64-4a245d24d2d7" model="ir.default" context="{'studio': True}">
+    <field name="field_id" ref="new_selection_paymen_2afe577f-bd52-4733-937f-ab9a4b4a7005"/>
+    <field name="json_value">"NORMAL TRANSFER"</field>
+  </record>
+</odoo>

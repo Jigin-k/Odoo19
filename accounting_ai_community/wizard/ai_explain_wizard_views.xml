@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ai_explain_wizard_form" model="ir.ui.view">
+        <field name="name">ai.explain.wizard.form</field>
+        <field name="model">ai.explain.wizard</field>
+        <field name="arch" type="xml">
+            <form string="AI Explanation">
+                <header>
+                    <button name="action_generate" type="object"
+                            string="Re-Generate"
+                            class="btn-secondary"
+                            invisible="state == 'draft'"/>
+                    <button name="action_log_to_chatter" type="object"
+                            string="Log to Chatter"
+                            class="btn-primary"
+                            invisible="state != 'done'"/>
+                    <button name="action_close" type="object"
+                            string="Close"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </header>
+                <sheet>
+                    <div class="o_ai_explain_spinner text-center py-5"
+                         invisible="state != 'draft'">
+                        <i class="fa fa-spinner fa-spin fa-3x text-muted"/>
+                        <p class="mt-3 text-muted">Generating explanation…</p>
+                    </div>
+                    <div invisible="state != 'done'">
+                        <div class="o_ai_explain_header mb-3">
+                            <span class="badge bg-primary me-2">
+                                <i class="fa fa-magic"/> AI Explanation
+                            </span>
+                            <field name="move_id" readonly="True" nolabel="True"
+                                   class="text-muted small"/>
+                        </div>
+                        <field name="explanation" widget="html" readonly="True"
+                               nolabel="True"
+                               style="min-height: 120px; background: #f8f9fa; padding: 16px; border-radius: 6px; border-left: 4px solid #7c3aed;"/>
+                    </div>
+                    <field name="move_id" invisible="True"/>
+                    <field name="state" invisible="True"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>
+

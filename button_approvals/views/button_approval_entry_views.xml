@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_button_approval_entry_list" model="ir.ui.view">
+        <field name="name">button.approval.entry.list</field>
+        <field name="model">button.approval.entry</field>
+        <field name="arch" type="xml">
+            <list string="Approval Decisions" create="0" edit="0">
+                <field name="create_date"/>
+                <field name="model_name"/>
+                <field name="method"/>
+                <field name="res_id"/>
+                <field name="rule_id"/>
+                <field name="user_id"/>
+                <field name="approved" widget="boolean_toggle" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_button_approval_entry_search" model="ir.ui.view">
+        <field name="name">button.approval.entry.search</field>
+        <field name="model">button.approval.entry</field>
+        <field name="arch" type="xml">
+            <search string="Approval Decisions">
+                <field name="model_name"/>
+                <field name="user_id"/>
+                <filter name="approved" string="Approved" domain="[('approved', '=', True)]"/>
+                <filter name="rejected" string="Rejected" domain="[('approved', '=', False)]"/>
+                <filter name="my_decisions" string="My Decisions"
+                        domain="[('user_id', '=', uid)]"/>
+                <group name="group_by">
+                    <filter name="group_model" string="Model"
+                            context="{'group_by': 'model_name'}"/>
+                    <filter name="group_user" string="Decided By"
+                            context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_button_approval_entry" model="ir.actions.act_window">
+        <field name="name">Approval Decisions</field>
+        <field name="res_model">button.approval.entry</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No decisions recorded yet</p>
+            <p>Every approval and rejection taken against a rule is logged here.</p>
+        </field>
+    </record>
+</odoo>

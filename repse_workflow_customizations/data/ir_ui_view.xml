@@ -1,0 +1,1191 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="purchase.report_purchaseorder_document" model="ir.ui.view" context="{'studio': True}" forcecreate="1">
+    <field name="arch" type="xml">
+      <t t-name="purchase.report_purchaseorder_document">
+        <t t-call="web.external_layout">
+          <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+          <t t-set="address">
+            <div t-field="o.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;, &quot;vat&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}"/>
+          </t>
+          <t t-if="o.dest_address_id">
+            <t t-set="information_block">
+              <strong class="d-block mt-3">Shipping address</strong>
+              <div t-if="o.dest_address_id">
+                <div t-field="o.dest_address_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}" name="purchase_shipping_address"/>
+              </div>
+            </t>
+          </t>
+          <div class="page">
+            <div class="oe_structure"/>
+            <div class="mt-4">
+              <t t-set="layout_document_title">
+                <t t-if="o.state in ['draft', 'sent', 'to approve']">Request for Quotation #<span t-field="o.name"/></t>
+                <t t-if="o.state == 'purchase'">Purchase Order #<span t-field="o.name"/></t>
+                <t t-if="o.state == 'cancel'">Cancelled Purchase Order #<span t-field="o.name"/></t>
+              </t>
+            </div>
+            <div id="informations" class="row mb-4">
+              <div t-if="o.user_id" class="col">
+                <strong>Buyer</strong>
+                <div t-field="o.user_id"/>
+              </div>
+              <div t-if="o.partner_ref" class="col">
+                <strong>Your Order Reference</strong>
+                <div t-field="o.partner_ref"/>
+              </div>
+              <div t-if="o.state == 'purchase' and o.date_approve" class="col-3 bm-2">
+                <strong>Order Date:</strong>
+                <p t-field="o.date_approve" t-options="{'date_only': 'true'}" class="m-0"/>
+              </div>
+              <div t-elif="o.date_order" class="col-2 bm-2">
+                <strong>Order Deadline:</strong>
+                <p t-field="o.date_order" t-options="{'date_only': 'true'}" class="m-0"/>
+              </div>
+              <div t-if="o.date_planned" class="col-2 bm-2">
+                <strong>Expected Arrival:</strong>
+                <p t-field="o.date_planned" t-options="{'date_only': 'true'}" class="m-0"/>
+              </div>
+            </div>
+            <table class="o_has_total_table table o_main_table table-borderless">
+              <thead style="display: table-row-group">
+                <tr>
+                  <th name="th_description" class="text-start">
+                    <strong>Description</strong>
+                  </th>
+                  <th name="th_quantity" class="text-end">
+                    <strong>Qty</strong>
+                  </th>
+                  <th name="th_price_unit" class="text-end">
+                    <strong>Unit Price</strong>
+                  </th>
+                  <th name="th_discount" class="text-end">
+                    <strong>Disc.</strong>
+                  </th>
+                  <th name="th_taxes" class="text-end">
+                    <strong>Taxes</strong>
+                  </th>
+                  <th name="th_subtotal" class="text-end">
+                    <strong>Amount</strong>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <t t-set="current_subtotal" t-value="0"/>
+                <t t-foreach="o.order_line.filtered(lambda l: l.display_type or l.product_qty != 0)" t-as="line">
+                  <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"/>
+                  <tr t-att-class="'fw-bolder o_line_section' if line.display_type == 'line_section' else 'fw-bold o_line_subsection' if line.display_type == 'line_subsection' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+                    <t t-if="not line.display_type">
+                      <td id="product" class="text-start">
+                        <span t-field="line.name"/>
+                      </td>
+                      <td class="text-end">
+                        <span t-field="line.product_qty"/>
+                        <span t-field="line.product_uom_id.name" groups="uom.group_uom"/>
+                        <span t-if="line.product_uom_id != line.product_id.uom_id" class="text-muted small">
+                          <br/>
+                          <span t-field="line.product_uom_qty" t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"/>
+                          <span t-field="line.product_id.uom_id"/>
+                        </span>
+                      </td>
+                      <td class="text-end">
+                        <span t-field="line.price_unit"/>
+                      </td>
+                      <td class="text-end">
+                        <span class="text-align-bottom"><span t-field="line.discount"/>%</span>
+                      </td>
+                      <td class="text-end">
+                        <span t-out="', '.join(tax.tax_label for tax in line.tax_ids if tax.tax_label)"/>
+                      </td>
+                      <td class="text-end">
+                        <span t-field="line.price_subtotal" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                      </td>
+                    </t>
+                    <t t-if="line.display_type in ('line_section', 'line_subsection')">
+                      <td colspan="99" id="section">
+                        <span t-field="line.name"/>
+                      </td>
+                      <t t-set="current_section" t-value="line"/>
+                      <t t-set="current_subtotal" t-value="0"/>
+                    </t>
+                    <t t-if="line.display_type == 'line_note'">
+                      <td colspan="99" id="note">
+                        <span t-field="line.name"/>
+                      </td>
+                    </t>
+                  </tr>
+                  <t t-if="current_section and (line_last or o.order_line[line_index+1].display_type in ('line_section', 'line_subsection'))">
+                    <tr class="is-subtotal text-end">
+                      <td colspan="99" id="subtotal">
+                        <strong class="mr16">Subtotal</strong>
+                        <span t-out="current_subtotal" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                      </td>
+                    </tr>
+                  </t>
+                </t>
+              </tbody>
+            </table>
+            <div id="total" class="row justify-content-end mt-n3">
+              <div class="col-4">
+                <table class="o_total_table table table-borderless">
+                  <t t-call="purchase.document_tax_totals">
+                    <t t-set="tax_totals" t-value="o.tax_totals"/>
+                    <t t-set="currency" t-value="o.currency_id"/>
+                  </t>
+                </table>
+              </div>
+            </div>
+            <p t-field="o.note" class="mt-4"/>
+            <div class="oe_structure"/>
+            <strong>Payment Terms: </strong>
+            <span t-field="o.payment_term_id" class="mt-4"/>
+            <t t-set="base_address" t-value="o.env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
+            <t t-set="portal_url" t-value="base_address + '/my/purchase/' + str(o.id) + '#portal_connect_software_modal'"/>
+            <div t-if="any(u._is_portal() for u in o.partner_id.user_ids) and o._get_edi_builders()" class="text-center"><a t-att-href="portal_url">Connect your software</a> with <t t-out="o.company_id.name"/> to create quotes automatically.
+            </div>
+          </div>
+        </t>
+      </t>
+    </field>
+    <field name="key">purchase.report_purchaseorder_document</field>
+    <field name="name">report_purchaseorder_document</field>
+    <field name="type">qweb</field>
+  </record>
+  <record id="purchase.report_purchasequotation_document" model="ir.ui.view" context="{'studio': True}" forcecreate="1">
+    <field name="arch" type="xml">
+      <t t-name="purchase.report_purchasequotation_document">
+        <t t-call="web.external_layout">
+          <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+          <t t-set="forced_vat" t-value="o.fiscal_position_id.foreign_vat"/>
+          <!-- So that it appears in the footer of the report instead of the company VAT if it's set -->
+          <t t-set="address">
+            <div t-field="o.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;, &quot;vat&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}"/>
+          </t>
+          <t t-if="o.dest_address_id">
+            <t t-set="information_block">
+              <strong class="d-block mt-3">Shipping address</strong>
+              <div t-field="o.dest_address_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}" name="purchase_shipping_address"/>
+              <div>
+                <strong>Requested Ship Date:</strong>
+                <span t-field="o.date_planned" t-options="{'date_only': 'true'}"/>
+              </div>
+            </t>
+          </t>
+          <div class="page">
+            <div class="oe_structure"/>
+            <t t-set="layout_document_title">
+              <span>Request for Quotation <span t-field="o.name"/></span>
+            </t>
+            <table class="table table-borderless">
+              <thead style="display: table-row-group">
+                <tr>
+                  <th name="th_description">
+                    <strong>Description</strong>
+                  </th>
+                  <th name="th_expected_date" class="text-center">
+                    <strong>Expected Date</strong>
+                  </th>
+                  <th name="th_quantity" class="text-end">
+                    <strong>Qty</strong>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <t t-foreach="o.order_line.filtered(lambda l: l.display_type or l.product_qty != 0)" t-as="order_line">
+                  <tr t-att-class="'fw-bolder o_line_section' if order_line.display_type == 'line_section' else 'fw-bold o_line_subsection' if order_line.display_type == 'line_subsection' else 'fst-italic o_line_note' if order_line.display_type == 'line_note' else ''">
+                    <t t-if="not order_line.display_type">
+                      <td id="product">
+                        <span t-field="order_line.name"/>
+                      </td>
+                      <td class="text-center">
+                        <span t-field="order_line.date_planned" t-options="{'date_only': 'true'}"/>
+                      </td>
+                      <td class="text-end">
+                        <span t-field="order_line.product_qty"/>
+                        <span t-field="order_line.product_uom_id" groups="uom.group_uom"/>
+                        <span t-if="order_line.product_uom_id != order_line.product_id.uom_id" class="text-muted small">
+                          <br/>
+                          <span t-field="order_line.product_uom_qty" t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"/>
+                          <span t-field="order_line.product_id.uom_id"/>
+                        </span>
+                      </td>
+                    </t>
+                    <t t-else="">
+                      <td colspan="99" id="section">
+                        <span t-field="order_line.name"/>
+                      </td>
+                    </t>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+            <p t-field="o.note" class="mt-4"/>
+            <div class="oe_structure"/>
+            <t t-set="base_address" t-value="o.env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
+            <t t-set="portal_url" t-value="base_address + '/my/purchase/' + str(o.id) + '#portal_connect_software_modal'"/>
+            <div t-if="any(u._is_portal() for u in o.partner_id.user_ids) and o._get_edi_builders()" class="text-center"><a t-att-href="portal_url">Connect your software</a> with <t t-out="o.company_id.name"/> to create quotes automatically.
+            </div>
+          </div>
+        </t>
+      </t>
+    </field>
+    <field name="key">purchase.report_purchasequotation_document</field>
+    <field name="name">report_purchasequotation_document</field>
+    <field name="type">qweb</field>
+  </record>
+  <record id="odoo_studio_approval_c53bc8f1-0ec6-4e5c-8707-f4dc0a30f320" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//list[1]/field[@name='name']" position="before">
+          <header>
+            <button string="New Button" type="action"/>
+          </header>
+        </xpath>
+        <xpath expr="//field[@name='request_owner_id']" position="after">
+          <field name="x_studio_paid" optional="hide" readonly="True" width="60"/>
+          <field optional="show" name="x_studio_fecha_lmite"/>
+        </xpath>
+        <xpath expr="//field[@name='category_id']" position="after">
+          <field name="x_studio_brief_description" optional="show"/>
+          <field name="x_studio_currency" optional="show"/>
+          <field name="amount" optional="show"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="approvals.approval_request_view_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">approval.request</field>
+    <field name="name">Odoo Studio: approval.request.view.list customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_purchase_0775c818-f473-4e91-b2b5-5bce43953565" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//form[1]/header[1]/button[@name='button_confirm']" position="attributes">
+          <attribute name="invisible">state in ["purchase", "cancel"] or amount_total == 0</attribute>
+        </xpath>
+        <xpath expr="//form[1]/header[1]/button[@name='button_confirm'][2]" position="attributes">
+          <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//button[@name='action_bill_matching']" position="attributes">
+          <attribute name="groups">account.group_account_invoice,purchase.group_purchase_manager</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[1]/field[@name='partner_id']" position="attributes">
+          <attribute name="readonly">requisition_type == "blanket_order" and state in ["purchase", "cancel"]</attribute>
+        </xpath>
+        <xpath expr="//field[@name='partner_ref']" position="attributes">
+          <attribute name="invisible">state == "purchase"</attribute>
+        </xpath>
+        <xpath expr="//field[@name='requisition_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["purchase"]</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[1]/field[@name='currency_id']" position="after">
+          <field name="x_studio_brief_description_1" required="state in [&quot;draft&quot;, &quot;sent&quot;]" force_save="1" readonly="state in [&quot;purchase&quot;]"/>
+          <field name="x_studio_criterio_de_compra" force_save="1" readonly="state in [&quot;purchase&quot;]"/>
+          <field name="x_studio_justificacin_de_no_alternativas" force_save="1" readonly="state in [&quot;purchase&quot;]"/>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[2]/div[@name='date_approve']/field[@name='date_approve']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["purchase"]</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[2]/div[@name='date_planned_div']/field[@name='date_planned']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["purchase"]</attribute>
+          <attribute name="required">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='picking_type_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+        </xpath>
+        <xpath expr="//field[@name='picking_type_id']" position="after">
+          <xpath expr="//field[@name='payment_term_id']" position="move"/>
+          <field name="x_studio_approval_source" force_save="1" readonly="state in [&quot;purchase&quot;]"/>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='name']" position="after">
+          <field optional="show" name="x_studio_solicitante" column_invisible="True"/>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='analytic_distribution']" position="attributes">
+          <attribute name="required">True</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='product_qty']" position="attributes">
+          <attribute name="readonly">True</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='qty_received']" position="after">
+          <field optional="show" name="x_studio_pending_qty" invisible="state != &quot;purchase&quot;" readonly="True"/>
+          <field optional="show" name="x_studio_pending_value" invisible="state != &quot;purchase&quot;"/>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='products']/field[@name='order_line']/list[1]/field[@name='price_subtotal']" position="after">
+          <field name="x_studio_precio_unitario_proveedor" optional="show"/>
+          <field name="currency_id"/>
+        </xpath>
+        <xpath expr="//field[@name='user_id']" position="after">
+          <field name="x_studio_aprobaciones" invisible="True"/>
+        </xpath>
+        <xpath expr="//field[@name='origin']" position="attributes">
+          <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='payment_term_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["purchase"]</attribute>
+          <attribute name="required">False</attribute>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="mode">extension</field>
+    <field name="model">purchase.order</field>
+    <field name="name">Odoo Studio: purchase.order.form customization</field>
+    <field name="priority">160</field>
+    <field name="type">form</field>
+  </record>
+  <record id="odoo_studio_purchase_61933fe5-9b05-4c78-ad6c-dbadef2a3ba8" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='price_unit']" position="after">
+          <field optional="show" name="x_studio_precio_unitario_proveedor"/>
+          <field name="currency_id"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="purchase_requisition.purchase_order_line_compare_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">purchase.order.line</field>
+    <field name="name">Odoo Studio: purchase.order.line.compare.list customization</field>
+    <field name="priority">160</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_account__a53ab34d-32d3-4966-8aae-8d2fddf2267e" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="/form//button[@id='account_invoice_payment_btn']" position="attributes">
+          <attribute name="groups">account.group_account_manager</attribute>
+        </xpath>
+        <xpath expr="/form/sheet/group/group[@id='header_left_group']/field[@name='ref']" position="after">
+          <field name="x_studio_sap_bill_state" force_save="1" readonly="state in [&quot;posted&quot;]"/>
+          <field name="x_studio_description" force_save="1" readonly="state in [&quot;posted&quot;]"/>
+          <field name="x_studio_approval_process" string="Payment approval process" force_save="1" readonly="state in [&quot;posted&quot;]"/>
+          <field name="x_studio_applicant" invisible="False" force_save="0" readonly="False" widget="boolean"/>
+          <field name="x_studio_buyer" invisible="False"/>
+        </xpath>
+        <xpath expr="/form//field[@name='l10n_mx_edi_payment_method_id']" position="after">
+          <field name="x_studio_edi_payment_policy" force_save="1" readonly="state in [&quot;posted&quot;]"/>
+        </xpath>
+        <xpath expr="/form//field[@name='l10n_mx_edi_payment_policy']" position="after">
+          <field name="x_studio_payment_folio"/>
+          <field name="x_studio_payment_date" force_save="1" readonly="True"/>
+        </xpath>
+        <xpath expr="/form/sheet/group/group[@id='header_left_group']/div/field[@name='partner_id']" position="attributes">
+          <attribute name="force_save">0</attribute>
+          <attribute name="invisible">False</attribute>
+          <attribute name="readonly">False</attribute>
+        </xpath>
+        <xpath expr="/form/sheet/group/group[@id='header_left_group']/field[@name='ref']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form//field[@name='l10n_mx_edi_payment_method_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="invisible">False</attribute>
+          <attribute name="readonly">True</attribute>
+        </xpath>
+        <xpath expr="/form//field[@name='l10n_mx_edi_payment_policy']" position="attributes">
+          <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="/form//field[@name='l10n_mx_edi_usage']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="invisible">False</attribute>
+          <attribute name="readonly">state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form/sheet/group/group[@id='header_right_group']/field[@name='invoice_date']" position="after">
+          <field name="x_studio_confirmation_date" force_save="1" readonly="state in [&quot;posted&quot;]"/>
+        </xpath>
+        <xpath expr="/form/sheet/group/group[@id='header_right_group']/field[@name='partner_bank_id']" position="after">
+          <field name="x_studio_recipient_bank_currency" options="{&quot;no_open&quot;:true,&quot;no_create&quot;:true}" force_save="1" readonly="state in [&quot;posted&quot;]"/>
+        </xpath>
+        <xpath expr="/form//div[@name='journal_div']" position="after">
+          <field name="x_studio_tipo_de_cambio" options="{&quot;digits&quot;:[8,4]}" string="Exchange rate" force_save="1" readonly="state in [&quot;posted&quot;]"/>
+        </xpath>
+        <xpath expr="/form/sheet/group/group[@id='header_right_group']/field[@name='invoice_date'][2]" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form//field[@name='date']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form/sheet/group/group[@id='header_right_group']/field[@name='partner_bank_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form//field[@name='invoice_payment_term_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form/sheet/group/group[@id='header_right_group']/div[@name='journal_div']/field[@name='journal_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">posted_before and name not in [False, "", "/"] and state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form//field[@name='l10n_mx_edi_cfdi_state']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form//field[@name='l10n_mx_edi_cfdi_sat_state']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form//field[@name='l10n_mx_edi_cfdi_uuid']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">state in ["posted"]</attribute>
+        </xpath>
+        <xpath expr="/form//page[@id='edi_documents']" position="after">
+          <page string="Receipts" name="studio_page_771_1je0edsaa">
+            <field name="x_studio_receipt">
+              <list string="Picking list" multi_edit="1" sample="1" js_class="stock_list_view">
+                <header>
+                  <button name="do_unreserve" type="object" string="Unreserve"/>
+                  <button name="action_assign" type="object" string="Check Availability"/>
+                </header>
+                <field name="company_id" column_invisible="True"/>
+                <field name="priority" optional="show" widget="priority" nolabel="1"/>
+                <field name="name" decoration-bf="1"/>
+                <field name="location_id" options="{'no_create': True}" string="From" groups="stock.group_stock_multi_locations" optional="show" readonly="state == 'done'"/>
+                <field name="location_dest_id" options="{'no_create': True}" string="To" groups="stock.group_stock_multi_locations" optional="show" readonly="state == 'done'"/>
+                <field name="partner_id" optional="show" readonly="state in ['cancel', 'done']"/>
+                <field name="is_signed" string="Signed" optional="hide" groups="stock.group_stock_sign_delivery"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user" readonly="state in ['cancel', 'done']"/>
+                <field name="scheduled_date" optional="show" widget="remaining_days" invisible="state in ('done', 'cancel')" readonly="state in ['cancel', 'done']"/>
+                <field name="picking_type_code" column_invisible="True"/>
+                <field name="products_availability_state" column_invisible="True" options="{&quot;lazy&quot;: true}"/>
+                <field name="products_availability" options="{&quot;lazy&quot;: true}" optional="hide" invisible="picking_type_code not in ('outgoing', 'internal') or state not in ['confirmed', 'waiting', 'assigned']" decoration-success="state == 'assigned' or products_availability_state == 'available'" decoration-warning="state != 'assigned' and products_availability_state in ('expected', 'available')" decoration-danger="state != 'assigned' and products_availability_state == 'late'"/>
+                <field name="date_deadline" optional="hide" widget="remaining_days" invisible="state in ('done', 'cancel')"/>
+                <field name="date_done" string="Effective Date" optional="hide"/>
+                <field name="origin" optional="show" readonly="state in ['cancel', 'done']"/>
+                <field name="backorder_id" optional="hide"/>
+                <field name="picking_type_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" optional="show" widget="badge" decoration-danger="state=='cancel'" decoration-info="state== 'assigned'" decoration-muted="state == 'draft'" decoration-success="state == 'done'" decoration-warning="state not in ('draft','cancel','done','assigned')"/>
+                <field name="activity_exception_decoration" widget="activity_exception"/>
+                <field name="json_popover" widget="stock_rescheduling_popover" nolabel="1" invisible="not json_popover"/>
+              </list>
+            </field>
+          </page>
+        </xpath>
+        <xpath expr="/form//list[@name='journal_items']//field[@name='price_subtotal']" position="after">
+          <field name="purchase_line_id" optional="hide" domain="[('order_id.partner_id', '=', partner_id)]"/>
+        </xpath>
+        <xpath expr="/form/sheet/notebook/page[@id='other_tab']/group[@id='other_tab_group']/group[@name='accounting_info_group']/field[@name='auto_post']" position="after">
+          <field name="x_studio_withholding" widget="monetary"/>
+          <field name="x_studio_withholding_isr" widget="monetary"/>
+          <field name="x_studio_withholding_iva" widget="monetary"/>
+          <field name="x_studio_withholding_mxn" widget="monetary"/>
+          <field name="x_studio_withholding_isr_mxn" widget="monetary"/>
+          <field name="x_studio_withholding_iva_mxn" widget="monetary"/>
+          <field name="x_studio_vat"/>
+          <field name="x_studio_vat_mxn"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="mode">extension</field>
+    <field name="model">account.move</field>
+    <field name="name">Odoo Studio: account.move.form customization</field>
+    <field name="priority">160</field>
+    <field name="type">form</field>
+  </record>
+  <record id="odoo_studio_res_part_105b76ae-ad31-41f5-b53a-a9830bd3e085" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//div[@name='vat_vies_container']" position="after">
+          <field name="x_studio_supplier_id"/>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]" position="inside">
+          <page string="Control REPSE" name="studio_page_3n8_1je0gttmc">
+            <group name="studio_group_3n8">
+              <field name="x_studio_repse"/>
+            </group>
+          </page>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="mode">extension</field>
+    <field name="model">res.partner</field>
+    <field name="name">Odoo Studio: res.partner.form customization</field>
+    <field name="priority">360</field>
+    <field name="type">form</field>
+  </record>
+  <record id="default_list_view_fo_460088f4-349c-4432-aca3-5c347e96c75a" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <list>
+        <field name="x_studio_sequence" widget="handle"/>
+        <field name="x_name"/>
+        <field name="x_studio_tag_ids" widget="many2many_tags" options="{'color_field': 'x_color'}"/>
+      </list>
+    </field>
+    <field name="model">x_repse</field>
+    <field name="name">Default list view for x_repse</field>
+    <field name="type">list</field>
+  </record>
+  <record id="default_form_view_fo_70833bf7-fb07-4a05-951e-4b4ce7285d31" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <form>
+        <header/>
+        <sheet string="REPSE">
+          <widget name="web_ribbon" text="Archivado" bg_color="text-bg-danger" invisible="x_active"/>
+          <field name="x_active" invisible="1"/>
+          <div class="oe_title">
+            <h1>
+              <field name="x_name" required="1" placeholder="Name..."/>
+            </h1>
+          </div>
+          <group name="studio_group_f1aea6">
+            <group name="studio_group_f1aea6_left">
+              <field name="x_studio_date"/>
+              <field name="x_studio_date_start" string="Dates" widget="daterange" options="{'end_date_field': 'x_studio_date_stop'}"/>
+              <field name="x_studio_date_stop" invisible="1"/>
+            </group>
+            <group name="studio_group_f1aea6_right">
+              <field name="x_studio_tag_ids" widget="many2many_tags" options="{'color_field': 'x_color'}"/>
+            </group>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+    <field name="model">x_repse</field>
+    <field name="name">Default form view for x_repse</field>
+    <field name="type">form</field>
+  </record>
+  <record id="default_search_view__f69eb43c-70e4-4db0-8876-298aea5de5b4" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <search>
+        <field name="x_name"/>
+        <field name="x_studio_tag_ids"/>
+        <separator/>
+        <filter date="x_studio_date" name="studio_filter_date" string="Fecha"/>
+        <filter date="x_studio_date_start" name="studio_filter_date_start" string="Fecha de inicio"/>
+        <filter date="x_studio_date_stop" name="studio_filter_date_stop" string="Fecha de finalización"/>
+        <separator/>
+        <filter string="Archivado" name="archived_x_repse" domain="[['x_active', '=', False]]"/>
+        <separator/>
+      </search>
+    </field>
+    <field name="model">x_repse</field>
+    <field name="name">Default search view for x_repse</field>
+    <field name="type">search</field>
+  </record>
+  <record id="default_calendar_vie_caf76a27-ffbc-4032-a307-4d95820294e8" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <calendar date_start="x_studio_date" create_name_field="x_name"/>
+    </field>
+    <field name="model">x_repse</field>
+    <field name="name">Default calendar view for x_repse</field>
+    <field name="type">calendar</field>
+  </record>
+  <record id="default_gantt_view_f_f52e13ce-124a-47c7-911b-32b533154118" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <gantt date_start="x_studio_date_start" date_stop="x_studio_date_stop"/>
+    </field>
+    <field name="model">x_repse</field>
+    <field name="name">Default gantt view for x_repse</field>
+    <field name="type">gantt</field>
+  </record>
+  <record id="default_list_view_fo_2cf9ad74-4946-4944-826d-d7371a0e75e0" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <list editable="bottom">
+        <field name="x_name"/>
+        <field name="x_color" widget="color_picker"/>
+      </list>
+    </field>
+    <field name="model">x_repse_tag</field>
+    <field name="name">Default list view for x_repse_tag</field>
+    <field name="type">list</field>
+  </record>
+  <record id="default_form_view_fo_e6ab2033-71e9-4688-8b8d-1e18f79178e0" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <form>
+        <header/>
+        <sheet string="REPSE Tags">
+          <div class="oe_title">
+            <h1>
+              <field name="x_name" required="1" placeholder="Name..."/>
+            </h1>
+          </div>
+          <group name="studio_group_d4624f">
+            <group name="studio_group_d4624f_left"/>
+            <group name="studio_group_d4624f_right"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+    <field name="model">x_repse_tag</field>
+    <field name="name">Default form view for x_repse_tag</field>
+    <field name="type">form</field>
+  </record>
+  <record id="default_search_view__8a2e017c-8a12-423a-b943-9094b21ad9a3" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <search>
+        <field name="x_name"/>
+      </search>
+    </field>
+    <field name="model">x_repse_tag</field>
+    <field name="name">Default search view for x_repse_tag</field>
+    <field name="type">search</field>
+  </record>
+  <record id="odoo_studio_default__86e46b0d-dad5-4c41-b879-2b6e6a20c3f1" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='x_studio_date']" position="before">
+          <field name="x_studio_contacto"/>
+        </xpath>
+        <xpath expr="//field[@name='x_studio_date']" position="attributes">
+          <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='x_studio_date_start']" position="after">
+          <field name="x_studio_es_proveedor_de_servicios_especializados"/>
+        </xpath>
+        <xpath expr="//group[@name='studio_group_f1aea6']" position="after">
+          <notebook name="studio_notebook_76q_1je0g3lqj">
+            <page string="Información" name="studio_page_76q" invisible="not x_studio_es_proveedor_de_servicios_especializados">
+              <group name="studio_group_76q">
+                <field name="x_studio_inscripcion_en_el_repse"/>
+                <field name="x_studio_cfdi_de_nomina_de_los_trabajadores_del_servicio"/>
+                <field name="x_studio_declaracin_y_pago_de_isr_por_retencin_del_mes"/>
+                <field name="x_studio_declaracin_y_pago_del_iva_del_mes"/>
+                <field name="x_studio_pago_mensual_de_imss_e_infonavit_en_planta"/>
+                <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_sat"/>
+                <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_imss"/>
+                <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_de_infonavit"/>
+                <field name="x_studio_acuse_de_cumplimiento_cuatrimestral_imss_e_infonavit"/>
+                <field name="x_studio_bitcoras_y_documentos_que_prueben_el_servicio"/>
+              </group>
+            </page>
+          </notebook>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="default_form_view_fo_70833bf7-fb07-4a05-951e-4b4ce7285d31"/>
+    <field name="mode">extension</field>
+    <field name="model">x_repse</field>
+    <field name="name">Odoo Studio: Default form view for x_repse customization</field>
+    <field name="priority">99</field>
+    <field name="type">form</field>
+  </record>
+  <record id="odoo_studio_default__7eddb27b-1fea-4bf8-a674-577258d4c155" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='x_name']" position="after">
+          <field name="x_studio_contacto" optional="show"/>
+          <field name="x_studio_inscripcion_en_el_repse" optional="show"/>
+          <field name="x_studio_cfdi_de_nomina_de_los_trabajadores_del_servicio" optional="show"/>
+          <field name="x_studio_declaracin_y_pago_de_isr_por_retencin_del_mes" optional="show"/>
+          <field name="x_studio_declaracin_y_pago_del_iva_del_mes" optional="show"/>
+          <field name="x_studio_pago_mensual_de_imss_e_infonavit_en_planta" optional="show"/>
+          <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_sat" optional="show"/>
+          <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_ante_el_imss" optional="show"/>
+          <field name="x_studio_opinin_de_cumplimiento_positiva_mensual_de_infonavit" optional="show"/>
+          <field name="x_studio_acuse_de_cumplimiento_cuatrimestral_imss_e_infonavit" optional="show"/>
+          <field name="x_studio_bitcoras_y_documentos_que_prueben_el_servicio" optional="show"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="default_list_view_fo_460088f4-349c-4432-aca3-5c347e96c75a"/>
+    <field name="mode">extension</field>
+    <field name="model">x_repse</field>
+    <field name="name">Odoo Studio: Default list view for x_repse customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+  <record id="web_studio_report_ed_4f0496b5-5e11-45b4-b693-98a37de7173c" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <data>
+          <xpath position="replace" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/div[5]" meta-class="oe_structure"/>
+          <xpath position="replace" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/strong"/>
+          <xpath position="replace" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/span[@t-field='o.payment_term_id']" meta-t-field="o.payment_term_id" meta-class="mt-4"/>
+          <xpath position="after" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/p[@t-field='o.note']" meta-t-field="o.note" meta-class="mt-4">
+            <div class="container o_text_columns o-contenteditable-false">
+              <div class="row">
+                <div class="col-6 o-contenteditable-true">
+                  <p>
+                    <br/>
+                  </p>
+                  <p>Revisado por Liu Shiyin: </p>
+                  <p>
+                    <br/>
+                  </p>
+                </div>
+                <div class="col-6 o-contenteditable-true">
+                  <p>
+                    <br/>
+                  </p>
+                  <p>Autorizado por Yao Peng: </p>
+                </div>
+              </div>
+            </div>
+            <p>
+              <strong>Términos de pago: </strong>
+              <span t-field="o.payment_term_id" class="mt-4"/>
+              <br/>
+              <br/>
+            </p>
+            <p>
+              <br/>
+              <br/>
+              <strong>Nota Recepción: </strong>
+              <br/>
+              <span class="o_small-fs">Al momento de entregar el pedido en nuestras instalaciones le pedimos entrgar 4 juegos de la orden de compra y factura, sin esta información, el pedido no será recibido. </span>
+            </p>
+            <p>
+              <span class="o_small-fs">-Es de suma importancia que la factura sea firmada y sellada por un representante de COMPRAS, de lo contrario no se procesará para pago. </span>
+            </p>
+            <p>
+              <span class="o_small-fs">-No olvide subir la factura al portal de PRODENSA para que su pago sea procesado. </span>
+            </p>
+            <p>
+              <span class="o_small-fs">-Nuestro horario de recepción MRO y EPP es de 8:00 a 14:00 y de 15:30 a 16:00, fuera de horario se recibirá al día siguiente. </span>
+            </p>
+            <span class="o_small-fs">-Horario de recepción de Tarimas y EPS en almacén es de 8:00 a 14:00. <br/>
+        <br/>
+      </span>
+            <span class="h6-fs">
+              <strong>Proveedores con REPSE </strong>
+            </span>
+            <span class="o_small-fs"><br/>"El proveedor __________________________ manifiesta que cuenta y esta al corriente con sus obligaciones con el registro vigente ante el Padrón Público de Contratistas de Servicios Especializados u Obras Especializadas (REPSE) de la Secretaría del Trabajo y Previsión Social, de conformidad con los artículos 14 y 15 de la Ley Federal del Trabajo. Y se obliga a entregar a  Jiaxipera Mexico  toda la documentación que compruebe su cumplimiento. </span>
+            <br/>
+          </xpath>
+        </data>
+        <data>
+          <xpath position="inside" expr="/t[@t-name='purchase.report_purchaseorder_document']//t[@t-call='web.external_layout']/div/div" meta-class="oe_structure">
+            <br/>
+          </xpath>
+        </data>
+      </data>
+    </field>
+    <field name="inherit_id" ref="purchase.report_purchaseorder_document"/>
+    <field name="key">web_studio.report_editor_customization_diff.view._purchase.report_purchaseorder_document</field>
+    <field name="mode">extension</field>
+    <field name="name">web_studio.report_editor_customization_diff.view._purchase.report_purchaseorder_document</field>
+    <field name="priority">9999999</field>
+    <field name="type">qweb</field>
+  </record>
+  <record id="web_studio_report_ed_2d09ced3-c7b3-40ac-b312-e9285e60b2f6" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data/>
+    </field>
+    <field name="inherit_id" ref="purchase.document_tax_totals"/>
+    <field name="key">web_studio.report_editor_customization_diff.view._purchase.document_tax_totals</field>
+    <field name="mode">extension</field>
+    <field name="name">web_studio.report_editor_customization_diff.view._purchase.document_tax_totals</field>
+    <field name="priority">9999999</field>
+    <field name="type">qweb</field>
+  </record>
+  <record id="odoo_studio_hr_emplo_579d1b86-c0b5-47c4-81b0-9104dbc129e9" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]" position="inside">
+          <page string="Cuentas analiticas" name="studio_page_7pc_1jedukvrs">
+            <field name="x_studio_cuentas_analiticas"/>
+          </page>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="mode">extension</field>
+    <field name="model">hr.employee</field>
+    <field name="name">Odoo Studio: hr.employee.form customization</field>
+    <field name="priority">10000</field>
+    <field name="type">form</field>
+  </record>
+  <record id="odoo_studio_approval_57e669c4-2df1-46f5-b8f2-917c9faedca7" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//button[@name='action_cancel']" position="attributes">
+          <attribute name="invisible">request_status in ["new", "cancel", "approved"]</attribute>
+        </xpath>
+        <xpath expr="//field[@name='category_id']" position="after">
+          <field name="x_studio_brief_description" force_save="1" readonly="request_status == &quot;approved&quot;" required="True"/>
+        </xpath>
+        <xpath expr="//field[@name='date_confirmed']" position="after">
+          <field name="x_studio_transfer_type" invisible="category_id not in [25]" force_save="1" readonly="request_status == &quot;approved&quot;"/>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[@name='request_main']/label[1]" position="attributes">
+          <attribute name="string">Expected Delivery Date</attribute>
+        </xpath>
+        <xpath expr="//field[@name='amount']" position="after">
+          <field name="x_studio_currency" force_save="1" readonly="request_status != &quot;new&quot;" required="has_amount == &quot;required&quot;" options="{&quot;no_open&quot;:true}"/>
+          <field name="x_studio_paid" force_save="1" readonly="True"/>
+        </xpath>
+        <xpath expr="//field[@name='product_line_ids']" position="inside">
+          <form string="Products">
+            <sheet name="studio_sheet_557b5c">
+              <group name="studio_group_1a26e0">
+                <field name="company_id" invisible="1"/>
+                <field name="product_id"/>
+                <field name="description"/>
+                <field name="warehouse_id" groups="stock.group_stock_multi_warehouses"/>
+                <field name="quantity"/>
+                <field name="product_uom_id" groups="uom.group_uom" widget="many2one_uom"/>
+              </group>
+            </sheet>
+          </form>
+          <list editable="bottom" string="Products" decoration-danger="has_no_seller">
+            <field name="company_id" column_invisible="True"/>
+            <field name="product_id" required="parent.approval_type != 'purchase' and parent.has_product == 'required'" context="{'search_default_filter_to_purchase': 1}" options="{&quot;no_create_edit&quot;:false,&quot;no_create&quot;:false,&quot;no_open&quot;:false,&quot;no_quick_create&quot;:false}"/>
+            <field name="description"/>
+            <field name="warehouse_id" groups="stock.group_stock_multi_warehouses" options="{'no_create_edit': True, 'no_open': True}" column_invisible="parent.has_location == 'no'" required="parent.has_location == 'required'"/>
+            <field name="quantity" column_invisible="parent.has_quantity == 'no'" required="parent.has_quantity == 'required' and parent.request_status != 'new'"/>
+            <field name="product_uom_id" groups="uom.group_uom" widget="many2one_uom" options="{'no_create': True, 'no_open': True}"/>
+            <field name="seller_id" column_invisible="parent.approval_type != 'purchase'" domain="[('product_tmpl_id', '=', product_template_id)]" options="{'no_quick_create': True}" context="{                         'default_product_tmpl_id': product_template_id,                         'default_product_id': product_id,                         'unset_res_partner_category_id': True,                     }"/>
+          </list>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+    <field name="mode">extension</field>
+    <field name="model">approval.request</field>
+    <field name="name">Odoo Studio: approval.request.view.form customization</field>
+    <field name="priority">160</field>
+    <field name="type">form</field>
+  </record>
+  <record id="odoo_studio_account__63c4270c-82bf-4c8b-849a-dc9fa257e7f5" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='payment_type']" position="attributes">
+          <attribute name="invisible">True</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[@name='main_group']/group[@name='group1']/field[@name='partner_id']" position="after">
+          <field name="x_studio_internal_payment_type"/>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[@name='main_group']/group[@name='group1']/field[@name='partner_id'][2]" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='amount']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">True</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[@name='main_group']/group[@name='group1']/div[@name='amount_div']/field[@name='currency_id']" position="attributes">
+          <attribute name="force_save">1</attribute>
+          <attribute name="readonly">True</attribute>
+        </xpath>
+        <xpath expr="//field[@name='memo']" position="after">
+          <field name="x_studio_approval_request" domain="[&quot;&amp;&quot;, &quot;&amp;&quot;, (&quot;amount&quot;, &quot;!=&quot;, 0), (&quot;request_status&quot;, &quot;=&quot;, &quot;approved&quot;), (&quot;x_studio_paid&quot;, &quot;=&quot;, False)]" options="{&quot;no_quick_create&quot;:true,&quot;no_create_edit&quot;:true}" force_save="1" readonly="state in [&quot;in_process&quot;, &quot;paid&quot;]"/>
+        </xpath>
+        <xpath expr="//field[@name='journal_id']" position="after">
+          <field name="x_studio_bank_account"/>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[@name='main_group']/group[@name='group2']/field[@name='partner_bank_id'][2]" position="after">
+          <field name="x_studio_adjunto_voucher"/>
+          <field name="x_studio_cfdi_de_pago"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="account.view_account_payment_form"/>
+    <field name="mode">extension</field>
+    <field name="model">account.payment</field>
+    <field name="name">Odoo Studio: account.payment.form customization</field>
+    <field name="priority">160</field>
+    <field name="type">form</field>
+  </record>
+  <record id="odoo_studio_mail_act_1f03459d-9db0-45a8-9fd4-31d1016f0cac" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='res_name']" position="after">
+          <field optional="show" name="x_studio_vendor_name"/>
+          <field optional="show" name="x_studio_general_description"/>
+          <field optional="show" name="x_studio_transaction_currency"/>
+          <field optional="show" name="x_studio_total_amount"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="mail.mail_activity_view_tree_open_target"/>
+    <field name="mode">extension</field>
+    <field name="model">mail.activity</field>
+    <field name="name">Odoo Studio: mail.activity.view.list.open.target customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_account__c047c542-616c-44f3-9773-677875ab2e1a" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//list[1]" position="attributes">
+          <attribute name="multi_edit">true</attribute>
+        </xpath>
+        <xpath expr="//list[1]/field[@name='name']" position="after">
+          <field optional="show" name="x_studio_supplier_id"/>
+          <field optional="show" name="x_studio_rfc"/>
+        </xpath>
+        <xpath expr="//list[1]/field[@name='invoice_partner_display_name']" position="attributes">
+          <attribute name="column_invisible">False</attribute>
+          <attribute name="invisible">False</attribute>
+          <attribute name="readonly">False</attribute>
+        </xpath>
+        <xpath expr="//list[1]/field[@name='invoice_partner_display_name']" position="after">
+          <field name="x_studio_description" optional="show"/>
+          <field optional="show" name="x_studio_edi_payment_policy"/>
+          <field name="l10n_mx_edi_payment_policy" optional="show" column_invisible="True"/>
+        </xpath>
+        <xpath expr="//field[@name='invoice_date_due']" position="after">
+          <field name="x_studio_confirmation_date" optional="show"/>
+          <field name="l10n_mx_edi_usage" optional="show"/>
+          <field name="x_studio_approval_process" optional="show"/>
+          <field name="x_studio_sap_bill_state" optional="show"/>
+        </xpath>
+        <xpath expr="//field[@name='ref']" position="after">
+          <field name="l10n_mx_edi_payment_method_id" optional="show"/>
+          <field name="x_studio_payment_folio" optional="show"/>
+          <field name="x_studio_payment_date" optional="show"/>
+        </xpath>
+        <xpath expr="//field[@name='amount_untaxed_in_currency_signed']" position="after">
+          <field name="amount_tax" optional="show" sum="Suma de Tax"/>
+          <field name="x_studio_withholding_isr" optional="show" widget="monetary" options="{&quot;currency_field&quot;:&quot;currency_id&quot;}" sum="Suma de Withholding ISR"/>
+          <field name="x_studio_withholding_iva" optional="show" sum="Suma de Withholding IVA" widget="monetary" options="{&quot;currency_field&quot;:&quot;currency_id&quot;}"/>
+          <field name="x_studio_withholding" optional="show" sum="Suma de Withholding" widget="monetary" options="{&quot;currency_field&quot;:&quot;currency_id&quot;}"/>
+          <field name="company_currency_id"/>
+          <field name="x_studio_tipo_de_cambio" optional="show" options="{&quot;digits&quot;:[8,4],&quot;step&quot;:0}"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="account.view_in_invoice_bill_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">account.move</field>
+    <field name="name">Odoo Studio: account.out.invoice.list customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_account__60b2ca54-d02f-4090-9efe-c61a105504b8" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//list[1]/field[@name='name']" position="after">
+          <field name="x_studio_internal_payment_type" optional="show"/>
+          <field name="x_studio_approval_request" optional="show"/>
+        </xpath>
+        <xpath expr="//field[@name='journal_id']" position="after">
+          <field name="x_studio_bank_account" optional="show"/>
+        </xpath>
+        <xpath expr="//field[@name='payment_method_line_id']" position="after">
+          <field name="reconciled_bill_ids" optional="show"/>
+          <field name="memo" optional="show"/>
+        </xpath>
+        <xpath expr="//field[@name='partner_id']" position="after">
+          <field name="l10n_mx_edi_payment_method_id" optional="show"/>
+        </xpath>
+        <xpath expr="//list[1]/field[@name='amount_signed'][2]" position="attributes">
+          <attribute name="options">{"no_symbol":false}</attribute>
+          <attribute name="widget">monetary</attribute>
+        </xpath>
+        <xpath expr="//field[@name='amount_company_currency_signed']" position="after">
+          <field name="x_studio_adjunto_voucher" optional="show" width="80"/>
+          <field optional="show" name="x_studio_cfdi_de_pago" width="80" readonly="True"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="account.view_account_supplier_payment_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">account.payment</field>
+    <field name="name">Odoo Studio: account.supplier.payment.list customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_product__95da15b8-80bf-4c32-8ed9-8ccef2185507" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='uom_id']" position="after">
+          <field name="invoice_policy" optional="show"/>
+          <field name="purchase_method" optional="show"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="product.product_template_list_view_purchasable"/>
+    <field name="mode">extension</field>
+    <field name="model">product.template</field>
+    <field name="name">Odoo Studio: product.template.list.purchasable customization</field>
+    <field name="priority">160</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_stock_pi_62bb0e4d-b8ad-4218-92ee-bf9f01d7b38d" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//form[1]/sheet[1]/div[not(@name)][1]/h1[1]/field[@name='name']" position="attributes">
+          <attribute name="widget">CopyClipboardChar</attribute>
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/group[1]/group[1]/field[@name='partner_id']" position="attributes">
+          <attribute name="force_save">0</attribute>
+          <attribute name="readonly">False</attribute>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="stock.view_picking_form"/>
+    <field name="mode">extension</field>
+    <field name="model">stock.picking</field>
+    <field name="name">Odoo Studio: stock.picking.form customization</field>
+    <field name="priority">160</field>
+    <field name="type">form</field>
+  </record>
+  <record id="odoo_studio_purchase_14eb5ba5-a140-4380-ae0d-ceec9d166903" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='priority']" position="after">
+          <field name="create_date" optional="show" widget="datetime"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">purchase.order</field>
+    <field name="name">Odoo Studio: purchase.order.inherit.purchase.order.list customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_purchase_c26321bc-f05f-46b3-a296-284d18ba0b09" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='priority']" position="after">
+          <field name="create_date" optional="show" widget="datetime"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">purchase.order</field>
+    <field name="name">Odoo Studio: purchase.order.view.list customization</field>
+    <field name="priority">160</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_account__a1dc91fc-0457-4594-ae6b-a80b6d3a4b42" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//list[1]/field[@name='amount_signed'][1]" position="attributes">
+          <attribute name="sum">Suma de Amount in Currency</attribute>
+        </xpath>
+        <xpath expr="//list[1]/field[@name='amount_signed'][2]" position="attributes">
+          <attribute name="sum">Suma de Amount in Currency</attribute>
+        </xpath>
+        <xpath expr="//field[@name='amount_company_currency_signed']" position="attributes">
+          <attribute name="optional">show</attribute>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="account.view_account_payment_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">account.payment</field>
+    <field name="name">Odoo Studio: account.payment.list customization</field>
+    <field name="priority">160</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_product__4d493f95-66d5-4a1a-989f-64b0bd2a8632" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='type']" position="attributes">
+          <attribute name="readonly">False</attribute>
+        </xpath>
+        <xpath expr="//field[@name='type']" position="after">
+          <field name="is_storable" optional="show"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="product.product_template_tree_view"/>
+    <field name="mode">extension</field>
+    <field name="model">product.template</field>
+    <field name="name">Odoo Studio: product.template.product.list customization</field>
+    <field name="priority">160</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_purchase_5e4ebc5c-efa9-4aae-9ef3-a04a3a20cce6" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//button[@name='action_match_lines']" position="attributes">
+          <attribute name="groups">account.group_account_invoice,purchase.group_purchase_manager</attribute>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="purchase.purchase_bill_line_match_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">purchase.bill.line.match</field>
+    <field name="name">Odoo Studio: purchase.bill.line.match.list customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_account__946b8726-ef61-41c2-89b3-65643f562d3a" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//search[1]/separator[2]" position="after">
+          <separator name="studio_separator_1he_1jmgpr6r6"/>
+          <filter domain="[(&quot;x_studio_approval_process&quot;, &quot;=&quot;, &quot;NOT STARTED&quot;)]" name="studio_filter_3lb_1jmgp88m3" string="Not Started"/>
+          <filter domain="[(&quot;x_studio_approval_process&quot;, &quot;=&quot;, &quot;IN PROGRESS&quot;)]" name="studio_filter_6ph_1jmgpcigl" string="In Progress"/>
+          <filter domain="[(&quot;x_studio_approval_process&quot;, &quot;=&quot;, &quot;AUTHORIZED&quot;)]" name="studio_filter_5if_1jmgpddgp" string="Authorized"/>
+          <filter domain="[(&quot;x_studio_approval_process&quot;, &quot;=&quot;, &quot;PAID&quot;)]" name="studio_filter_51p_1jmgpfint" string="Paid"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="account.view_account_bill_filter"/>
+    <field name="mode">extension</field>
+    <field name="model">account.move</field>
+    <field name="name">Odoo Studio: account.invoice.select customization</field>
+    <field name="priority">99</field>
+    <field name="type">search</field>
+  </record>
+  <record id="odoo_studio_stock_mo_c390bf19-e8af-4a3c-934e-87951572e52a" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='quantity']" position="attributes">
+          <attribute name="sum">Suma de Quantity</attribute>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="stock.view_move_line_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">stock.move.line</field>
+    <field name="name">Odoo Studio: stock.move.line.list customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_stock_pi_10d6b92c-b1e1-4d9b-b5d0-7f079e34188c" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//field[@name='partner_id']" position="attributes">
+          <attribute name="readonly">False</attribute>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="stock.vpicktree"/>
+    <field name="mode">extension</field>
+    <field name="model">stock.picking</field>
+    <field name="name">Odoo Studio: stock.picking.list customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_account__d5980362-2223-483a-b4c8-20d771791b75" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="//list[1]/field[@name='invoice_partner_display_name']" position="attributes">
+          <attribute name="column_invisible">False</attribute>
+          <attribute name="invisible">False</attribute>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="account.view_invoice_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">account.move</field>
+    <field name="name">Odoo Studio: account.invoice.list customization</field>
+    <field name="priority">9990</field>
+    <field name="type">list</field>
+  </record>
+  <record id="odoo_studio_mail_act_fa0355d3-7c67-4c7e-8b92-4de7128b4749" model="ir.ui.view" context="{'studio': True}">
+    <field name="arch" type="xml">
+      <data>
+        <xpath expr="/list//field[@name='sequence']" position="after">
+          <field name="id" optional="show"/>
+        </xpath>
+      </data>
+    </field>
+    <field name="inherit_id" ref="mail.mail_activity_type_view_tree"/>
+    <field name="mode">extension</field>
+    <field name="model">mail.activity.type</field>
+    <field name="name">Odoo Studio: mail.activity.type.view.list customization</field>
+    <field name="priority">99</field>
+    <field name="type">list</field>
+  </record>
+</odoo>

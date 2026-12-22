@@ -1,0 +1,13 @@
+.o_button_approval {
+    cursor: pointer;
+
+    > .fa {
+        font-size: 1rem;
+        vertical-align: middle;
+    }
+}
+
+.o_button_approval_popover {
+    min-width: 320px;
+    max-width: 480px;
+}

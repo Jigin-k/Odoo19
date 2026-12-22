@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mcp</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="65"/>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="MCP Server" string="MCP Server"
+                     name="mcp_server_pyb"
+                     groups="mcp_server_pyb.group_mcp_admin">
+
+                    <block title="Endpoint" name="mcp_endpoint_container">
+                        <setting id="mcp_enabled_setting" string="Enable the MCP endpoint"
+                                 help="Turn the /mcp endpoint on or off without uninstalling.">
+                            <field name="mcp_enabled"/>
+                        </setting>
+                        <setting id="mcp_public_url_setting" string="Public MCP URL"
+                                 help="The exact URL clients connect to. The OAuth protected-resource metadata echoes this verbatim, path included - the single most common integration failure.">
+                            <field name="mcp_public_url" placeholder="https://erp.example.com/mcp"/>
+                        </setting>
+                        <setting id="mcp_origin_setting" string="Origin Allowlist"
+                                 help="Allowed Origin headers (DNS-rebinding guard). Empty allows any - development only.">
+                            <field name="mcp_origin_allowlist" placeholder="https://claude.ai https://chatgpt.com"/>
+                        </setting>
+                        <setting id="mcp_session_ttl_setting" string="Session TTL"
+                                 help="Idle lifetime for a sessioned-revision Mcp-Session-Id.">
+                            <field name="mcp_session_ttl_minutes" class="w-25"/><span>minutes</span>
+                        </setting>
+                    </block>
+
+                    <block title="Authentication" name="mcp_auth_container">
+                        <setting id="mcp_oauth_enabled_setting" string="Enable OAuth 2.1"
+                                 help="The in-Odoo authorization server Claude.ai / ChatGPT connectors require. Bearer keys work regardless.">
+                            <field name="mcp_oauth_enabled"/>
+                        </setting>
+                        <setting id="mcp_oauth_dcr_setting" string="Open Dynamic Client Registration"
+                                 help="Let a client register itself with no prior credential (needed for Claude.ai 'add by URL'). Off = an admin pre-creates each client.">
+                            <field name="mcp_oauth_dcr_open"/>
+                        </setting>
+                        <setting id="mcp_rotation_grace_setting" string="Key Rotation Grace"
+                                 help="A rotated-away bearer secret keeps working this long.">
+                            <field name="mcp_rotation_grace_hours" class="w-25"/><span>hours</span>
+                        </setting>
+                    </block>
+
+                    <block title="Logging" name="mcp_logging_container">
+                        <setting id="mcp_payload_logging_setting" string="Log call payloads"
+                                 help="Off by default for GDPR. Password-shaped keys are always redacted even when on.">
+                            <field name="mcp_payload_logging"/>
+                        </setting>
+                        <setting id="mcp_log_retention_setting" string="Log Retention"
+                                 help="0 keeps rows forever.">
+                            <field name="mcp_log_retention_days" class="w-25"/><span>days</span>
+                        </setting>
+                    </block>
+
+                    <block title="AI Provider" name="mcp_provider_container">
+                        <setting id="mcp_provider_setting" string="Provider &amp; Model"
+                                 help="Used by the Copilot and any LLM-backed tool. Anthropic / OpenAI / Google, or an OpenAI-compatible endpoint for on-prem data sovereignty.">
+                            <field name="mcp_ai_provider"/>
+                            <div class="content-group mt-2">
+                                <field name="mcp_ai_api_key" class="w-100" placeholder="API key" password="True"/>
+                                <br/>
+                                <field name="mcp_ai_model" class="w-100" placeholder="Default model for the selected provider"/>
+                                <br/>
+                                <field name="mcp_ai_base_url" class="w-100" placeholder="http://localhost:11434/v1 (OpenAI-compatible only)"/>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Embeddings (RAG)" name="mcp_embeddings_container">
+                        <setting id="mcp_embeddings_setting" string="Embeddings Provider"
+                                 help="Used for RAG indexing and retrieval, independent of the chat provider above. Anthropic has no embeddings API - pick OpenAI, Google, Voyage AI, or a local OpenAI-compatible endpoint and keep Claude for chat. Leave the provider empty to reuse the chat provider (OpenAI / Google only).">
+                            <field name="mcp_ai_embedding_provider"/>
+                            <div class="content-group mt-2">
+                                <field name="mcp_ai_embedding_api_key" class="w-100" placeholder="Embeddings API key (blank = reuse chat key when same vendor)" password="True"/>
+                                <field name="mcp_ai_embedding_model" class="w-100" placeholder="Embedding model (blank = provider default)"/>
+                                <field name="mcp_ai_embedding_base_url" class="w-100" placeholder="http://localhost:11434/v1 (OpenAI-compatible only)"/>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Odoo AI App Interop" name="mcp_native_ai_container"
+                           invisible="not mcp_native_ai_installed">
+                        <setting id="mcp_native_ai_setting" string="Publish tools to the AI app"
+                                 help="Odoo's own AI tools are server actions. This publishes our agent-surface tools as server actions so a native ai.agent can be pointed at them - every call still resolves a policy and writes through the change-set engine. Which agent may call which tool stays your decision, made in the AI app.">
+                            <field name="mcp_native_ai_installed" invisible="1"/>
+                            <div class="text-muted">
+                                <field name="mcp_native_ai_mirrored" readonly="1" class="d-inline-block"/>
+                                tool(s) currently published.
+                            </div>
+                            <div class="mt-1">
+                                <button name="action_mcp_mirror_ai_tools" type="object"
+                                        string="Publish / refresh" class="btn-link"/>
+                                <button name="action_mcp_unmirror_ai_tools" type="object"
+                                        string="Remove" class="btn-link text-danger"/>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Reranking (RAG)" name="mcp_rerank_container">
+                        <setting id="mcp_rerank_setting" string="Reranker"
+                                 help="Optional. After retrieval, a cross-encoder rescores the candidate chunks against the question - usually a bigger quality win than changing the embedding model. Jina and Cohere both have a free tier; a local reranker (text-embeddings-inference, Infinity, llama.cpp --reranking) needs no key. Leave the base URL empty to skip reranking.">
+                            <div class="content-group mt-2">
+                                <field name="mcp_ai_rerank_base_url" class="w-100" placeholder="https://api.jina.ai/v1 (blank = no reranking)"/>
+                                <field name="mcp_ai_rerank_model" class="w-100" placeholder="jina-reranker-v2-base-multilingual"/>
+                                <field name="mcp_ai_rerank_api_key" class="w-100" placeholder="Reranker API key (blank for a local reranker)" password="True"/>
+                            </div>
+                        </setting>
+                    </block>
+
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_mcp_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'mcp_server_pyb'}</field>
+    </record>
+
+</odoo>

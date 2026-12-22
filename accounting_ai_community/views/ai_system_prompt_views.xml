@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- =================== System Prompt List =================== -->
+    <record id="view_ai_system_prompt_list" model="ir.ui.view">
+        <field name="name">ai.system.prompt.list</field>
+        <field name="model">ai.system.prompt</field>
+        <field name="arch" type="xml">
+            <list string="AI System Prompts">
+                <field name="feature"/>
+                <field name="use_default" string="Using Default"/>
+                <field name="token_estimate" string="~Tokens"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =================== System Prompt Form =================== -->
+    <record id="view_ai_system_prompt_form" model="ir.ui.view">
+        <field name="name">ai.system.prompt.form</field>
+        <field name="model">ai.system.prompt</field>
+        <field name="arch" type="xml">
+            <form string="AI System Prompt">
+                <header>
+                    <button name="action_reset_to_default" type="object"
+                            string="Reset to Default"
+                            class="btn-secondary"
+                            confirm="This will clear your custom prompt and re-enable the default."
+                            invisible="use_default"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="feature"/>
+                        <h1><field name="feature" readonly="True"/></h1>
+                    </div>
+                    <group>
+                        <field name="use_default" widget="boolean_toggle"
+                               string="Use Default Prompt"/>
+                        <field name="token_estimate" string="Estimated Tokens (active prompt)"
+                               readonly="True"/>
+                    </group>
+
+                    <!-- Default prompt panel (always visible, readonly) -->
+                    <group string="Default Prompt (read-only)">
+                        <field name="prompt_default" nolabel="True"
+                               readonly="True"
+                               widget="text"
+                               style="background:#f8f9fa; border-radius:4px; padding:8px; font-family:monospace; font-size:0.85em;"/>
+                    </group>
+
+                    <!-- Custom override (only editable when use_default = False) -->
+                    <group string="Custom Prompt Override"
+                           invisible="use_default">
+                        <field name="prompt_custom" nolabel="True"
+                               widget="text"
+                               placeholder="Enter your custom system prompt here. Leave blank to use the default."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- =================== Action =================== -->
+    <record id="action_ai_system_prompt" model="ir.actions.act_window">
+        <field name="name">AI System Prompts</field>
+        <field name="res_model">ai.system.prompt</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                System prompts will appear here after module installation.
+            </p>
+        </field>
+    </record>
+
+</odoo>

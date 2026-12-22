@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="button_approvals.ButtonApprovalWidget">
+        <span t-if="status !== 'none'"
+              t-ref="root"
+              class="o_button_approval ms-1"
+              role="button"
+              t-att-title="title"
+              t-on-click.stop="onClick">
+            <i class="fa" t-att-class="iconClass"/>
+        </span>
+    </t>
+
+    <t t-name="button_approvals.ButtonApprovalPopover">
+        <div class="o_button_approval_popover p-2">
+            <div t-if="!spec or !spec.rules.length" class="text-muted">
+                No approval required.
+            </div>
+            <table t-if="spec and spec.rules.length" class="table table-sm mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Approver</th>
+                        <th>Status</th>
+                        <th/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="spec.rules" t-as="rule" t-key="rule.id">
+                        <tr t-foreach="rule.approvers" t-as="approver" t-key="approver.id">
+                            <td>
+                                <span class="badge text-bg-secondary me-1" t-esc="rule.approval_order"/>
+                                <t t-esc="rule.label"/>
+                            </td>
+                            <td t-esc="approver.user"/>
+                            <td>
+                                <span t-if="approver.approved" class="text-success">Approved</span>
+                                <span t-elif="approver.rejected" class="text-danger">Rejected</span>
+                                <span t-elif="rule.blocked_by_sequence" class="text-muted">
+                                    Waiting earlier step
+                                </span>
+                                <span t-else="" class="text-warning">Pending</span>
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <t t-if="approver.can_validate">
+                                    <button class="btn btn-sm btn-success me-1"
+                                            t-on-click="() => this.decide(rule.id, 'approve')">
+                                        Approve
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger"
+                                            t-on-click="() => this.decide(rule.id, 'reject')">
+                                        Reject
+                                    </button>
+                                </t>
+                                <t t-elif="approver.decided and approver.is_current_user">
+                                    <button class="btn btn-sm btn-link text-muted p-0"
+                                            t-on-click="() => this.decide(rule.id, 'cancel', approver.id)">
+                                        Retract
+                                    </button>
+                                </t>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </t>
+
+</templates>

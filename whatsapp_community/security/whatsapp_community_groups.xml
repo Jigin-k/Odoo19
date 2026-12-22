@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_privilege_wacloud" model="res.groups.privilege">
+        <field name="name">WhatsApp Cloud</field>
+        <field name="category_id" ref="base.module_category_productivity"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="group_wacloud_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id" ref="module_privilege_wacloud"/>
+    </record>
+    <record id="group_wacloud_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="module_privilege_wacloud"/>
+        <field name="implied_ids" eval="[(4, ref('group_wacloud_user'))]"/>
+    </record>
+
+    <!-- multi-company record rules -->
+    <record id="rule_wacloud_account_company" model="ir.rule">
+        <field name="name">WhatsApp Accounts: own company</field>
+        <field name="model_id" ref="model_wacloud_account"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_wacloud_message_company" model="ir.rule">
+        <field name="name">WhatsApp Messages: own company</field>
+        <field name="model_id" ref="model_wacloud_message"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_wacloud_template_company" model="ir.rule">
+        <field name="name">WhatsApp Templates: own company</field>
+        <field name="model_id" ref="model_wacloud_template"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_wacloud_conversation_company" model="ir.rule">
+        <field name="name">WhatsApp Conversations: own company</field>
+        <field name="model_id" ref="model_wacloud_conversation"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_wacloud_reminder_rule_company" model="ir.rule">
+        <field name="name">WhatsApp Reminder Rules: own company</field>
+        <field name="model_id" ref="model_wacloud_reminder_rule"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_wacloud_reminder_log_company" model="ir.rule">
+        <field name="name">WhatsApp Reminder Logs: own company</field>
+        <field name="model_id" ref="model_wacloud_reminder_log"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

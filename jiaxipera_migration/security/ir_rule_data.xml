@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_studio_validation_entries_manage_your_own_entries_user" model="ir.rule">
+        <field name="name">Studio Validation Entries: manage your own entries (user)</field>
+        <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_studio_validation_entries_manage_all_entries_admin" model="ir.rule">
+        <field name="name">Studio Validation Entries: manage all entries (admin)</field>
+        <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

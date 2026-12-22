@@ -1,0 +1,1212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="action_fusionar_solicitudes_de_cotizaci_n_usuarios_de_compras_1048" model="ir.actions.server">
+            <field name="name">Fusionar solicitudes de cotización | usuarios de compras</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+            if records:
+                action = records.action_merge()
+        ]]></field>
+            <field name="usage">ir_actions_server</field>
+            <field name="binding_model_id" search="[('model','=','purchase.order')]"/>
+            <field name="binding_type">action</field>
+        </record>
+        <record id="action_actualizar_archivo_adjunto_1011" model="ir.actions.server">
+            <field name="name">Actualizar Archivo adjunto</field>
+            <field name="model_id" search="[('model','=','ir.attachment')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_xml_y_pdf_factura"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_actualizar_campos_nuevos_one_shot_1103" model="ir.actions.server">
+            <field name="name">Actualizar campos nuevos One Shot</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+
+
+]]></field>
+            <field name="usage">ir_cron</field>
+        </record>
+        <record id="action_actualizar_desde_xml_1049" model="ir.actions.server">
+            <field name="name">Actualizar desde XML</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+recs = record or records
+for move in recs:
+    withhold_lines_iva = move.line_ids.filtered(lambda l: l.tax_line_id and l.tax_line_id.l10n_mx_tax_type == 'iva' and l.tax_line_id.amount < 0)
+    withhold_lines_isr = move.line_ids.filtered(lambda l: l.tax_line_id and l.tax_line_id.l10n_mx_tax_type == 'isr' and l.tax_line_id.amount < 0)
+    lines_iva = move.line_ids.filtered(lambda l: l.tax_line_id and l.tax_line_id.l10n_mx_tax_type == 'iva' and l.tax_line_id.amount > 0)
+    total_iva = sum(lines_iva.mapped('balance'))
+    # total de retenciones como número positivo
+    total_retenciones_iva = -sum(withhold_lines_iva.mapped('balance'))
+    total_retenciones_isr = -sum(withhold_lines_isr.mapped('balance'))
+    move['x_studio_rfc'] = move['partner_id']['vat']
+    move['x_studio_withholding_mxn'] = total_retenciones_iva + total_retenciones_isr
+    move['x_studio_withholding_iva_mxn'] = total_retenciones_iva
+    move['x_studio_withholding_isr_mxn'] = total_retenciones_isr
+    move['x_studio_withholding'] = (total_retenciones_iva + total_retenciones_isr) / move['x_studio_tipo_de_cambio']
+    move['x_studio_withholding_iva'] = total_retenciones_iva / move['x_studio_tipo_de_cambio']
+    move['x_studio_withholding_isr'] = total_retenciones_isr / move['x_studio_tipo_de_cambio']
+    move['x_studio_vat'] = total_iva
+    move['x_studio_vat_mxn'] = total_iva / move['x_studio_tipo_de_cambio']
+    record = move
+    if not move['l10n_mx_edi_cfdi_attachment_id']:
+        continue
+
+    cfdi_infos = env['l10n_mx_edi.document']._decode_cfdi_attachment(
+        move.l10n_mx_edi_cfdi_attachment_id.raw
+    )
+    cfdi_node = cfdi_infos.get('cfdi_node') if cfdi_infos else None
+    if not cfdi_node:
+        log(f"CFDI parse failed for move {move.name}", level='warning')
+        continue
+
+    serie = cfdi_node.attrib.get('Serie')
+    folio = cfdi_node.attrib.get('Folio')
+    ref = ''
+    if serie:
+        ref += serie
+    if folio:
+        ref += folio
+    if not serie and not folio and ref == '':
+        ref = (cfdi_infos.get('uuid') or '')[-6:]
+    move['ref'] = ref
+    move['date'] = cfdi_infos.get('stamp_date')
+    move['x_studio_edi_payment_policy'] = cfdi_node.attrib.get('MetodoPago')
+    # move['ref'] = cfdi_node.attrib.get('MetodoPago')
+    ]]></field>
+            <field name="usage">ir_actions_server</field>
+            <field name="binding_model_id" search="[('model','=','account.move')]"/>
+            <field name="binding_type">action</field>
+        </record>
+        <record id="action_approval_done_activity_approves_approver_1169" model="ir.actions.server">
+            <field name="name">Approval: Done activity approves approver</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[for activity in records:
+    if activity.res_model != 'approval.request' or activity.activity_type_id.id != 11:
+        continue
+
+    request = env['approval.request'].sudo().browse(activity.res_id).exists()
+    if not request or request.request_status != 'pending':
+        continue
+
+    approver = request.approver_ids.filtered(
+        lambda a: a.user_id.id == activity.user_id.id and a.status == 'pending'
+    )[:1]
+    if not approver:
+        continue
+
+    approver.sudo().write({'status': 'approved'})
+    request.sudo()._update_next_approvers(
+        'pending',
+        approver,
+        only_next_approver=True,
+    )]]></field>
+            <field name="base_automation_id" ref="automation_approval_done_activity_approves_approver"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_crear_buyer_request_for_payment_1046" model="ir.actions.server">
+            <field name="name">Crear Buyer Request for payment</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+# Crear una actividad de aprobación para el solicitante solo cuando la factura se liga a una compra
+recs = record or records
+for move in recs:
+    for line in move['line_ids']:
+        if line['purchase_order_id']:
+            purchase_order_id = line['purchase_order_id']
+            approval_activity = env['mail.activity.type'].search([('name', '=', 'Buyer Request for payment')])
+            owner = purchase_order_id.user_id
+            move.activity_schedule(
+                    activity_type_id=approval_activity.id,
+                    user_id=owner.id,
+                    note=(f"Factura por vencer en 5 días.\n Favor de validar los datos para solicitar el pago."))
+            break
+]]></field>
+            <field name="base_automation_id" ref="automation_5_d_as_antes_de_vencimiento"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_ejecutar_c_digo_1010" model="ir.actions.server">
+            <field name="name">Ejecutar código</field>
+            <field name="model_id" search="[('model','=','approval.request')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+for line in record.product_line_ids:
+    
+    # Si no tiene supplierinfo
+    if not line.seller_id:
+        raise UserError("Todas las líneas deben tener el proveedor GENERICO antes de enviar.")
+    
+    # Obtener el partner real desde supplierinfo
+    proveedor = line.seller_id.partner_id
+    
+    if not proveedor:
+        raise UserError("Proveedor inválido en una de las líneas.")
+    
+    # Validar nombre ignorando mayúsculas/minúsculas y espacios
+    if proveedor.name.strip().upper() != "GENERICO":
+        raise UserError("Todas las líneas deben tener como proveedor exactamente 'GENERICO'.")
+
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_validar_proveedor_generico_en_approval"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_ejecutar_c_digo_1013" model="ir.actions.server">
+            <field name="name">Ejecutar código</field>
+            <field name="model_id" search="[('model','=','approval.approver')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+recs = record or records
+for rec in recs:
+    if rec.user_id.id != env.user.id:
+        if not env.user.has_group('approvals.group_approval_manager'):
+            raise UserError('This activity does not belong to you.')
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_no_own_approval"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_ejecutar_c_digo_1015" model="ir.actions.server">
+            <field name="name">Ejecutar código</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+recs = record or records
+for activity in recs:
+    approval_request_id = env['approval.request'].browse(activity['res_id'])
+    activity['x_studio_general_description'] = approval_request_id['x_studio_brief_description']
+    activity['x_studio_total_amount'] = approval_request_id['amount']
+    activity['x_studio_transaction_currency'] = approval_request_id['x_studio_currency']
+    if len(approval_request_id['product_line_ids']) > 0:
+        activity['x_studio_vendor_name'] = approval_request_id['product_line_ids'][0]['seller_id']['partner_id']['name']
+    elif approval_request_id['partner_id']:
+        activity['x_studio_vendor_name'] = approval_request_id['partner_id']['name']
+]]></field>
+            <field name="base_automation_id" ref="automation_upd"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_ejecutar_c_digo_1050" model="ir.actions.server">
+            <field name="name">Ejecutar código</field>
+            <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+for entry in records:
+    if entry.model != "purchase.order":
+        continue
+    if entry.rule_id.method != "button_confirm":
+        continue
+
+    spec = env["studio.approval.rule"].get_approval_spec([{
+        "model": "purchase.order",
+        "method": "button_confirm",
+        "action_id": False,
+        "res_id": entry.res_id,
+    }])
+
+    target = None
+    for (res_id, method, action_id), val in spec.get("purchase.order", []):
+        if res_id == entry.res_id and method == "button_confirm":
+            target = val
+            break
+
+    if not target or not target.get("rules"):
+        continue
+
+    purchase_order_id = env["purchase.order"].browse(entry.res_id)
+    approved_ids = {e["rule_id"][0] for e in target.get("entries", []) if e.get("approved")}
+    if set(target["rules"]) <= approved_ids:
+        
+        activity_id = env['mail.activity.type'].search([('name', '=', 'To-Do')])
+        purchase_order_id.activity_schedule(
+            activity_type_id=activity_id.id,
+            user_id=purchase_order_id.user_id.id,
+            note=(f"Todas las approbaciones está listas, puedes confirmar la ODC."))
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_notify_the_po_owner_after_all_approvals"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_887" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[records.env['studio.approval.entry']._delete_entries(records)]]></field>
+            <field name="base_automation_id" ref="automation_reset_approval_entries_for_purchase_order"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_888" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[#Validación de dos alternativas mas 
+if len (record.alternative_po_ids.ids) < 3 and record.x_studio_justificacion_de_no_alternativas == False: 
+    raise UserError("Deben existir al menos 3 alternativas para confirmar esta orden de compra \n o justificar porque no hay más alternativas")
+
+
+# Validación obligatoria del criterio de compra
+if not record.x_studio_criterio_de_compra and record.date_approve != False:
+    raise UserError("Debe completar el campo 'Criterio de Compra' antes de confirmar la orden de compra.")
+
+# Lógica de distribución analítica para cada línea
+for line in record.order_line:
+    # Solo proceder si todos los campos existen y tienen valores
+    if (line.x_studio_solicitante and 
+        line.x_studio_solicitante.x_studio_cuentas_analiticas):
+        
+        cuentas = line.x_studio_solicitante.x_studio_cuentas_analiticas
+        if cuentas:  # Asegurar que la lista no esté vacía
+            # Asignar todas las cuentas con porcentaje 0.0
+            distribucion = {cuenta.id: 0.0 for cuenta in cuentas}
+            
+            line.update({
+                'analytic_distribution': distribucion
+            })
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_analitica_y_criterio_de_compra"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_889" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order.line')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[for rec in records:
+    if rec['price_unit'] != 0:
+        rec['x_studio_precio_unitario_proveedor'] = rec['price_unit']
+]]></field>
+            <field name="base_automation_id" ref="automation_conservaci_n_de_precio_proveedor_alternativas"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_890" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[records.env['studio.approval.entry']._delete_entries(records)]]></field>
+            <field name="base_automation_id" ref="automation_reset_approval_entries_for_journal_entry"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_891" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+# Actualiza el M2M "Aprobaciones" (x_studio_aprobaciones) en la OC
+# según los nombres listados en "Origin".
+
+# Sin asignaciones directas; solo write + Command.*
+# Solo corre en registros guardados (evita NewId en onchanges)
+# Acción automática sobre purchase.order, al escribir
+recs = records or record
+for po in recs:
+    if not po.id:
+        continue
+
+    names = list(dict.fromkeys([n.strip() for n in (po.origin or '').split(',') if n.strip()]))
+    if not names:
+        po.with_context(mail_notrack=True, mail_create_nosubscribe=True).write({
+            'x_studio_aprobaciones': [Command.clear()],
+        })
+        continue
+
+    approvals = env['approval.request'].search([('name', 'in', names)])
+    commands = [Command.clear()] + [Command.link(aid) for aid in approvals.ids]
+
+    ctx_po = po.with_context(mail_notrack=True, mail_create_nosubscribe=True)
+    ctx_po.write({'x_studio_aprobaciones': commands})
+    if approvals and po.state == 'draft':
+        ctx_po.write({'state': 'sent'})
+
+]]></field>
+            <field name="base_automation_id" ref="automation_asignar_links_de_aprobaciones"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_892" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','stock.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+# Modelo: stock.move, al actualizar
+# Bloquear exceso sobre la demanda usando las move_line_ids
+recs = records or record
+for move in recs:
+    if not move.id:
+        continue  # evita onchanges (NewId)
+
+    qty_done = 0.0
+    for ml in move.move_line_ids:
+        qty_done += ml.product_uom_id._compute_quantity(ml.quantity, move.product_uom, round=False)
+
+    if float_compare(qty_done, move.product_uom_qty, precision_rounding=move.product_uom.rounding) == 1:
+        raise UserError(("No puedes recibir más que la demanda.\nYou cannot receive more than the demanded quantity."))
+]]></field>
+            <field name="base_automation_id" ref="automation_l_mite_de_recepci_n"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_893" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+
+
+# records = account.move recordset activado por la regla
+for move in records:
+    user = move.invoice_user_id or env.user  # o el usuario que deba pedir la aprobación
+    result = env["studio.approval.rule"].with_user(user).check_approval(
+        "account.move", move.id, "action_register_payment", False  # method name del botón
+    )
+    # if not result["approved"]:
+        # check_approval ya crea las actividades para los aprobadores que falten
+        # raise UserError(f"Faltan aprobaciones para {move.display_name}")
+]]></field>
+            <field name="base_automation_id" ref="automation_massive_payment_approval_request"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_894" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+for entry in records:
+    if entry.model != "account.move":
+        continue
+    if entry.rule_id.method != "action_register_payment":
+        continue
+
+    spec = env["studio.approval.rule"].get_approval_spec([{
+        "model": "account.move",
+        "method": "action_register_payment",
+        "action_id": False,
+        "res_id": entry.res_id,
+    }])
+
+    target = None
+    for (res_id, method, action_id), val in spec.get("account.move", []):
+        if res_id == entry.res_id and method == "action_register_payment":
+            target = val
+            break
+
+    if not target or not target.get("rules"):
+        continue
+
+    approved_ids = {e["rule_id"][0] for e in target.get("entries", []) if e.get("approved")}
+    if set(target["rules"]) <= approved_ids:
+        env["account.move"].browse(entry.res_id).write({
+            "x_studio_approval_process": "AUTHORIZED",
+        })
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_massive_athorization_in_payment_approvals"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_895" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+
+recs = record or records
+for rec in recs:
+    if rec['payment_state'] == 'paid':
+        rec['x_studio_approval_process'] = 'PAID'
+    if rec['payment_state'] == 'partial':
+        rec['x_studio_approval_process'] = 'NOT STARTED'
+        env['studio.approval.entry']._delete_entries(rec)
+        
+]]></field>
+            <field name="base_automation_id" ref="automation_payed_vendor_bills"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_896" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+recs = record or records
+for rec in recs:
+    rec['x_studio_confirmation_date'] = datetime.date.today()
+    withhold_lines_iva = rec.line_ids.filtered(lambda l: l.tax_line_id and l.tax_line_id.l10n_mx_tax_type == 'iva' and l.tax_line_id.amount < 0)
+    withhold_lines_isr = rec.line_ids.filtered(lambda l: l.tax_line_id and l.tax_line_id.l10n_mx_tax_type == 'isr' and l.tax_line_id.amount < 0)
+    # total de retenciones como número positivo
+    total_retenciones_iva = -sum(withhold_lines_iva.mapped('balance'))
+    total_retenciones_isr = -sum(withhold_lines_isr.mapped('balance'))
+    rec['x_studio_withholding_mxn'] = total_retenciones_iva + total_retenciones_isr
+    rec['x_studio_withholding_iva_mxn'] = total_retenciones_iva
+    rec['x_studio_withholding_isr_mxn'] = total_retenciones_isr
+    rec['x_studio_withholding'] = (total_retenciones_iva + total_retenciones_isr) / rec['x_studio_tipo_de_cambio']
+    rec['x_studio_withholding_iva'] = total_retenciones_iva / rec['x_studio_tipo_de_cambio']
+    rec['x_studio_withholding_isr'] = total_retenciones_isr / rec['x_studio_tipo_de_cambio']
+]]></field>
+            <field name="base_automation_id" ref="automation_estado_invoice_pending_to_post_a_posted"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_897" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+recs = record or records
+for rec in recs:
+    rec.action_post()
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_confirm_invoices"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_898" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+recs = record or records
+for move in recs:
+    withhold_lines_iva = move.line_ids.filtered(lambda l: l.tax_line_id and l.tax_line_id.l10n_mx_tax_type == 'iva' and l.tax_line_id.amount < 0)
+    withhold_lines_isr = move.line_ids.filtered(lambda l: l.tax_line_id and l.tax_line_id.l10n_mx_tax_type == 'isr' and l.tax_line_id.amount < 0)
+    lines_iva = move.line_ids.filtered(lambda l: l.tax_line_id and l.tax_line_id.l10n_mx_tax_type == 'iva' and l.tax_line_id.amount > 0)
+    total_iva = sum(lines_iva.mapped('balance'))
+    # total de retenciones como número positivo
+    total_retenciones_iva = -sum(withhold_lines_iva.mapped('balance'))
+    total_retenciones_isr = -sum(withhold_lines_isr.mapped('balance'))
+    move['x_studio_rfc'] = move['partner_id']['vat']
+    move['x_studio_withholding_mxn'] = total_retenciones_iva + total_retenciones_isr
+    move['x_studio_withholding_iva_mxn'] = total_retenciones_iva
+    move['x_studio_withholding_isr_mxn'] = total_retenciones_isr
+    move['x_studio_withholding'] = (total_retenciones_iva + total_retenciones_isr) / move['x_studio_tipo_de_cambio']
+    move['x_studio_withholding_iva'] = total_retenciones_iva / move['x_studio_tipo_de_cambio']
+    move['x_studio_withholding_isr'] = total_retenciones_isr / move['x_studio_tipo_de_cambio']
+    move['x_studio_vat'] = total_iva
+    move['x_studio_vat_mxn'] = total_iva / move['x_studio_tipo_de_cambio']
+    record = move
+    if not move['l10n_mx_edi_cfdi_attachment_id']:
+        continue
+
+    cfdi_infos = env['l10n_mx_edi.document']._decode_cfdi_attachment(
+        move.l10n_mx_edi_cfdi_attachment_id.raw
+    )
+    cfdi_node = cfdi_infos.get('cfdi_node') if cfdi_infos else None
+    if not cfdi_node:
+        log(f"CFDI parse failed for move {move.name}", level='warning')
+        continue
+
+    serie = cfdi_node.attrib.get('Serie')
+    folio = cfdi_node.attrib.get('Folio')
+    ref = ''
+    if serie:
+        ref += serie
+    if folio:
+        ref += folio
+    if not serie and not folio and ref == '':
+        ref = (cfdi_infos.get('uuid') or '')[-6:]
+    move['ref'] = ref
+    move['invoice_date'] = cfdi_infos.get('stamp_date')
+    move['x_studio_edi_payment_policy'] = cfdi_node.attrib.get('MetodoPago')
+    # move['ref'] = cfdi_node.attrib.get('MetodoPago')
+    
+    if move['line_ids'].purchase_line_id.order_id:
+        continue
+    # Variable para la línea de aprobación
+    #previous_apl = None
+    # Traer todas las ODC válidas para este partner
+    purchase_order_id = env['purchase.order'].search([('partner_id', '=', move.partner_id), ('state', '=', 'purchase')], limit=1, order='date_approve desc')
+
+    if len(purchase_order_id) == 0:
+        continue
+    approval_activity = env['mail.activity.type'].search([('name', '=', 'Buyer Approval')])
+    #owner = previous_apl.approval_request_id.request_owner_id
+    move.activity_schedule(
+            activity_type_id=approval_activity.id,
+            user_id=purchase_order_id.user_id.id,
+            note=(f"Factura creada para el proveedor.\n Favor de validar y relacionar con la recepción / PO correcta."))
+            
+    # Recorremos las alternativas de estas ordenes
+    # contemplando que sí alternativas
+    previous_apl = None
+    
+    for purchase_order_line in purchase_order_id.alternative_po_ids.order_line:
+        apl = env['approval.product.line'].search([('purchase_order_line_id', '=', purchase_order_line.id)], limit=1, order='id desc')
+        if apl:
+            previous_apl = apl
+            
+    if not previous_apl:
+        continue
+    
+#    approval_activity = env['mail.activity.type'].search([('name', '=', 'Applicant Approval')])
+#    owner = previous_apl.approval_request_id.request_owner_id
+#    move.activity_schedule(
+#            activity_type_id=approval_activity.id,
+#            user_id=owner.id,
+#            note=(f"Factura creada para el proveedor.\n Favor de validar los datos."))
+]]></field>
+            <field name="base_automation_id" ref="automation_set_bill_date"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_899" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+for factura in records:
+    widget = factura.invoice_payments_widget
+    if not widget:
+        continue
+
+    pagos = widget.get('content', [])
+    if not pagos:
+        continue
+
+    # Tomar el último pago registrado
+    ultimo_pago = pagos[-1]
+    fecha_pago = ultimo_pago.get('date')
+
+    factura['x_studio_payment_date'] = fecha_pago
+
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_payment_date_edit"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_900" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.payment')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+recs = record or records
+
+for payment in recs:
+    try:
+        approval = payment["x_studio_approval_request"]
+        state = payment["state"]
+    except KeyError:
+        # Wizard (account.payment.register) u otro modelo
+        continue
+
+    if approval:
+        # ✅ PREPAGO: llenar desde approval
+        payment["partner_id"] = approval.partner_id.id
+        payment["currency_id"] = approval.x_studio_currency.id
+        payment["amount"] = approval.amount
+    else:
+        # 🧹 NO HAY APPROVAL
+        # Limpiar SOLO si está en borrador
+        if state == "draft":
+            payment["partner_id"] = False
+            payment["currency_id"] = env["res.currency"].search(
+                [("name", "=", "MXN")], limit=1
+            ).id
+            payment["amount"] = 0.0
+      
+
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_rellenar_payment_approval_request"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_901" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.payment')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+recs = record or records
+for payment in recs:
+    approval_request_id = env["approval.request"].search([("id", "=", payment["x_studio_approval_request"])])
+    if len(approval_request_id) == 1 and payment.state == "paid":
+        approval_request_id["x_studio_paid"] = True
+    if len(approval_request_id) == 1 and payment.state != "paid":
+        approval_request_id["x_studio_paid"] = False
+]]></field>
+            <field name="base_automation_id" ref="automation_campo_paid_en_approvals"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_902" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Actualiza el estado de la OC basado en "Origin"
+# pero NO actualiza el campo x_studio_aprobaciones para evitar errores con approvals
+
+recs = records or record
+for po in recs:
+    if not po.id or po.id < 1:  # Evitar NewId
+        continue
+
+    names = list(dict.fromkeys([n.strip() for n in (po.origin or '').split(',') if n.strip()]))
+    
+    # Solo cambiar estado si hay nombres y está en draft
+    if names and po.state == 'draft':
+        approvals = env['approval.request'].search([('name', 'in', names)])
+        if approvals:
+            po.with_context(mail_notrack=True, mail_create_nosubscribe=True).write({
+                'state': 'sent'
+            })
+
+]]></field>
+            <field name="base_automation_id" ref="automation_asignar_links_de_aprobaciones_2"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_903" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Actualiza el campo Many2one "Aprobación" en la OC
+# según los nombres listados en "Origin".
+
+# Con Many2one es más simple y seguro
+recs = records or record
+for po in recs:
+    # Verificación básica
+    if not po.id or po.id < 1:
+        continue
+
+    # Extraer nombres del origin
+    names = [n.strip() for n in (po.origin or '').split(',') if n.strip()]
+    
+    if not names:
+        # Limpiar campo (asignar False)
+        po.write({
+            'x_studio_approval_source': False,  # Singular, no plural
+        })
+        continue
+    
+    # Buscar la PRIMERA aprobación (Many2one solo puede tener una)
+    # Si necesitas múltiples, elige la más relevante
+    approval = env['approval.request'].search([
+        ('name', 'in', names)
+    ], limit=1)  # IMPORTANTE: limit 1 para Many2one
+    
+    if approval:
+        # Asignar la aprobación encontrada
+        po.write({
+            'x_studio_approval_source': approval.id,
+        })
+        
+        # Cambiar estado si está en draft
+        if po.state == 'draft':
+            po.write({'state': 'sent'})
+    else:
+        # No se encontró aprobación
+        po.write({
+            'x_studio_approval_source': False,
+        })]]></field>
+            <field name="base_automation_id" ref="automation_aprobacion_en_campo_de_po_source"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_904" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+recs = record or records
+for activity in recs:
+    account_move_id = env['account.move'].browse(activity['res_id'])
+    # Ronombrar x_studio_buyer_review
+    #account_move_id['x_studio_applicant'] = True
+    account_move_id['x_studio_buyer'] = True
+
+
+]]></field>
+            <field name="base_automation_id" ref="automation_vendor_bill_approved_by_buyer"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_905" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+recs = record or records
+for activity in recs:
+    account_move_id = env['account.move'].browse(activity['res_id'])
+    account_move_id['x_studio_approval_process'] = 'IN PROGRESS'
+    user = account_move_id.invoice_user_id or env.user  # o el usuario que deba pedir la aprobación
+    result = env["studio.approval.rule"].with_user(user).check_approval(
+        "account.move", account_move_id.id, "action_register_payment", False  # method name del botón
+    )
+]]></field>
+            <field name="base_automation_id" ref="automation_buyer_request_approval_for_payment"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_906" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+recs = record or records
+for activity in recs:
+    account_move_id = env['account.move'].browse(activity['res_id'])
+    activity['x_studio_general_description'] = account_move_id['x_studio_description']
+    activity['x_studio_transaction_currency'] = account_move_id['currency_id']
+    activity['x_studio_vendor_name'] = account_move_id['partner_id'].name
+    activity['x_studio_total_amount'] = account_move_id['amount_total_in_currency_signed']
+]]></field>
+            <field name="base_automation_id" ref="automation_update_mail_activity_new_fields"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_908" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+recs = record or records
+for activity in recs:
+    account_move_id = env['account.move'].browse(activity['res_id'])
+    # Ronombrar x_studio_buyer_review
+    account_move_id['x_studio_applicant'] = True
+
+]]></field>
+            <field name="base_automation_id" ref="automation_vendor_bill_approved_by_applicant"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_1012" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+recs = record or records
+for activity in recs:
+    if env.user.id != activity.user_id.id:
+        # if not env.user.has_group('approvals.group_approval_manager'):
+        raise UserError('This activity does not belong to you.')
+
+]]></field>
+            <field name="base_automation_id" ref="automation_asignado_puede_archivar"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_1102" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+recs = record or records
+for activity in recs:
+    purchase_orderid = env['purchase.order'].browse(activity['res_id'])
+    activity['x_studio_general_description'] = purchase_orderid['x_studio_brief_description_1']
+    activity['x_studio_transaction_currency'] = purchase_orderid['currency_id']
+    activity['x_studio_vendor_name'] = purchase_orderid['partner_id'].name
+    activity['x_studio_total_amount'] = purchase_orderid['amount_total']
+]]></field>
+            <field name="base_automation_id" ref="automation_update_mail_activity_new_fields_2"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_1105" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move.line')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+# Crear una actividad de aprobación para el solicitante solo cuando la factura se liga a una compra
+recs = record or records
+for line in recs:
+    purchase_order_id = line['purchase_order_id']
+    approval_request_id = purchase_order_id['x_studio_approval_source']
+    
+    
+    approval_activity = env['mail.activity.type'].search([('name', '=', 'Applicant Approval')])
+    owner = approval_request_id.request_owner_id
+    line.move_id.activity_schedule(
+            activity_type_id=approval_activity.id,
+            user_id=owner.id,
+            note=(f"Factura creada para el proveedor.\n Favor de validar los datos."))
+]]></field>
+            <field name="base_automation_id" ref="automation_notificar_aplicante"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_execute_code_1106" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[# Available variables:
+#  - env: environment on which the action is triggered
+#  - model: model of the record on which the action is triggered; is a void recordset
+#  - record: record on which the action is triggered; may be void
+#  - records: recordset of all records on which the action is triggered in multi-mode; may be void
+#  - time, datetime, dateutil, timezone: useful Python libraries
+#  - float_compare: utility function to compare floats based on specific precision
+#  - b64encode, b64decode: functions to encode/decode binary data
+#  - log: log(message, level='info'): logging function to record debug information in ir.logging table
+#  - _logger: _logger.info(message): logger to emit messages in server logs
+#  - UserError: exception class for raising user-facing warning messages
+#  - Command: x2many commands namespace
+# To return an action, assign: action = {...}
+
+# Crear una actividad de aprobación para el solicitante solo cuando la factura se liga a una compra
+recs = record or records
+for move in recs:
+    if move['invoice_date_due'] <= move['x_studio_confirmation_date']:
+        for line in move['line_ids']:
+            if line['purchase_order_id']:
+                purchase_order_id = line['purchase_order_id']
+                approval_activity = env['mail.activity.type'].search([('name', '=', 'Buyer Request for payment')])
+                owner = purchase_order_id.user_id
+                move.activity_schedule(
+                        activity_type_id=approval_activity.id,
+                        user_id=owner.id,
+                        note=(f"Factura vencida.\n Favor de validar los datos para solicitar el pago."))
+                break
+]]></field>
+            <field name="base_automation_id" ref="automation_inmediate_paymente_request"/>
+            <field name="usage">base_automation</field>
+        </record>
+        <record id="action_reset_approval_entries_for_asiento_contable_1047" model="ir.actions.server">
+            <field name="name">Reset approval entries for (Asiento contable)</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[records.env['studio.approval.entry']._delete_entries(records)]]></field>
+            <field name="base_automation_id" ref="automation_reset_approval_entries_for_asiento_contable"/>
+            <field name="usage">ir_actions_server</field>
+        </record>
+        <record id="action_reset_approval_entries_for_orden_de_compra_907" model="ir.actions.server">
+            <field name="name">Reset approval entries for (Orden de compra)</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[records.env['studio.approval.entry']._delete_entries(records)]]></field>
+            <field name="base_automation_id" ref="automation_reset_approval_entries_for_orden_de_compra"/>
+            <field name="usage">ir_actions_server</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="menu_website_goods_order" model="website.menu">
+        <field name="name">Create Sales Order</field>
+        <field name="url">/goods/order</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" eval="60"/>
+    </record>
+</odoo>

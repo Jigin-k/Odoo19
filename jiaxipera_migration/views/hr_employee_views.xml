@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_employee_form_1" model="ir.ui.view">
+        <field name="name">Odoo Studio: hr.employee.form customization</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority">10000</field>
+        <field name="arch" type="xml">
+<xpath expr="//form[1]/sheet[1]/notebook[1]" position="inside">
+          <page string="Cuentas analiticas" name="studio_page_7pc_1jedukvrs">
+            <field name="x_studio_cuentas_analiticas" />
+          </page>
+        </xpath>
+      
+        </field>
+    </record>
+</odoo>

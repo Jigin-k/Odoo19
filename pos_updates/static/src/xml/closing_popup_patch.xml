@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="point_of_sale.ClosePosPopup" t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('notes-container')]" position="before">
+            <div class="branch-transfer-container mb-3" t-if="showBranchTransfer">
+                <label class="form-label">
+                    Amount to transfer to <t t-esc="props.branch_transfer_journal_name"/>
+                </label>
+                <div class="d-flex w-100 gap-2 mt-1">
+                    <Input tModel="[state, 'transfer_amount']"
+                        isValid.bind="env.utils.isValidFloat" class="'w-100'"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

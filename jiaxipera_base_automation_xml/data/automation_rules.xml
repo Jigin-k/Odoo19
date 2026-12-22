@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- State is set to | purchase.order -->
+        <record id="server_action_1_reset_approval_entries_for_purchase_order_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+records.env['studio.approval.entry']._delete_entries(records)
+            ]]></field>
+        </record>
+        <record id="automation_1_reset_approval_entries_for_purchase_order_automation" model="base.automation">
+            <field name="name">Reset approval entries for (Purchase Order)</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_1_reset_approval_entries_for_purchase_order_server_action'))]"/>
+        </record>
+
+<!--         On create and edit | purchase.order-->
+        <record id="server_action_2_analitica_y_criterio_de_compra_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+# Validación de alternativas y criterio de compra
+if not env.context.get('install_mode'):
+    if record.state in ['to approve', 'purchase', 'done'] and len(record.alternative_po_ids.ids) < 3 and not record.x_studio_justificacin_de_no_alternativas:
+        raise UserError("Deben existir al menos 3 alternativas para confirmar esta orden de compra \n o justificar porque no hay más alternativas")
+
+    if record.state in ['to approve', 'purchase', 'done'] and not record.x_studio_criterio_de_compra:
+        raise UserError("Debe completar el campo 'Criterio de Compra' antes de confirmar la orden de compra.")
+
+# Lógica de distribución analítica para cada línea
+for line in record.order_line:
+    # Solo proceder si todos los campos existen y tienen valores
+    if (line.x_studio_solicitante and
+        line.x_studio_solicitante.x_studio_cuentas_analiticas):
+
+        cuentas = line.x_studio_solicitante.x_studio_cuentas_analiticas
+        if cuentas:  # Asegurar que la lista no esté vacía
+            # Asignar todas las cuentas con porcentaje 0.0
+            distribucion = {cuenta.id: 0.0 for cuenta in cuentas}
+
+            line.update({
+                'analytic_distribution': distribucion
+            })
+
+
+
+            ]]></field>
+        </record>
+        <record id="automation_2_analitica_y_criterio_de_compra_automation" model="base.automation">
+            <field name="name">Analitica y criterio de compra</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_2_analitica_y_criterio_de_compra_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | purchase.order.line -->
+        <record id="server_action_3_conservaci_n_de_precio_proveedor_alternativas_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order.line')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+for rec in records:
+    if rec['price_unit'] != 0:
+        rec['x_studio_precio_unitario_proveedor'] = rec['price_unit']
+
+            ]]></field>
+        </record>
+        <record id="automation_3_conservaci_n_de_precio_proveedor_alternativas_automation" model="base.automation">
+            <field name="name">Conservación de precio proveedor alternativas</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','purchase.order.line')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_3_conservaci_n_de_precio_proveedor_alternativas_server_action'))]"/>
+        </record>
+
+        <!-- State is set to | account.move -->
+        <record id="server_action_4_reset_approval_entries_for_journal_entry_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+records.env['studio.approval.entry']._delete_entries(records)
+            ]]></field>
+        </record>
+        <record id="automation_4_reset_approval_entries_for_journal_entry_automation" model="base.automation">
+            <field name="name">Reset approval entries for (Journal Entry)</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_4_reset_approval_entries_for_journal_entry_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | stock.move.line -->
+        <record id="server_action_5_recepci_n_igual_o_menor_a_demanda_server_action" model="ir.actions.server">
+            <field name="name">RECEPCIÓN IGUAL O MENOR A DEMANDA</field>
+            <field name="model_id" search="[('model','=','stock.move.line')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+            ]]></field>
+        </record>
+        <record id="automation_5_recepci_n_igual_o_menor_a_demanda_automation" model="base.automation">
+            <field name="name">RECEPCIÓN IGUAL O MENOR A DEMANDA</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','stock.move.line')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_5_recepci_n_igual_o_menor_a_demanda_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | purchase.order -->
+        <record id="server_action_6_asignar_links_de_aprobaciones_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+# Actualiza el M2M "Aprobaciones" (x_studio_aprobaciones) en la OC
+# según los nombres listados en "Origin".
+
+# Sin asignaciones directas; solo write + Command.*
+# Solo corre en registros guardados (evita NewId en onchanges)
+# Acción automática sobre purchase.order, al escribir
+recs = records or record
+for po in recs:
+    if not po.id:
+        continue
+
+    names = list(dict.fromkeys([n.strip() for n in (po.origin or '').split(',') if n.strip()]))
+    if not names:
+        po.with_context(mail_notrack=True, mail_create_nosubscribe=True).write({
+            'x_studio_aprobaciones': [Command.clear()],
+        })
+        continue
+
+    approvals = env['approval.request'].search([('name', 'in', names)])
+    commands = [Command.clear()] + [Command.link(aid) for aid in approvals.ids]
+
+    ctx_po = po.with_context(mail_notrack=True, mail_create_nosubscribe=True)
+    ctx_po.write({'x_studio_aprobaciones': commands})
+    if approvals and po.state == 'draft':
+        ctx_po.write({'state': 'sent'})
+
+
+            ]]></field>
+        </record>
+        <record id="automation_6_asignar_links_de_aprobaciones_automation" model="base.automation">
+            <field name="name">Asignar links de aprobaciones</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_6_asignar_links_de_aprobaciones_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | stock.move -->
+        <record id="server_action_7_l_mite_de_recepci_n_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','stock.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+# Modelo: stock.move, al actualizar
+# Bloquear exceso sobre la demanda usando las move_line_ids
+recs = records or record
+for move in recs:
+    if not move.id:
+        continue  # evita onchanges (NewId)
+
+    qty_done = 0.0
+    for ml in move.move_line_ids:
+        qty_done += ml.product_uom_id._compute_quantity(ml.quantity, move.product_uom, round=False)
+
+    if float_compare(qty_done, move.product_uom_qty, precision_rounding=move.product_uom.rounding) == 1:
+        raise UserError(("No puedes recibir más que la demanda.\nYou cannot receive more than the demanded quantity."))
+
+            ]]></field>
+        </record>
+        <record id="automation_7_l_mite_de_recepci_n_automation" model="base.automation">
+            <field name="name">Límite de recepción</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','stock.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_7_l_mite_de_recepci_n_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | purchase.order -->
+        <record id="server_action_8_alerta_repse_vencido_en_compras_server_action" model="ir.actions.server">
+            <field name="name">Alerta REPSE vencido en compras</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+            ]]></field>
+        </record>
+        <record id="automation_8_alerta_repse_vencido_en_compras_automation" model="base.automation">
+            <field name="name">Alerta REPSE vencido en compras</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_8_alerta_repse_vencido_en_compras_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.move -->
+        <record id="server_action_9_massive_payment_approval_request_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+
+
+# records = account.move recordset activado por la regla
+for move in records:
+    user = move.invoice_user_id or env.user  # o el usuario que deba pedir la aprobación
+    result = env["studio.approval.rule"].sudo().check_approval(
+        "account.move", move.id, "action_register_payment", False  # method name del botón
+    )
+    # if not result["approved"]:
+        # check_approval ya crea las actividades para los aprobadores que falten
+        # raise UserError(f"Faltan aprobaciones para {move.display_name}")
+
+            ]]></field>
+        </record>
+        <record id="automation_9_massive_payment_approval_request_automation" model="base.automation">
+            <field name="name">Massive payment approval request</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_9_massive_payment_approval_request_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | studio.approval.entry -->
+        <record id="server_action_10_massive_athorization_in_payment_approvals_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+for entry in records:
+    if entry.model != "account.move":
+        continue
+    if entry.rule_id.method != "action_register_payment":
+        continue
+
+    spec = env["studio.approval.rule"].get_approval_spec([{
+        "model": "account.move",
+        "method": "action_register_payment",
+        "action_id": False,
+        "res_id": entry.res_id,
+    }])
+
+    target = None
+    for (res_id, method, action_id), val in spec.get("account.move", []):
+        if res_id == entry.res_id and method == "action_register_payment":
+            target = val
+            break
+
+    if not target or not target.get("rules"):
+        continue
+
+    approved_ids = {e["rule_id"][0] for e in target.get("entries", []) if e.get("approved")}
+    if set(target["rules"]) <= approved_ids:
+        env["account.move"].browse(entry.res_id).write({
+            "x_studio_approval_process": "AUTHORIZED",
+        })
+
+
+
+            ]]></field>
+        </record>
+        <record id="automation_10_massive_athorization_in_payment_approvals_automation" model="base.automation">
+            <field name="name">Massive athorization in payment approvals</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_10_massive_athorization_in_payment_approvals_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.move -->
+        <record id="server_action_11_payed_vendor_bills_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+
+recs = record or records
+for rec in recs:
+    if rec['payment_state'] == 'paid':
+        rec['x_studio_approval_process'] = 'PAID'
+    if rec['payment_state'] == 'partial':
+        rec['x_studio_approval_process'] = 'NOT STARTED'
+        env['studio.approval.entry']._delete_entries(rec)
+
+
+            ]]></field>
+        </record>
+        <record id="automation_11_payed_vendor_bills_automation" model="base.automation">
+            <field name="name">Payed vendor bills</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_11_payed_vendor_bills_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.move -->
+        <record id="server_action_12_estado_invoice_pending_to_post_a_posted_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+recs = record or records
+for rec in recs:
+    rec['x_studio_confirmation_date'] = datetime.date.today()
+    withhold_lines_iva = rec.line_ids.filtered(lambda l: l.tax_line_id and getattr(l.tax_line_id, 'l10n_mx_tax_type', False) == 'iva' and l.tax_line_id.amount < 0)
+    withhold_lines_isr = rec.line_ids.filtered(lambda l: l.tax_line_id and getattr(l.tax_line_id, 'l10n_mx_tax_type', False) == 'isr' and l.tax_line_id.amount < 0)
+    # total de retenciones como número positivo
+    total_retenciones_iva = -sum(withhold_lines_iva.mapped('balance'))
+    total_retenciones_isr = -sum(withhold_lines_isr.mapped('balance'))
+    rec['x_studio_withholding_mxn'] = total_retenciones_iva + total_retenciones_isr
+    rec['x_studio_withholding_iva_mxn'] = total_retenciones_iva
+    rec['x_studio_withholding_isr_mxn'] = total_retenciones_isr
+    tipo_de_cambio = rec['x_studio_tipo_de_cambio'] or 1
+    rec['x_studio_withholding'] = (total_retenciones_iva + total_retenciones_isr) / tipo_de_cambio
+    rec['x_studio_withholding_iva'] = total_retenciones_iva / tipo_de_cambio
+    rec['x_studio_withholding_isr'] = total_retenciones_isr / tipo_de_cambio
+
+            ]]></field>
+        </record>
+        <record id="automation_12_estado_invoice_pending_to_post_a_posted_automation" model="base.automation">
+            <field name="name">ESTADO INVOICE PENDING TO POST A POSTED</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_12_estado_invoice_pending_to_post_a_posted_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.move -->
+        <record id="server_action_13_confirm_invoices_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+<!--            <field name="code"><![CDATA[-->
+<!--recs = record or records-->
+<!--for rec in recs:-->
+<!--    if rec.state == 'draft' and rec.line_ids:-->
+<!--        rec.action_post()-->
+
+
+
+<!--            ]]></field>-->
+        </record>
+        <record id="automation_13_confirm_invoices_automation" model="base.automation">
+            <field name="name">CONFIRM INVOICES</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_13_confirm_invoices_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.move -->
+        <record id="server_action_14_set_bill_date_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+recs = record or records
+for move in recs:
+    withhold_lines_iva = move.line_ids.filtered(lambda l: l.tax_line_id and getattr(l.tax_line_id, 'l10n_mx_tax_type', False) == 'iva' and l.tax_line_id.amount < 0)
+    withhold_lines_isr = move.line_ids.filtered(lambda l: l.tax_line_id and getattr(l.tax_line_id, 'l10n_mx_tax_type', False) == 'isr' and l.tax_line_id.amount < 0)
+    lines_iva = move.line_ids.filtered(lambda l: l.tax_line_id and getattr(l.tax_line_id, 'l10n_mx_tax_type', False) == 'iva' and l.tax_line_id.amount > 0)
+    total_iva = sum(lines_iva.mapped('balance'))
+    # total de retenciones como número positivo
+    total_retenciones_iva = -sum(withhold_lines_iva.mapped('balance'))
+    total_retenciones_isr = -sum(withhold_lines_isr.mapped('balance'))
+    move['x_studio_rfc'] = move['partner_id']['vat']
+    move['x_studio_withholding_mxn'] = total_retenciones_iva + total_retenciones_isr
+    move['x_studio_withholding_iva_mxn'] = total_retenciones_iva
+    move['x_studio_withholding_isr_mxn'] = total_retenciones_isr
+    tipo_de_cambio = move['x_studio_tipo_de_cambio'] or 1
+    move['x_studio_withholding'] = (total_retenciones_iva + total_retenciones_isr) / tipo_de_cambio
+    move['x_studio_withholding_iva'] = total_retenciones_iva / tipo_de_cambio
+    move['x_studio_withholding_isr'] = total_retenciones_isr / tipo_de_cambio
+    move['x_studio_vat'] = total_iva
+    move['x_studio_vat_mxn'] = total_iva / tipo_de_cambio
+    record = move
+    # Only process CFDI data if l10n_mx_edi module is installed
+    if 'l10n_mx_edi.document' not in env.registry:
+        continue
+    if not getattr(move, 'l10n_mx_edi_cfdi_attachment_id', False):
+        continue
+
+    cfdi_infos = env['l10n_mx_edi.document']._decode_cfdi_attachment(
+        move.l10n_mx_edi_cfdi_attachment_id.raw
+    )
+    cfdi_node = cfdi_infos.get('cfdi_node') if cfdi_infos else None
+    if not cfdi_node:
+        log(f"CFDI parse failed for move {move.name}", level='warning')
+        continue
+
+    serie = cfdi_node.attrib.get('Serie')
+    folio = cfdi_node.attrib.get('Folio')
+    ref = ''
+    if serie:
+        ref += serie
+    if folio:
+        ref += folio
+    if not serie and not folio and ref == '':
+        ref = (cfdi_infos.get('uuid') or '')[-6:]
+    move['ref'] = ref
+    move['invoice_date'] = cfdi_infos.get('stamp_date')
+    move['x_studio_edi_payment_policy'] = cfdi_node.attrib.get('MetodoPago')
+    # move['ref'] = cfdi_node.attrib.get('MetodoPago')
+
+    if move['line_ids'].purchase_line_id.order_id:
+        continue
+    # Variable para la línea de aprobación
+    #previous_apl = None
+    # Traer todas las ODC válidas para este partner
+    purchase_order_id = env['purchase.order'].search([('partner_id', '=', move.partner_id), ('state', '=', 'purchase')], limit=1, order='date_approve desc')
+
+    if len(purchase_order_id) == 0:
+        continue
+    approval_activity = env['mail.activity.type'].search([('name', '=', 'Buyer Approval')])
+    #owner = previous_apl.approval_request_id.request_owner_id
+    move.activity_schedule(
+            activity_type_id=approval_activity.id,
+            user_id=purchase_order_id.user_id.id,
+            note=(f"Factura creada para el proveedor.\n Favor de validar y relacionar con la recepción / PO correcta."))
+
+    # Recorremos las alternativas de estas ordenes
+    # contemplando que sí alternativas
+    previous_apl = None
+
+    for purchase_order_line in purchase_order_id.alternative_po_ids.order_line:
+        apl = env['approval.product.line'].search([('purchase_order_line_id', '=', purchase_order_line.id)], limit=1, order='id desc')
+        if apl:
+            previous_apl = apl
+
+    if not previous_apl:
+        continue
+
+#    approval_activity = env['mail.activity.type'].search([('name', '=', 'Applicant Approval')])
+#    owner = previous_apl.approval_request_id.request_owner_id
+#    move.activity_schedule(
+#            activity_type_id=approval_activity.id,
+#            user_id=owner.id,
+#            note=(f"Factura creada para el proveedor.\n Favor de validar los datos."))
+
+            ]]></field>
+        </record>
+        <record id="automation_14_set_bill_date_automation" model="base.automation">
+            <field name="name">Set bill date</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_14_set_bill_date_server_action'))]"/>
+        </record>
+
+        <!-- Based on date field | account.move -->
+        <record id="server_action_15_5_d_as_antes_de_vencimiento_server_action" model="ir.actions.server">
+            <field name="name">Crear Buyer Request for payment</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+# Crear una actividad de aprobación para el solicitante solo cuando la factura se liga a una compra
+recs = record or records
+for move in recs:
+    for line in move['line_ids']:
+        if line['purchase_order_id']:
+            purchase_order_id = line['purchase_order_id']
+            approval_activity = env['mail.activity.type'].search([('name', '=', 'Buyer Request for payment')])
+            owner = purchase_order_id.user_id
+            move.activity_schedule(
+                    activity_type_id=approval_activity.id,
+                    user_id=owner.id,
+                    note=(f"Factura por vencer en 5 días.\n Favor de validar los datos para solicitar el pago."))
+            break
+
+            ]]></field>
+        </record>
+        <record id="automation_15_5_d_as_antes_de_vencimiento_automation" model="base.automation">
+            <field name="name">5 días antes de vencimiento</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_time</field>
+            <field name="filter_domain">[]</field>
+            <field name="trg_date_id" search="[('model','=','account.move'),('name','=','invoice_date_due')]"/>
+            <field name="trg_date_range">5</field>
+            <field name="trg_date_range_mode">before</field>
+            <field name="trg_date_range_type">day</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_15_5_d_as_antes_de_vencimiento_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.move -->
+        <record id="server_action_16_payment_date_edit_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+for factura in records:
+    widget = factura.invoice_payments_widget
+    if not widget:
+        continue
+
+    pagos = widget.get('content', [])
+    if not pagos:
+        continue
+
+    # Tomar el último pago registrado
+    ultimo_pago = pagos[-1]
+    fecha_pago = ultimo_pago.get('date')
+
+    factura['x_studio_payment_date'] = fecha_pago
+
+
+
+
+            ]]></field>
+        </record>
+        <record id="automation_16_payment_date_edit_automation" model="base.automation">
+            <field name="name">Payment date edit</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_16_payment_date_edit_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.payment -->
+        <record id="server_action_17_rellenar_payment_approval_request_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.payment')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+recs = record or records
+
+for payment in recs:
+    try:
+        approval = payment["x_studio_approval_request"]
+        state = payment["state"]
+    except KeyError:
+        # Wizard (account.payment.register) u otro modelo
+        continue
+
+    if approval:
+        # ✅ PREPAGO: llenar desde approval
+        payment["partner_id"] = approval.partner_id.id
+        payment["currency_id"] = approval.x_studio_currency.id
+        payment["amount"] = approval.amount
+    else:
+        # 🧹 NO HAY APPROVAL
+        # Limpiar SOLO si está en borrador
+        if state == "draft":
+            payment["partner_id"] = False
+            payment["currency_id"] = env["res.currency"].search(
+                [("name", "=", "MXN")], limit=1
+            ).id
+            payment["amount"] = 0.0
+
+
+
+
+
+            ]]></field>
+        </record>
+        <record id="automation_17_rellenar_payment_approval_request_automation" model="base.automation">
+            <field name="name">RELLENAR PAYMENT (APPROVAL REQUEST)</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.payment')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_17_rellenar_payment_approval_request_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.payment -->
+        <record id="server_action_18_campo_paid_en_approvals_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.payment')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+recs = record or records
+for payment in recs:
+    approval_request_id = env["approval.request"].search([("id", "=", payment["x_studio_approval_request"])])
+    if len(approval_request_id) == 1 and payment.state == "paid":
+        approval_request_id["x_studio_paid"] = True
+    if len(approval_request_id) == 1 and payment.state != "paid":
+        approval_request_id["x_studio_paid"] = False
+
+            ]]></field>
+        </record>
+        <record id="automation_18_campo_paid_en_approvals_automation" model="base.automation">
+            <field name="name">CAMPO PAID EN APPROVALS</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.payment')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_18_campo_paid_en_approvals_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | purchase.order -->
+        <record id="server_action_19_asignar_links_de_aprobaciones_2_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+# Actualiza el estado de la OC basado en "Origin"
+# pero NO actualiza el campo x_studio_aprobaciones para evitar errores con approvals
+
+recs = records or record
+for po in recs:
+    if not po.id or po.id < 1:  # Evitar NewId
+        continue
+
+    names = list(dict.fromkeys([n.strip() for n in (po.origin or '').split(',') if n.strip()]))
+
+    # Solo cambiar estado si hay nombres y está en draft
+    if names and po.state == 'draft':
+        approvals = env['approval.request'].search([('name', 'in', names)])
+        if approvals:
+            po.with_context(mail_notrack=True, mail_create_nosubscribe=True).write({
+                'state': 'sent'
+            })
+
+
+            ]]></field>
+        </record>
+        <record id="automation_19_asignar_links_de_aprobaciones_2_automation" model="base.automation">
+            <field name="name">Asignar links de aprobaciones 2</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_19_asignar_links_de_aprobaciones_2_server_action'))]"/>
+        </record>
+
+        <!-- On create | purchase.order -->
+        <record id="server_action_20_aprobacion_en_campo_de_po_source_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+# Actualiza el campo Many2one "Aprobación" en la OC
+# según los nombres listados en "Origin".
+
+# Con Many2one es más simple y seguro
+recs = records or record
+for po in recs:
+    # Verificación básica
+    if not po.id or po.id < 1:
+        continue
+
+    # Extraer nombres del origin
+    names = [n.strip() for n in (po.origin or '').split(',') if n.strip()]
+
+    if not names:
+        # Limpiar campo (asignar False)
+        po.write({
+            'x_studio_approval_source': False,  # Singular, no plural
+        })
+        continue
+
+    # Buscar la PRIMERA aprobación (Many2one solo puede tener una)
+    # Si necesitas múltiples, elige la más relevante
+    approval = env['approval.request'].search([
+        ('name', 'in', names)
+    ], limit=1)  # IMPORTANTE: limit 1 para Many2one
+
+    if approval:
+        # Asignar la aprobación encontrada
+        po.write({
+            'x_studio_approval_source': approval.id,
+        })
+
+        # Cambiar estado si está en draft
+        if po.state == 'draft':
+            po.write({'state': 'sent'})
+    else:
+        # No se encontró aprobación
+        po.write({
+            'x_studio_approval_source': False,
+        })
+            ]]></field>
+        </record>
+        <record id="automation_20_aprobacion_en_campo_de_po_source_automation" model="base.automation">
+            <field name="name">APROBACION EN CAMPO DE PO SOURCE</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_create</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_20_aprobacion_en_campo_de_po_source_server_action'))]"/>
+        </record>
+
+        <!-- On archived | mail.activity -->
+        <record id="server_action_21_vendor_bill_approved_by_buyer_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+recs = record or records
+for activity in recs:
+    account_move_id = env['account.move'].browse(activity['res_id'])
+    # Ronombrar x_studio_buyer_review
+    #account_move_id['x_studio_applicant'] = True
+    account_move_id['x_studio_buyer'] = True
+
+
+
+            ]]></field>
+        </record>
+        <record id="automation_21_vendor_bill_approved_by_buyer_automation" model="base.automation">
+            <field name="name">Vendor bill approved by buyer</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_21_vendor_bill_approved_by_buyer_server_action'))]"/>
+        </record>
+
+        <!-- On archived | mail.activity -->
+        <record id="server_action_22_buyer_request_approval_for_payment_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+recs = record or records
+for activity in recs:
+    account_move_id = env['account.move'].browse(activity['res_id'])
+    account_move_id['x_studio_approval_process'] = 'IN PROGRESS'
+    user = account_move_id.invoice_user_id or env.user  # o el usuario que deba pedir la aprobación
+    result = env["studio.approval.rule"].sudo().check_approval(
+        "account.move", account_move_id.id, "action_register_payment", False  # method name del botón
+    )
+
+            ]]></field>
+        </record>
+        <record id="automation_22_buyer_request_approval_for_payment_automation" model="base.automation">
+            <field name="name">Buyer request approval for payment</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_22_buyer_request_approval_for_payment_server_action'))]"/>
+        </record>
+
+        <!-- On create | mail.activity -->
+        <record id="server_action_23_update_mail_activity_new_fields_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+recs = record or records
+for activity in recs:
+    account_move_id = env['account.move'].browse(activity['res_id'])
+    activity['x_studio_general_description'] = account_move_id['x_studio_description']
+    activity['x_studio_transaction_currency'] = account_move_id['currency_id']
+    activity['x_studio_vendor_name'] = account_move_id['partner_id'].name
+    activity['x_studio_total_amount'] = account_move_id['amount_total_in_currency_signed']
+
+            ]]></field>
+        </record>
+        <record id="automation_23_update_mail_activity_new_fields_automation" model="base.automation">
+            <field name="name">Update mail.activity new fields</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_create</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_23_update_mail_activity_new_fields_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.move.line -->
+        <record id="server_action_24_force_to_update_memo_in_payments_server_action" model="ir.actions.server">
+            <field name="name">Force to update memo in payments</field>
+            <field name="model_id" search="[('model','=','account.move.line')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+            ]]></field>
+        </record>
+        <record id="automation_24_force_to_update_memo_in_payments_automation" model="base.automation">
+            <field name="name">Force to update memo in payments</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move.line')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_24_force_to_update_memo_in_payments_server_action'))]"/>
+        </record>
+
+        <!-- State is set to | purchase.order -->
+        <record id="server_action_25_reset_approval_entries_for_orden_de_compra_server_action" model="ir.actions.server">
+            <field name="name">Reset approval entries for (Orden de compra)</field>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+records.env['studio.approval.entry']._delete_entries(records)
+            ]]></field>
+        </record>
+        <record id="automation_25_reset_approval_entries_for_orden_de_compra_automation" model="base.automation">
+            <field name="name">Reset approval entries for (Orden de compra)</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','purchase.order')]"/>
+            <field name="trigger">on_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_25_reset_approval_entries_for_orden_de_compra_server_action'))]"/>
+        </record>
+
+        <!-- On archived | mail.activity -->
+        <record id="server_action_26_vendor_bill_approved_by_applicant_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+recs = record or records
+for activity in recs:
+    account_move_id = env['account.move'].browse(activity['res_id'])
+    # Ronombrar x_studio_buyer_review
+    account_move_id['x_studio_applicant'] = True
+
+
+            ]]></field>
+        </record>
+        <record id="automation_26_vendor_bill_approved_by_applicant_automation" model="base.automation">
+            <field name="name">Vendor bill approved by applicant</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_26_vendor_bill_approved_by_applicant_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | approval.request -->
+        <record id="server_action_27_validar_proveedor_generico_en_approval_server_action" model="ir.actions.server">
+            <field name="name">Ejecutar código</field>
+            <field name="model_id" search="[('model','=','approval.request')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+for line in record.product_line_ids:
+
+    # Si no tiene supplierinfo
+    if not line.seller_id:
+        raise UserError("Todas las líneas deben tener el proveedor GENERICO antes de enviar.")
+
+    # Obtener el partner real desde supplierinfo
+    proveedor = line.seller_id.partner_id
+
+    if not proveedor:
+        raise UserError("Proveedor inválido en una de las líneas.")
+
+    # Validar nombre ignorando mayúsculas/minúsculas y espacios
+    if proveedor.name.strip().upper() != "GENERICO":
+        raise UserError("Todas las líneas deben tener como proveedor exactamente 'GENERICO'.")
+
+
+
+
+            ]]></field>
+        </record>
+        <record id="automation_27_validar_proveedor_generico_en_approval_automation" model="base.automation">
+            <field name="name">Validar proveedor GENERICO en Approval</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','approval.request')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_27_validar_proveedor_generico_en_approval_server_action'))]"/>
+        </record>
+
+        <!-- On create | ir.attachment -->
+        <record id="server_action_28_xml_y_pdf_factura_server_action" model="ir.actions.server">
+            <field name="name">Actualizar Archivo adjunto</field>
+            <field name="model_id" search="[('model','=','ir.attachment')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+
+
+
+            ]]></field>
+        </record>
+        <record id="automation_28_xml_y_pdf_factura_automation" model="base.automation">
+            <field name="name">XML y PDF factura</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','ir.attachment')]"/>
+            <field name="trigger">on_create</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_28_xml_y_pdf_factura_server_action'))]"/>
+        </record>
+
+        <!-- On archived | mail.activity -->
+        <record id="server_action_29_asignado_puede_archivar_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+recs = record or records
+for activity in recs:
+    if env.user.id != activity.user_id.id:
+        # if not env.user.has_group('approvals.group_approval_manager'):
+        raise UserError('This activity does not belong to you.')
+
+
+            ]]></field>
+        </record>
+        <record id="automation_29_asignado_puede_archivar_automation" model="base.automation">
+            <field name="name">Asignado puede archivar</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_29_asignado_puede_archivar_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | approval.approver -->
+        <record id="server_action_30_no_own_approval_server_action" model="ir.actions.server">
+            <field name="name">Ejecutar código</field>
+            <field name="model_id" search="[('model','=','approval.approver')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+recs = record or records
+for rec in recs:
+    if rec.user_id.id != env.user.id:
+        if not env.user.has_group('approvals.group_approval_manager'):
+            raise UserError('This activity does not belong to you.')
+
+
+
+            ]]></field>
+        </record>
+        <record id="automation_30_no_own_approval_automation" model="base.automation">
+            <field name="name">No own approval</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','approval.approver')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_30_no_own_approval_server_action'))]"/>
+        </record>
+
+        <!-- On create | mail.activity -->
+        <record id="server_action_31_upd_server_action" model="ir.actions.server">
+            <field name="name">Ejecutar código</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+
+recs = record or records
+for activity in recs:
+    approval_request_id = env['approval.request'].browse(activity['res_id'])
+    activity['x_studio_general_description'] = approval_request_id['x_studio_brief_description']
+    if len(approval_request_id['product_line_ids']) > 0:
+        activity['x_studio_vendor_name'] = approval_request_id['product_line_ids'][0]['seller_id']['partner_id']['name']
+    elif approval_request_id['partner_id']:
+        activity['x_studio_vendor_name'] = approval_request_id['partner_id']['name']
+        activity['x_studio_total_amount'] = approval_request_id['amount']
+        activity['x_studio_transaction_currency'] = approval_request_id['x_studio_currency']
+            ]]></field>
+        </record>
+        <record id="automation_31_upd_automation" model="base.automation">
+            <field name="name">Upd</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_create</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_31_upd_server_action'))]"/>
+        </record>
+
+        <!-- State is set to | account.move -->
+        <record id="server_action_32_reset_approval_entries_for_asiento_contable_server_action" model="ir.actions.server">
+            <field name="name">Reset approval entries for (Asiento contable)</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+records.env['studio.approval.entry']._delete_entries(records)
+            ]]></field>
+        </record>
+        <record id="automation_32_reset_approval_entries_for_asiento_contable_automation" model="base.automation">
+            <field name="name">Reset approval entries for (Asiento contable)</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_32_reset_approval_entries_for_asiento_contable_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | studio.approval.entry -->
+        <record id="server_action_33_notify_the_po_owner_after_all_approvals_server_action" model="ir.actions.server">
+            <field name="name">Ejecutar código</field>
+            <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+for entry in records:
+    if entry.model != "purchase.order":
+        continue
+    if entry.rule_id.method != "button_confirm":
+        continue
+
+    spec = env["studio.approval.rule"].get_approval_spec([{
+        "model": "purchase.order",
+        "method": "button_confirm",
+        "action_id": False,
+        "res_id": entry.res_id,
+    }])
+
+    target = None
+    for (res_id, method, action_id), val in spec.get("purchase.order", []):
+        if res_id == entry.res_id and method == "button_confirm":
+            target = val
+            break
+
+    if not target or not target.get("rules"):
+        continue
+
+    purchase_order_id = env["purchase.order"].browse(entry.res_id)
+    approved_ids = {e["rule_id"][0] for e in target.get("entries", []) if e.get("approved")}
+    if set(target["rules"]) <= approved_ids:
+
+        activity_id = env['mail.activity.type'].search([('name', '=', 'To-Do')])
+        purchase_order_id.activity_schedule(
+            activity_type_id=activity_id.id,
+            user_id=purchase_order_id.user_id.id,
+            note=(f"Todas las approbaciones está listas, puedes confirmar la ODC."))
+
+
+
+            ]]></field>
+        </record>
+        <record id="automation_33_notify_the_po_owner_after_all_approvals_automation" model="base.automation">
+            <field name="name">Notify the PO owner after all approvals</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','studio.approval.entry')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_33_notify_the_po_owner_after_all_approvals_server_action'))]"/>
+        </record>
+
+        <!-- On create | mail.activity -->
+        <record id="server_action_34_update_mail_activity_new_fields_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+recs = record or records
+for activity in recs:
+    purchase_orderid = env['purchase.order'].browse(activity['res_id'])
+    activity['x_studio_general_description'] = purchase_orderid['x_studio_brief_description_1']
+    activity['x_studio_transaction_currency'] = purchase_orderid['currency_id']
+    activity['x_studio_vendor_name'] = purchase_orderid['partner_id'].name
+    activity['x_studio_total_amount'] = purchase_orderid['amount_total']
+
+            ]]></field>
+        </record>
+        <record id="automation_34_update_mail_activity_new_fields_automation" model="base.automation">
+            <field name="name">Update mail.activity new fields</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','mail.activity')]"/>
+            <field name="trigger">on_create</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_34_update_mail_activity_new_fields_server_action'))]"/>
+        </record>
+
+        <!-- On create and edit | account.move.line -->
+        <record id="server_action_35_notificar_aplicante_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move.line')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+# Crear una actividad de aprobación para el solicitante solo cuando la factura se liga a una compra
+recs = record or records
+for line in recs:
+    purchase_order_id = line['purchase_order_id']
+    approval_request_id = purchase_order_id['x_studio_approval_source']
+
+
+    approval_activity = env['mail.activity.type'].search([('name', '=', 'Applicant Approval')])
+    owner = approval_request_id.request_owner_id
+    line.move_id.activity_schedule(
+            activity_type_id=approval_activity.id,
+            user_id=owner.id,
+            note=(f"Factura creada para el proveedor.\n Favor de validar los datos."))
+
+            ]]></field>
+        </record>
+        <record id="automation_35_notificar_aplicante_automation" model="base.automation">
+            <field name="name">Notificar aplicante</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move.line')]"/>
+            <field name="trigger">on_create_or_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_35_notificar_aplicante_server_action'))]"/>
+        </record>
+
+        <!-- State is set to | account.move -->
+        <record id="server_action_36_inmediate_paymente_request_server_action" model="ir.actions.server">
+            <field name="name">Execute Code</field>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="state">code</field>
+            <field name="code"><![CDATA[
+
+# Crear una actividad de aprobación para el solicitante solo cuando la factura se liga a una compra
+recs = record or records
+for move in recs:
+    if move['invoice_date_due'] and move['x_studio_confirmation_date'] and move['invoice_date_due'] <= move['x_studio_confirmation_date']:
+        for line in move['line_ids']:
+            if line['purchase_order_id']:
+                purchase_order_id = line['purchase_order_id']
+                approval_activity = env['mail.activity.type'].search([('name', '=', 'Buyer Request for payment')])
+                owner = purchase_order_id.user_id
+                move.activity_schedule(
+                        activity_type_id=approval_activity.id,
+                        user_id=owner.id,
+                        note=(f"Factura vencida.\n Favor de validar los datos para solicitar el pago."))
+                break
+
+            ]]></field>
+        </record>
+        <record id="automation_36_inmediate_paymente_request_automation" model="base.automation">
+            <field name="name">Inmediate paymente request</field>
+            <field name="active" eval="False"/>
+            <field name="model_id" search="[('model','=','account.move')]"/>
+            <field name="trigger">on_write</field>
+            <field name="filter_domain">[]</field>
+            <field name="action_server_ids" eval="[(4, ref('server_action_36_inmediate_paymente_request_server_action'))]"/>
+        </record>
+
+    </data>
+</odoo>

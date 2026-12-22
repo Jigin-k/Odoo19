@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_partner_form_1" model="ir.ui.view">
+        <field name="name">Odoo Studio: res.partner.form customization</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">360</field>
+        <field name="arch" type="xml">
+<xpath expr="//div[@name='vat_vies_container']" position="after">
+          <field name="x_studio_supplier_id" />
+        </xpath>
+        <xpath expr="//form[1]/sheet[1]/notebook[1]" position="inside">
+          <page string="Control REPSE" name="studio_page_3n8_1je0gttmc">
+            <group name="studio_group_3n8">
+              <field name="x_studio_repse" />
+            </group>
+          </page>
+        </xpath>
+      
+        </field>
+    </record>
+</odoo>

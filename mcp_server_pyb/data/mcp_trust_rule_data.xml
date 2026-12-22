@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="trust_crm_lead_description" model="mcp.trust.rule">
+            <field name="model_name">crm.lead</field>
+            <field name="field_name">description</field>
+            <field name="trust_level">untrusted</field>
+            <field name="is_default" eval="True"/>
+            <field name="note">Lead/opportunity descriptions are commonly web-form or emailed-in.</field>
+        </record>
+
+        <record id="trust_crm_lead_email_from" model="mcp.trust.rule">
+            <field name="model_name">crm.lead</field>
+            <field name="field_name">email_from</field>
+            <field name="trust_level">untrusted</field>
+            <field name="is_default" eval="True"/>
+        </record>
+
+        <record id="trust_mailing_contact" model="mcp.trust.rule">
+            <field name="model_name">mailing.contact</field>
+            <field name="trust_level">untrusted</field>
+            <field name="is_default" eval="True"/>
+            <field name="note">Mailing-list contacts are typically self-registered.</field>
+        </record>
+
+        <record id="trust_field_website_description" model="mcp.trust.rule">
+            <field name="field_name">website_description</field>
+            <field name="trust_level">untrusted</field>
+            <field name="is_default" eval="True"/>
+            <field name="sequence">20</field>
+            <field name="note">Any 'website_description' field, on any model.</field>
+        </record>
+
+        <record id="trust_res_partner_comment" model="mcp.trust.rule">
+            <field name="model_name">res.partner</field>
+            <field name="field_name">comment</field>
+            <field name="trust_level">internal</field>
+            <field name="is_default" eval="True"/>
+            <field name="note">Internal notes on a partner - written by employees.</field>
+        </record>
+
+        <record id="trust_mail_message_body" model="mcp.trust.rule">
+            <field name="model_name">mail.message</field>
+            <field name="field_name">body</field>
+            <field name="trust_level">internal</field>
+            <field name="is_default" eval="True"/>
+            <field name="note">Chatter bodies default to internal; the incoming-mail override in code still forces untrusted for email_type messages.</field>
+        </record>
+
+    </data>
+</odoo>

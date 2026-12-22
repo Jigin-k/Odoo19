@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_service_reception" model="ir.ui.view">
+        <field name="name">purchase.order.form.service.reception</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <field name="has_service_lines" invisible="1"/>
+                <button class="oe_stat_button"
+                        name="action_view_service_receptions"
+                        type="object"
+                        icon="fa-wrench"
+                        invisible="not has_service_lines or service_reception_count == 0">
+                    <field name="service_reception_count" widget="statinfo" string="Service Receptions"/>
+                </button>
+            </div>
+            <xpath expr="//button[@name='action_rfq_send']" position="before">
+                <button name="action_create_service_reception" type="object"
+                        string="Create Service Reception"
+                        invisible="state != 'purchase' or not has_service_lines"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,61 @@
+<templates>
+    <t t-name="quick_sale.Screen">
+        <div class="o_action h-100 overflow-auto bg-view p-3">
+            <div class="row g-3">
+                <div class="col-lg-5">
+                    <input t-ref="search" class="form-control form-control-lg mb-2" autofocus="autofocus"
+                           placeholder="Scan barcode or search product"
+                           t-model="state.term" t-on-input="loadProducts" t-on-keydown="onSearchKey"/>
+                    <div class="list-group">
+                        <button t-foreach="state.products" t-as="product" t-key="product.id"
+                                class="list-group-item list-group-item-action d-flex justify-content-between"
+                                t-on-click="() => this.addProduct(product)">
+                            <span>
+                                <t t-esc="product.name"/>
+                                <small t-if="product.storable" class="d-block text-muted">In stock: <t t-esc="product.stock"/></small>
+                            </span>
+                            <strong t-esc="format(product.price)"/>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <input class="form-control" placeholder="Customer" t-model="state.customerTerm" t-on-input="searchCustomers"/>
+                    <div class="list-group mb-2">
+                        <button t-foreach="state.customers" t-as="customer" t-key="customer.id"
+                                class="list-group-item list-group-item-action"
+                                t-on-click="() => this.selectCustomer(customer)" t-esc="customer.name"/>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr><th>Product</th><th>Stock</th><th>Qty</th><th>Price</th><th>Disc %</th><th/></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.lines" t-as="line" t-key="line.product_id">
+                                    <td t-esc="line.name"/>
+                                    <td t-att-class="line.storable and line.qty > line.stock ? 'text-danger' : ''"
+                                        t-esc="line.storable ? line.stock : '-'"/>
+                                    <td><input type="number" min="0" class="form-control" t-model.number="line.qty" t-on-change="updateTotal"/></td>
+                                    <td><input type="number" min="0" class="form-control" t-model.number="line.price" t-on-change="updateTotal"
+                                               t-att-readonly="!state.config.allow_price_edit"/></td>
+                                    <td><input type="number" min="0" max="100" class="form-control" t-model.number="line.discount" t-on-change="updateTotal"/></td>
+                                    <td><button class="btn btn-link text-danger" aria-label="Remove" t-on-click="() => this.removeLine(line_index)">✕</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h2 class="text-end">Total: <t t-esc="format(state.total)"/></h2>
+                    <select t-if="state.config.auto_payment" class="form-select mb-2" t-model.number="state.journalId">
+                        <option t-foreach="state.config.journals" t-as="journal" t-key="journal.id"
+                                t-att-value="journal.id" t-att-selected="journal.id === state.journalId" t-esc="journal.name"/>
+                    </select>
+                    <button class="btn btn-primary btn-lg w-100" t-on-click="confirm"
+                            t-att-disabled="state.busy or !state.lines.length">Confirm Sale</button>
+                    <button t-if="state.lastInvoice" class="btn btn-link" t-on-click="openInvoice">
+                        Open <t t-esc="state.lastInvoice.name"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

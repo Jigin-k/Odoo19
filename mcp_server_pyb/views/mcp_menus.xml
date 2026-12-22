@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_mcp_playground" model="ir.actions.client">
+        <field name="name">Playground</field>
+        <field name="tag">mcp_playground</field>
+    </record>
+
+    <record id="action_mcp_docs" model="ir.actions.act_url">
+        <field name="name">Documentation</field>
+        <field name="url">/mcp/docs</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_mcp_root" name="MCP Server" sequence="55"
+              groups="group_mcp_user" web_icon="mcp_server_pyb,static/description/icon.png"/>
+
+
+    <menuitem id="menu_mcp_catalog" name="Catalog"
+              parent="menu_mcp_root" sequence="10"/>
+    <menuitem id="menu_mcp_playground" name="Playground"
+              parent="menu_mcp_catalog" action="action_mcp_playground" sequence="10"/>
+    <menuitem id="menu_mcp_tools" name="Tools"
+              parent="menu_mcp_catalog" action="action_mcp_tool" sequence="20"
+              groups="group_mcp_operator"/>
+    <menuitem id="menu_mcp_prompts" name="Prompts"
+              parent="menu_mcp_catalog" action="action_mcp_prompt" sequence="30"
+              groups="group_mcp_operator"/>
+    <menuitem id="menu_mcp_resources" name="Pinned Resources"
+              parent="menu_mcp_catalog" action="action_mcp_resource" sequence="40"
+              groups="group_mcp_operator"/>
+
+    <menuitem id="menu_mcp_activity" name="Activity"
+              parent="menu_mcp_root" sequence="20"/>
+    <menuitem id="menu_mcp_changes" name="AI Changes"
+              parent="menu_mcp_activity" action="action_mcp_changeset" sequence="10"/>
+    <menuitem id="menu_mcp_tasks" name="Background Jobs"
+              parent="menu_mcp_activity" action="action_mcp_task" sequence="20"/>
+    <menuitem id="menu_mcp_logs" name="Call Log"
+              parent="menu_mcp_activity" action="action_mcp_log" sequence="30"
+              groups="group_mcp_manager"/>
+
+    <menuitem id="menu_mcp_connections" name="Connections"
+              parent="menu_mcp_root" sequence="30"/>
+    <menuitem id="menu_mcp_keys" name="API Keys"
+              parent="menu_mcp_connections" action="action_mcp_key" sequence="10"/>
+    <menuitem id="menu_mcp_oauth_clients" name="OAuth Clients"
+              parent="menu_mcp_connections" action="action_mcp_oauth_client" sequence="20"
+              groups="group_mcp_admin"/>
+    <menuitem id="menu_mcp_oauth_tokens" name="OAuth Tokens"
+              parent="menu_mcp_connections" action="action_mcp_oauth_token" sequence="30"
+              groups="group_mcp_admin"/>
+
+    <menuitem id="menu_mcp_help" name="Help"
+              parent="menu_mcp_root" sequence="80"/>
+    <menuitem id="menu_mcp_docs" name="Documentation"
+              parent="menu_mcp_help" action="action_mcp_docs" sequence="10"/>
+
+    <menuitem id="menu_mcp_config" name="Configuration"
+              parent="menu_mcp_root" sequence="90" groups="group_mcp_manager"/>
+
+    <menuitem id="menu_mcp_settings" name="Settings"
+              parent="menu_mcp_config" action="action_mcp_config_settings" sequence="1"
+              groups="group_mcp_admin"/>
+    <menuitem id="menu_mcp_policies" name="Access Policies"
+              parent="menu_mcp_config" action="action_mcp_policy" sequence="10"/>
+    <menuitem id="menu_mcp_egress" name="Egress Budgets"
+              parent="menu_mcp_config" action="action_mcp_egress" sequence="20"/>
+    <menuitem id="menu_mcp_trust_rules" name="Content Trust Rules"
+              parent="menu_mcp_config" action="action_mcp_trust_rule" sequence="30"
+              groups="group_mcp_admin"/>
+
+</odoo>
