@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_evatra" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.evatra</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="evatra_data_status" invisible="1"/>
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="evatra_data_status != 'incomplete' or parent_id or customer_rank &lt;= 0">
+                    <strong>E-invoicing: details missing for this customer</strong>
+                    <field name="evatra_missing_info" readonly="1" nolabel="1" class="d-block"/>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <field name="fiscal_country_codes" invisible="1"/>
+                <page string="EVATRA E-Invoice" name="evatra" invisible="'AE' not in fiscal_country_codes and country_code != 'AE'">
+                    <group>
+                        <group string="Identifier &amp; Scheme">
+                            <field name="evatra_uuid"/>
+                            <field name="evatra_endpoint_scheme"/>
+                        </group>
+                        <group string="Peppol Details">
+                            <field name="evatra_is_peppol"/>
+                            <field name="evatra_peppol_id" invisible="not evatra_is_peppol"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_search_inherit_evatra" model="ir.ui.view">
+        <field name="name">res.partner.search.inherit.evatra</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter string="Incomplete E-Invoice Data" name="evatra_incomplete"
+                        domain="[('evatra_data_status', '=', 'incomplete')]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_partner_list_evatra_check" model="ir.ui.view">
+        <field name="name">res.partner.list.evatra.check</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Customers - E-Invoice Data" create="0" delete="0">
+                <field name="display_name"/>
+                <field name="country_id" optional="show"/>
+                <field name="state_id" optional="show"/>
+                <field name="city" optional="show"/>
+                <field name="zip" optional="show"/>
+                <field name="vat" optional="show"/>
+                <field name="evatra_missing_info" string="Missing"/>
+                <field name="evatra_data_status" widget="badge"
+                       decoration-danger="evatra_data_status == 'incomplete'"
+                       decoration-success="evatra_data_status == 'ok'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_evatra_partner_check" model="ir.actions.act_window">
+        <field name="name">Customers - E-Invoice Data</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_partner_list_evatra_check')}), (0, 0, {'view_mode': 'form'})]"/>
+        <field name="domain">[('parent_id', '=', False), ('is_company', '=', True), ('customer_rank', '>', 0)]</field>
+        <field name="context">{'search_default_evatra_incomplete': 1}</field>
+        <field name="search_view_id" ref="base.view_res_partner_filter"/>
+    </record>
+
+    <menuitem id="menu_evatra_partner_check"
+              name="Customers - E-Invoice Data"
+              action="action_evatra_partner_check"
+              parent="account.menu_finance_receivables"
+              groups="account.group_account_invoice"
+              sequence="99"/>
+</odoo>

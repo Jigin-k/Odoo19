@@ -1,0 +1,1243 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ae_evatra_ubl
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 11:05+0000\n"
+"PO-Revision-Date: 2026-12-17 11:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/res_company.py:0
+msgid ""
+"%(created)s new vendor bill(s) created, %(skipped)s already imported or "
+"skipped."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "%(move)s cannot be sent to EVATRA:"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "%(move)s was already sent to EVATRA."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/res_company.py:0
+msgid "%(n)s failed:"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/res_company.py:0
+msgid "%(number)s from %(supplier)s: %(error)s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid ""
+"%(partner)s: set the Registration Identifier and its type [IBR-150-AE]."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "%(partner)s: set the Street, City and State (Emirate)."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_payment_means_code__10
+msgid "10 - Cash payment"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_payment_means_code__30
+msgid "30 - Credit transfer (bank wire)"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_payment_means_code__42
+msgid "42 - Payment to bank account"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_payment_means_code__48
+msgid "48 - Bank card or credit card"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_payment_means_code__49
+msgid "49 - Direct debit"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_payment_means_code__57
+msgid "57 - Standing order / bank mandate"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_payment_means_code__97
+msgid "97 - Clearing between trading partners"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_move_form_inherit_evatra
+msgid "<span class=\"o_stat_text\">EVATRA</span>"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_company_form_inherit_evatra
+msgid "API Credentials"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "API Key"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_company__evatra_api_key
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_config_settings__evatra_api_key
+msgid ""
+"API key obtained from the EVATRA portal (Settings > ERP Management > API "
+"Management)."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_business_type__b2b
+msgid "B2B"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__res_company__evatra_business_type__b2b
+msgid "B2B - Business to Business"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_business_type__b2c
+msgid "B2C"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__res_company__evatra_business_type__b2c
+msgid "B2C - Business to Consumer"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__account_move__evatra_business_type__b2g
+msgid "B2G"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__res_company__evatra_business_type__b2g
+msgid "B2G - Business to Government"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Base URL"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Charge"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_form
+msgid "Check Status"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_partner__evatra_is_peppol
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_users__evatra_is_peppol
+msgid "Check if this customer/supplier is registered on the Peppol network."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model,name:l10n_ae_evatra_ubl.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "Company"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Company UUID"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_company__evatra_company_id
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_config_settings__evatra_company_id
+msgid ""
+"Company UUID assigned in EVATRA (compId). Required to import vendor bills; "
+"optional for sending invoices."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__evatra_document__state__completed
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "Completed"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model,name:l10n_ae_evatra_ubl.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid ""
+"Configuration for EVATRA (evatra.com) E-Invoicing Platform for UAE Peppol "
+"PINT compliance."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/res_config_settings.py:0
+msgid "Connection Successful"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model,name:l10n_ae_evatra_ubl.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/lib/evatra_client.py:0
+msgid "Could not connect to Evatra API at %(url)s: %(error)s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Could not download the original XML/PDF: %(error)s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid ""
+"Create draft vendor bills from supplier invoices received in EVATRA (checked"
+" every hour)."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Currency %(code)s does not exist in Odoo."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Currency %(code)s was activated for this bill."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Default Business Type"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_company__evatra_business_type
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_config_settings__evatra_business_type
+msgid "Default transaction business classification for submitted documents."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_company_form_inherit_evatra
+msgid "Defaults"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__direction
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "Direction"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Discount"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_edi_xml_pint_ae__display_name
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__display_name
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "Document"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/lib/evatra_client.py:0
+msgid "Document ID is required to retrieve files."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__evatra_document__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid ""
+"EVATRA API Key or User Email is missing for %(company)s. Please configure "
+"credentials in Accounting Settings."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_form
+msgid "EVATRA Document"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+#: model:ir.actions.act_window,name:l10n_ae_evatra_ubl.action_evatra_document
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_document_ids
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__evatra_document_ids
+#: model:ir.ui.menu,name:l10n_ae_evatra_ubl.menu_evatra_document
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "EVATRA Documents"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_company_form_inherit_evatra
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_partner_form_inherit_evatra
+msgid "EVATRA E-Invoice"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "EVATRA E-Invoice (UAE)"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model,name:l10n_ae_evatra_ubl.model_evatra_document
+msgid "EVATRA E-Invoice Document"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_move_form_inherit_evatra
+msgid "EVATRA E-Invoicing"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "EVATRA E-Invoicing is only available for UAE companies."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/res_company.py:0
+msgid "EVATRA Import"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "EVATRA PDF/XML attachments retrieved successfully."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_state
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__evatra_state
+msgid "EVATRA Status"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_tracking_id
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__evatra_tracking_id
+msgid "EVATRA Tracking ID"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "EVATRA has no PDF or XML file for this document yet."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "EVATRA returned no invoice content for document %(id)s."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "EVATRA status checked: %(state)s (Result: %(res)s)"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.actions.server,name:l10n_ae_evatra_ubl.ir_cron_evatra_import_incoming_ir_actions_server
+msgid "EVATRA: Import Incoming Supplier Invoices"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.actions.server,name:l10n_ae_evatra_ubl.ir_cron_evatra_poll_status_ir_actions_server
+msgid "EVATRA: Poll Document Status"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Environment"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__error_message
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_form
+msgid "Error Details"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__error_type
+msgid "Error Type"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/lib/evatra_client.py:0
+msgid "Evatra API %(action)s failed (HTTP %(status)s): %(body)s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/lib/evatra_client.py:0
+msgid "Evatra API %(action)s failed (HTTP %(status)s): %(message)s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/lib/evatra_client.py:0
+msgid "Evatra API %(action)s failed: %(error)s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_api_key
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_api_key
+msgid "Evatra API Key"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/lib/evatra_client.py:0
+msgid ""
+"Evatra API Key and User Email are required for authentication. Please "
+"configure them in Settings > Accounting > Evatra E-Invoice."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_move_form_inherit_evatra
+msgid "Evatra Accepted"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_base_url
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_base_url
+msgid "Evatra Base URL"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_business_type
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__evatra_business_type
+msgid "Evatra Business Type"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_buyer_reference
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__evatra_buyer_reference
+msgid "Evatra Buyer Reference"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_company_id
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_company_id
+msgid "Evatra Company UUID"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_business_type
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_business_type
+msgid "Evatra Default Business Type"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_document_count
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__evatra_document_count
+msgid "Evatra Document Count"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__document_uuid
+msgid "Evatra Document UUID"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_partner__evatra_endpoint_scheme
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_users__evatra_endpoint_scheme
+msgid "Evatra Endpoint Scheme"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_environment
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_environment
+msgid "Evatra Environment"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_move_form_inherit_evatra
+msgid "Evatra Failed"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__evatra_invoice_id
+msgid "Evatra Invoice ID"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_original_invoice_date
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__evatra_original_invoice_date
+msgid "Evatra Original Invoice Date"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_original_invoice_reference
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__evatra_original_invoice_reference
+msgid "Evatra Original Invoice Reference"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__pdf_attachment_id
+msgid "Evatra PDF Attachment"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_partner__evatra_uuid
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_users__evatra_uuid
+msgid "Evatra Partner UUID"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_payment_means_code
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__evatra_payment_means_code
+msgid "Evatra Payment Means Code"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_partner__evatra_peppol_id
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_users__evatra_peppol_id
+msgid "Evatra Peppol ID"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_move_form_inherit_evatra
+msgid "Evatra Submitted"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__tracking_id
+msgid "Evatra Tracking ID"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_email
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_email
+msgid "Evatra User Email"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_purchase_journal_id
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_purchase_journal_id
+msgid "Evatra Vendor Bills Journal"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__xml_attachment_id
+msgid "Evatra XML Attachment"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/lib/evatra_client.py:0
+msgid "Evatra login succeeded but no JWT access token was returned."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__evatra_document__state__failed
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "Failed"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_form
+msgid "Fetch Files (PDF/XML)"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Fetch Incoming Invoices Now"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "Files Fetched"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "First purchase journal"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_original_invoice_reference
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_account_move__evatra_original_invoice_reference
+msgid "For a credit note that is not linked to an invoice in Odoo."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_edi_xml_pint_ae__id
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__id
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_evatra_document__evatra_invoice_id
+msgid ""
+"ID of the received document in EVATRA (incoming documents only). Used to "
+"avoid importing the same supplier invoice twice."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_partner_form_inherit_evatra
+msgid "Identifier & Scheme"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_evatra_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_evatra_document__message_has_error
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_evatra_document__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.actions.server,name:l10n_ae_evatra_ubl.action_evatra_import_incoming
+#: model:ir.ui.menu,name:l10n_ae_evatra_ubl.menu_evatra_import_incoming
+msgid "Import Bills from EVATRA"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Import From"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_import_enabled
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_import_enabled
+msgid "Import Incoming Supplier Invoices"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_import_from_date
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_import_from_date
+msgid "Import Invoices Received From"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__evatra_document__direction__incoming
+msgid "Incoming (Received)"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid ""
+"Incoming documents are received from EVATRA and cannot be re-submitted."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/lib/evatra_client.py:0
+msgid "Invoice ID is required to retrieve invoice details."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "Invoice must have at least one product line."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "Invoice submitted to EVATRA. Tracking ID: %(trk)s, status: %(st)s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "Invoice submitted. Tracking ID: %(tracking)s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__move_id
+msgid "Invoice/Bill"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_partner__evatra_is_peppol
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_users__evatra_is_peppol
+msgid "Is Peppol Participant"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Journal"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model,name:l10n_ae_evatra_ubl.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_company__evatra_purchase_journal_id
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_config_settings__evatra_purchase_journal_id
+msgid ""
+"Journal used for vendor bills created from EVATRA. Defaults to the first "
+"purchase journal."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Last Import"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_company__evatra_last_import_date
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_res_config_settings__evatra_last_import_date
+msgid "Last Successful Import"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "Latest EVATRA status fetched successfully."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_payment_means_code
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_account_move__evatra_payment_means_code
+msgid ""
+"Leave empty to let Odoo decide from the payment method and the recipient "
+"bank."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Line %s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "N/A"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid ""
+"New supplier %(name)s was created from the e-invoice. Please review it."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "No EVATRA Document UUID found on this record."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "No Tracking ID available to query EVATRA status."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/res_company.py:0
+msgid "No purchase journal found for %(company)s."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid ""
+"No purchase tax found for VAT category %(cat)s at %(pct)s%% (line: "
+"%(line)s)."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_evatra_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_evatra_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "Only customer invoices and credit notes can be submitted to EVATRA."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_company__evatra_import_from_date
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_config_settings__evatra_import_from_date
+msgid ""
+"Only documents received on or after this date are imported the first time. "
+"Defaults to today when import is first switched on."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "Only posted invoices can be submitted to EVATRA."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__evatra_document__direction__outgoing
+msgid "Outgoing (Sent)"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__evatra_document__state__pending
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "Pending"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_partner_form_inherit_evatra
+msgid "Peppol Details"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_partner__evatra_endpoint_scheme
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_users__evatra_endpoint_scheme
+msgid ""
+"Peppol EAS code / scheme ID. Default '0235' for UAE Tax Identification "
+"Number / TRN."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_partner__evatra_peppol_id
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_users__evatra_peppol_id
+msgid "Peppol Participant ID of the partner, e.g. 0235:100400014520003."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_company__evatra_import_enabled
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_config_settings__evatra_import_enabled
+msgid ""
+"Periodically fetch invoices and credit notes received in EVATRA and create "
+"them as draft vendor bills / refunds."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Please check:"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid ""
+"Possible duplicate: a bill with reference %(ref)s already exists for this "
+"supplier."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__evatra_document__state__processing
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "Processing"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__res_company__evatra_environment__production
+msgid "Production"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_buyer_reference
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_account_move__evatra_buyer_reference
+msgid "Purchase order or buyer reference, sent as BuyerReference in the XML."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "Received"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Received from EVATRA (Peppol)."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_move_form_inherit_evatra
+msgid "Received via Evatra"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_company__evatra_email
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_config_settings__evatra_email
+msgid ""
+"Registered email address of the authorized system user in EVATRA portal."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__evatra_document__state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__response_payload
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_form
+msgid "Response Payload"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_form
+msgid "Retry Submission"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Save changes first before clicking Test Connection."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_company__evatra_environment
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_config_settings__evatra_environment
+msgid ""
+"Select Stage (api-stage.evatrauae.com) for testing or Production "
+"(api.evatrauae.com) for live invoices."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__sending_result
+msgid "Sending Result"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "Sent"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__sent_payload
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_form
+msgid "Sent Payload"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_company__evatra_base_url
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_config_settings__evatra_base_url
+msgid ""
+"Set from the environment. Change it only if EVATRA gives you another "
+"address."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/res_company.py:0
+msgid ""
+"Set the Evatra Company UUID for %(company)s before importing incoming "
+"invoices."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields.selection,name:l10n_ae_evatra_ubl.selection__res_company__evatra_environment__stage
+msgid "Stage (Testing)"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__state
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_search
+msgid "Status"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_form
+msgid "Status & Results"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "Status Updated"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_evatra_document_form
+msgid "Submission Information"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.view_move_form_inherit_evatra
+msgid "Submit to Evatra (XML)"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__sent_xml_attachment_id
+msgid "Submitted XML"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "Submitted to EVATRA"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/res_config_settings.py:0
+msgid "Successfully authenticated with EVATRA API (JWT token generated)."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid ""
+"Supplier TRN %(vat)s was rejected by Odoo's VAT check; the supplier was "
+"created without it."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Supplier invoice %(number)s, EVATRA ID %(id)s"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "Test Connection"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/evatra_document.py:0
+msgid "The invoice of this document no longer exists."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "The received document has no invoice lines."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid ""
+"Total differs from the supplier's e-invoice: Odoo %(odoo)s vs e-invoice "
+"%(einv)s %(cur)s."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/lib/evatra_client.py:0
+msgid "Tracking ID is required to check document status."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model,name:l10n_ae_evatra_ubl.model_account_edi_xml_pint_ae
+msgid "UAE implementation of Peppol International (PINT) model for Billing"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_evatra_document__document_uuid
+msgid "UUID of the processed document in EVATRA."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_partner__evatra_uuid
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_res_users__evatra_uuid
+msgid "Unique identifier of this partner in EVATRA portal."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_account_bank_statement_line__evatra_tracking_id
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_account_move__evatra_tracking_id
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_evatra_document__tracking_id
+msgid "Unique tracking identifier returned by EVATRA async submission."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid "Unknown supplier"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model_terms:ir.ui.view,arch_db:l10n_ae_evatra_ubl.res_config_settings_view_form_inherit_evatra
+msgid "User Email"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move_incoming.py:0
+msgid ""
+"VAT differs from the supplier's e-invoice: Odoo %(odoo)s vs e-invoice "
+"%(einv)s %(cur)s."
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,field_description:l10n_ae_evatra_ubl.field_evatra_document__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#: model:ir.model.fields,help:l10n_ae_evatra_ubl.field_evatra_document__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: l10n_ae_evatra_ubl
+#. odoo-python
+#: code:addons/l10n_ae_evatra_ubl/models/account_move.py:0
+msgid "move_id"
+msgstr ""

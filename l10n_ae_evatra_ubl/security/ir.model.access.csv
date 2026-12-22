@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_evatra_document_user,evatra.document.user,model_evatra_document,account.group_account_invoice,1,1,1,0
+access_evatra_document_manager,evatra.document.manager,model_evatra_document,account.group_account_manager,1,1,1,1

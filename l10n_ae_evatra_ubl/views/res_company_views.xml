@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit_evatra" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.evatra</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="EVATRA E-Invoice" name="evatra_page" invisible="country_code != 'AE'">
+                    <group>
+                        <group string="API Credentials">
+                            <field name="evatra_environment"/>
+                            <field name="evatra_base_url"/>
+                            <field name="evatra_api_key" password="True"/>
+                            <field name="evatra_email"/>
+                            <field name="evatra_company_id"/>
+                        </group>
+                        <group string="Defaults">
+                            <field name="evatra_business_type"/>
+                            <field name="evatra_import_enabled"/>
+                            <field name="evatra_purchase_journal_id" invisible="not evatra_import_enabled"/>
+                            <field name="evatra_import_from_date" invisible="not evatra_import_enabled"/>
+                            <field name="evatra_last_import_date" invisible="not evatra_import_enabled"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

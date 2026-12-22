@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_evatra" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.evatra</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='peppol']" position="after">
+                <block title="EVATRA E-Invoice (UAE)" id="evatra_settings" invisible="country_code != 'AE'">
+                    <div class="col-12 col-lg-12 o_setting_box">
+                        <div class="o_setting_right_pane border-0">
+                            <div class="text-muted oe_inline mb-3">
+                                Configuration for EVATRA (evatra.com) E-Invoicing Platform for UAE Peppol PINT compliance.
+                            </div>
+                            <div class="row">
+                                <label string="Environment" for="evatra_environment" class="col-lg-3 o_light_label"/>
+                                <field name="evatra_environment"/>
+                            </div>
+                            <div class="row">
+                                <label string="Base URL" for="evatra_base_url" class="col-lg-3 o_light_label"/>
+                                <field name="evatra_base_url"/>
+                            </div>
+                            <div class="row">
+                                <label string="API Key" for="evatra_api_key" class="col-lg-3 o_light_label"/>
+                                <field name="evatra_api_key" password="True"/>
+                            </div>
+                            <div class="row">
+                                <label string="User Email" for="evatra_email" class="col-lg-3 o_light_label"/>
+                                <field name="evatra_email"/>
+                            </div>
+                            <div class="row">
+                                <label string="Company UUID" for="evatra_company_id" class="col-lg-3 o_light_label"/>
+                                <field name="evatra_company_id"/>
+                            </div>
+                            <div class="row">
+                                <label string="Default Business Type" for="evatra_business_type" class="col-lg-3 o_light_label"/>
+                                <field name="evatra_business_type"/>
+                            </div>
+                            <div class="row">
+                                <label string="Submit Automatically" for="evatra_auto_submit" class="col-lg-3 o_light_label"/>
+                                <field name="evatra_auto_submit"/>
+                            </div>
+                            <div class="row" invisible="not evatra_auto_submit">
+                                <div class="col-lg-9 offset-lg-3 text-muted">
+                                    Invoices and credit notes to companies are sent to EVATRA as soon as they are posted.
+                                </div>
+                            </div>
+                            <div class="row mt-2" invisible="not evatra_api_key">
+                                <div class="col-lg-9 offset-lg-3">
+                                    <button name="action_evatra_test_connection" type="object"
+                                            string="Test Connection" class="btn-secondary"/>
+                                    <div class="text-muted mt-1">
+                                        Save changes first before clicking Test Connection.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-12 o_setting_box mt-3">
+                        <div class="o_setting_left_pane">
+                            <field name="evatra_import_enabled"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="evatra_import_enabled"/>
+                            <div class="text-muted">
+                                Create draft vendor bills from supplier invoices received in EVATRA (checked every hour).
+                            </div>
+                            <div class="mt-2" invisible="not evatra_import_enabled">
+                                <div class="row">
+                                    <label string="Journal" for="evatra_purchase_journal_id" class="col-lg-3 o_light_label"/>
+                                    <field name="evatra_purchase_journal_id" options="{'no_create': True}"
+                                           placeholder="First purchase journal"/>
+                                </div>
+                                <div class="row">
+                                    <label string="Import From" for="evatra_import_from_date" class="col-lg-3 o_light_label"/>
+                                    <field name="evatra_import_from_date"/>
+                                </div>
+                                <div class="row">
+                                    <label string="Last Import" for="evatra_last_import_date" class="col-lg-3 o_light_label"/>
+                                    <field name="evatra_last_import_date"/>
+                                </div>
+                                <div class="mt-2">
+                                    <button name="action_evatra_import_incoming" type="object"
+                                            string="Fetch Incoming Invoices Now" class="btn-secondary" icon="fa-download"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

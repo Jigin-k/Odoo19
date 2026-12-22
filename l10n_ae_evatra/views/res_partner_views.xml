@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_l10n_ae_evatra" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.l10n_ae_evatra</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <field name="fiscal_country_codes" invisible="1"/>
+                <page string="EVATRA E-Invoice" name="l10n_ae_evatra" invisible="'AE' not in fiscal_country_codes and country_code != 'AE'">
+                    <group>
+                        <group string="Identifier &amp; Scheme">
+                            <field name="l10n_ae_evatra_uuid"/>
+                            <field name="l10n_ae_evatra_endpoint_scheme"/>
+                        </group>
+                        <group string="Peppol Details">
+                            <field name="l10n_ae_evatra_is_peppol"/>
+                            <field name="l10n_ae_evatra_peppol_id" invisible="not l10n_ae_evatra_is_peppol"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
